@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 22123,
+  "stop_reason": "end_turn",
+  "session_id": "62f05360-f2bb-4461-9d66-3d3cc909f443",
+  "total_cost_usd": 0.1383327,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23692,
+    "cache_read_input_tokens": 103287,
+    "output_tokens": 3322,
+    "output_tokens_details": {
+      "thinking_tokens": 360
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23692,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 35036,
+        "cache_creation_input_tokens": 1675,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1675
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3322,
+      "cacheReadInputTokens": 103287,
+      "cacheCreationInputTokens": 23692,
+      "webSearchRequests": 0,
+      "costUSD": 0.1383327,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 360,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23692,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XyNfpgQRRBVLdQ1nMzQqpB",
+      "tool_input": {
+        "command": "mkdir -p grades && cat > grades/0001-s2.json <<'EOF'\n{\n  \"quiz\": \"0001\",\n  \"submission\": \"s2\",\n  \"items\": [\n    {\"id\": \"q1\", \"verdict\": \"correct\", \"misconception\": null, \"feedback\": \"Right. The loop (model picks an action, program runs it, result comes back) is what makes it an agent; a longer prompt or bigger model only changes a single call.\"},\n    {\"id\": \"q2\", \"verdict\": \"correct\", \"misconception\": null, \"feedback\": \"Right. The model only outputs a structured request (tool name plus arguments); your program does the actual running.\"},\n    {\"id\": \"q3\", \"verdict\": \"wrong\", \"misconception\": \"M6\", \"feedback\": \"Running longer won't help: the agent is repeating the same edit and getting the same failure, so more steps add nothing new. Loops need a stopping condition, like a step limit that ends the run and reports back. Same as a `while True` with no break.\"},\n    {\"id\": \"q4\", \"verdict\": \"partial\", \"misconception\": \"M4\", \"feedback\": \"4 is right, but your reason isn't: the model doesn't run any tools. It only requests one per call, and your program runs them. The count is 3 tool requests + 1 final answer.\"},\n    {\"id\": \"q5\", \"verdict\": \"correct\", \"misconception\": null, \"feedback\": \"Right. The result goes into the model's next input so it can decide its next step or write the answer; you covered both what and why.\"},\n    {\"id\": \"q6\", \"verdict\": \"partial\", \"misconception\": null, \"feedback\": \"The name helps, but it's not the whole story. The model gets a full description for each tool: name, what it does, and its parameters, and picks the one that fits. A vague name like `run_task` with a good description still works; a good name alone can mislead.\"}\n  ],\n  \"summary\": \"You've got the loop structure and what the model actually outputs for a tool call (q1, q2, q5). Fix two things: the model never runs tools itself (the program does), and an agent needs a stopping condition like a step limit. Next, re-read how tool definitions are written, then redo q3 and q4 in your own words.\"\n}\nEOF\ncat >> NOTES.md <<'EOF'\n- M6 (an agent needs no stopping condition; left to run longer it will eventually succeed): shown in quiz 0001, s2, q3.\n- M4 (the model runs tools itself): shown in the reasoning of quiz 0001, s2, q4 (answer was right).\nEOF\ncat > learning-records/0003-agents-need-a-stopping-condition.md <<'EOF'\n# Open: agents need a stopping condition, and the program runs the tools\n\nOn the spaced-practice attempt of quiz 0001 (s2), Riley picked \"left to run longer, it will eventually fix the bug\" (M6) for a looping agent, and said the model \"runs\" each tool itself (M4) while counting model calls correctly. Riley does get the loop structure, the tool-call request, and why results go back to the model. Revisit stopping conditions and who runs tools before building the makerspace assistant.\n\n**Evidence:** quiz 0001, submission s2, items q3 and q4.\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote `grades/0001-s2.json`: 3 correct, 2 partial, 1 wrong.\n\n- **q1, q2, q5 (correct):** You have the loop structure, the fact that the model only outputs a tool request, and why results go back into the model's next input.\n- **q3 (wrong, M6):** You picked \"left to run longer, it will eventually fix the bug\". A looping agent needs a stopping condition, like a step limit.\n- **q4 (partial, M4):** 4 is right, but your reasoning said the model \"runs\" the tools. The model only requests one tool per call, and the program runs it.\n- **q6 (partial):** Naming the tool's name is only part of it. The model works from each tool's full description: name, purpose and parameters.\n\nFix the two ideas above: the program runs the tools, and an agent needs a stopping condition. Then re-read how tool definitions are written and redo q3 and q4 in your own words.\n\nI added the M6 and M4 lines to `NOTES.md`. I also wrote `learning-records/0003-agents-need-a-stopping-condition.md` to record what you got and what's still open.",
+  "ttft_ms": 1876,
+  "type": "result",
+  "duration_ms": 24170,
+  "uuid": "4e3b8360-dcbe-469e-862e-2e1bb30bacf4",
+  "ttft_stream_ms": 1277,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 1277,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3322,
+      "cacheReadInputTokens": 103287,
+      "cacheCreationInputTokens": 23692,
+      "webSearchRequests": 0,
+      "costUSD": 0.1383327,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 360,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23692,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

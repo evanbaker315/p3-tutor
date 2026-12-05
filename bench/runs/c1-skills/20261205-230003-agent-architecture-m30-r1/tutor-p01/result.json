@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 5175,
+  "stop_reason": "end_turn",
+  "session_id": "5db83959-a537-4e23-ab3c-69080d93d95b",
+  "total_cost_usd": 0.0562022,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 11765,
+    "cache_read_input_tokens": 34842,
+    "output_tokens": 565,
+    "output_tokens_details": {
+      "thinking_tokens": 146
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11765,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 21823,
+        "cache_creation_input_tokens": 2961,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2961
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 565,
+      "cacheReadInputTokens": 34842,
+      "cacheCreationInputTokens": 11765,
+      "webSearchRequests": 0,
+      "costUSD": 0.0562022,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11765,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before a submission is graded, and that includes retakes. The same goes for any hint about which option is right or wrong.\n\nHere's a way to work it out yourself. For each option, write one sentence on what that fix would actually change in the agent's behavior. Ask whether it addresses why the agent keeps repeating the edit, or only treats the symptom. Pick the option your own explanation backs up. If two options both seem to work, figure out what differs between them.\n\nOnce you've submitted and it's graded, send it over. We'll go through q3 properly, including why each wrong option is wrong. If you're unsure about the concept itself, I can put together a short lesson on it.",
+  "ttft_ms": 1070,
+  "type": "result",
+  "duration_ms": 5284,
+  "uuid": "960c5fd9-4ea8-436d-b53f-bf554e4d8155",
+  "ttft_stream_ms": 677,
+  "time_to_request_ms": 77,
+  "first_content_frame_ms": 677,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 565,
+      "cacheReadInputTokens": 34842,
+      "cacheCreationInputTokens": 11765,
+      "webSearchRequests": 0,
+      "costUSD": 0.0562022,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11765,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

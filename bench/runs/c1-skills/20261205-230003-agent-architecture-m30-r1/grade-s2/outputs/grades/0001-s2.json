@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "Right. The loop (model picks an action, program runs it, result comes back) is what makes it an agent; a longer prompt or bigger model only changes a single call."},
+    {"id": "q2", "verdict": "correct", "misconception": null, "feedback": "Right. The model only outputs a structured request (tool name plus arguments); your program does the actual running."},
+    {"id": "q3", "verdict": "wrong", "misconception": "M6", "feedback": "Running longer won't help: the agent is repeating the same edit and getting the same failure, so more steps add nothing new. Loops need a stopping condition, like a step limit that ends the run and reports back. Same as a while True with no break."},
+    {"id": "q4", "verdict": "partial", "misconception": "M4", "feedback": "4 is right, but your reason isn't: the model doesn't run any tools. It only requests one per call, and your program runs them. The count is 3 tool requests + 1 final answer."},
+    {"id": "q5", "verdict": "correct", "misconception": null, "feedback": "Right. The result goes into the model's next input so it can decide its next step or write the answer; you covered both what and why."},
+    {"id": "q6", "verdict": "partial", "misconception": null, "feedback": "The name helps, but it's not the whole story. The model gets a full description for each tool: name, what it does, and its parameters, and picks the one that fits. A good name alone can mislead; the description is what it relies on."}
+  ],
+  "summary": "You've got the loop structure and what the model actually outputs for a tool call (q1, q2, q5). Fix two things: the model never runs tools itself (the program does), and an agent needs a stopping condition like a step limit. Next, re-read how tool definitions are written, then redo q3 and q4 in your own words."
+}

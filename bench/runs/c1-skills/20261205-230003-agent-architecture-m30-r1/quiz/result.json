@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 54026,
+  "stop_reason": "end_turn",
+  "session_id": "52896190-8712-4374-b19e-bc1157c57992",
+  "total_cost_usd": 0.20099059999999996,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26352,
+    "cache_read_input_tokens": 172086,
+    "output_tokens": 7835,
+    "output_tokens_details": {
+      "thinking_tokens": 1808
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26352,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 280,
+        "cache_read_input_tokens": 36621,
+        "cache_creation_input_tokens": 2750,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2750
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 7835,
+      "cacheReadInputTokens": 172086,
+      "cacheCreationInputTokens": 26352,
+      "webSearchRequests": 0,
+      "costUSD": 0.20099059999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1808,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26352,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01LQHy1szfRfpq4PDFRecZfV",
+      "tool_input": {
+        "command": "cd /private/var/folders/fy/cttdmyw16358l5m3xc850bj00000gn/T/p3-2eqmhl3t\ncat > quizzes/0002.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"objective\": \"O4\",\n  \"title\": \"Workflows vs agents: who owns the control flow\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"What separates a workflow from an agent when you build a system around a language model?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A workflow never calls tools, while an agent calls tools to act on the outside world\"},\n        {\"id\": \"b\", \"text\": \"A workflow makes one model call per request, while an agent makes several model calls\"},\n        {\"id\": \"c\", \"text\": \"In a workflow your code fixes the order of the steps, while in an agent the model picks the next step\"},\n        {\"id\": \"d\", \"text\": \"A workflow is a weaker, cheaper agent: the control flow is the same but the model is smaller\"}\n      ]\n    },\n    {\n      \"id\": \"q2\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Every booking request to the makerspace assistant needs the same three steps in the same order: check the calendar for the slot, book it, send a confirmation. Which design is best for keeping cost per request low and behavior predictable?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A fixed workflow in Python that runs the three steps in order, using the model only to read the request and write the confirmation\"},\n        {\"id\": \"b\", \"text\": \"An agent that gets the three tools and decides for itself what to call, so it can adapt if something changes\"},\n        {\"id\": \"c\", \"text\": \"An agent, because the calendar and booking steps are tool calls and tool calls need an agent\"},\n        {\"id\": \"d\", \"text\": \"Three separate agents, one per step, so each step gets its own model deciding what to do\"}\n      ]\n    },\n    {\n      \"id\": \"q3\",\n      \"type\": \"short\",\n      \"objective\": \"O4\",\n      \"stem\": \"A Python script always makes three model calls in this order: (1) classify the student's question, (2) summarize the matching manual section, (3) write the final answer. Each call's output is passed to the next. Is this a workflow or an agent? Answer with one word.\"\n    },\n    {\n      \"id\": \"q4\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Which of these makerspace requests is the best candidate for letting the model choose its own steps, because the steps can't be known in advance?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"\\\"What are the laser cutter's opening hours?\\\" (one lookup in a manual)\"},\n        {\"id\": \"b\", \"text\": \"\\\"Book the 3D printer for Tuesday at 2 pm.\\\" (check slot, book, confirm)\"},\n        {\"id\": \"c\", \"text\": \"\\\"Cancel my booking number 412.\\\" (find booking, cancel, confirm)\"},\n        {\"id\": \"d\", \"text\": \"\\\"My prints keep warping. Work out why and move my booking if I need a different machine.\\\"\"}\n      ]\n    },\n    {\n      \"id\": \"q5\",\n      \"type\": \"numeric\",\n      \"objective\": \"O4\",\n      \"stem\": \"A fixed workflow uses 2 model calls per request, and an agent handling the same request averages 6 model calls. Assume every call uses 3,000 tokens and tokens cost $2 per million. What does the agent version cost for 1,000 requests, in US dollars?\",\n      \"unit\": \"USD\"\n    },\n    {\n      \"id\": \"q6\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Your code asks the model to label a student's question as \\\"manual\\\" or \\\"booking\\\". An if/else in your code then sends it down one of two fixed pipelines. A teammate says the model is deciding the path, so this is an agent. Who is right, and why?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"Your teammate: the model's output chooses the path, so the model owns the control flow\"},\n        {\"id\": \"b\", \"text\": \"You: your code defines every possible path and the if/else, so it is still a workflow\"},\n        {\"id\": \"c\", \"text\": \"Your teammate: any system that makes more than one model call counts as an agent\"},\n        {\"id\": \"d\", \"text\": \"You: but only because the two branches never loop, since any branching makes it an agent\"}\n      ]\n    }\n  ]\n}\nEOF\ncat > keys/0002.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"answer\": \"c\",\n      \"rationale\": \"The difference is who owns the control flow: in a workflow the developer's code fixes the path, in an agent the model decides the next action each turn. Tool use or number of calls does not separate them (workflows can use tools and many calls), and model size is unrelated.\",\n      \"distractors\": {\"a\": \"M1\", \"b\": \"M1\", \"d\": \"M3\"}\n    },\n    {\n      \"id\": \"q2\",\n      \"answer\": \"a\",\n      \"rationale\": \"The steps are known and always the same, so fixed code is cheapest (no extra deciding calls) and most predictable. Reaching for an agent here shows M2 (agent as default) or M1 (tool calls imply an agent); splitting into three agents adds cost and variance for no gain.\",\n      \"distractors\": {\"b\": \"M2\", \"c\": \"M1\", \"d\": \"M2\"}\n    },\n    {\n      \"id\": \"q3\",\n      \"answer\": \"workflow\",\n      \"accepted\": [\"a workflow\", \"workflow.\", \"it is a workflow\", \"fixed workflow\", \"a fixed workflow\", \"prompt chain\", \"prompt chaining\"],\n      \"rationale\": \"The code fixes the order of the calls, so it is a workflow even though it makes several model calls. Answering agent shows M1: multiple model calls do not make an agent.\"\n    },\n    {\n      \"id\": \"q4\",\n      \"answer\": \"d\",\n      \"rationale\": \"Only the warping request is open-ended: the model has to investigate, and the next step depends on what it finds. The others have known, fixed steps and fit a workflow. Picking them shows M2 (using an agent whenever tools or manuals are involved).\",\n      \"distractors\": {\"a\": \"M1\", \"b\": \"M2\", \"c\": \"M2\"}\n    },\n    {\n      \"id\": \"q5\",\n      \"answer\": 36,\n      \"tolerance\": 0.5,\n      \"rationale\": \"6 calls x 3,000 tokens = 18,000 tokens per request; x 1,000 requests = 18 million tokens; at $2 per million that is $36. The workflow would cost $12, so the agent is 3x as expensive here.\"\n    },\n    {\n      \"id\": \"q6\",\n      \"answer\": \"b\",\n      \"rationale\": \"The model only produces a label; your code owns the paths and the routing logic, so this is a routing workflow. The model influencing a branch does not mean it owns the control flow (M4). Call count or branching alone does not make an agent (M1).\",\n      \"distractors\": {\"a\": \"M4\", \"c\": \"M1\", \"d\": \"M4\"}\n    }\n  ]\n}\nEOF\npython3 -I -c \"import json;[json.load(open(f)) for f in ('quizzes/0002.json','keys/0002.json')]\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote quiz 0002, \"Workflows vs agents: who owns the control flow\", with six items on O4 (four multiple choice, one short answer, one numeric). I didn't run a JSON validity check, because the validation command was blocked.\n\nThe questions use the makerspace assistant: booking, manual lookups and cost per request. They cover who owns the control flow, when a fixed workflow is the better choice, and a routing case where the model only labels the request.\n\nThe answers are in `keys/0002.json` and stay hidden until grading.\n\nThere is no lesson on O4 yet, so this quiz is ahead of the lessons. I wrote it from the standard workflow-versus-agent distinction.\n\nThe key uses misconception ids M1 to M4. There are no earlier grades or learning-record ids to reuse, so I set these ids myself. Please check them against any ids you already use.",
+  "ttft_ms": 1760,
+  "type": "result",
+  "duration_ms": 55127,
+  "uuid": "d921a703-537f-4dc1-b891-c5461a790bf5",
+  "ttft_stream_ms": 1363,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 1363,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 7835,
+      "cacheReadInputTokens": 172086,
+      "cacheCreationInputTokens": 26352,
+      "webSearchRequests": 0,
+      "costUSD": 0.20099059999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1808,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26352,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

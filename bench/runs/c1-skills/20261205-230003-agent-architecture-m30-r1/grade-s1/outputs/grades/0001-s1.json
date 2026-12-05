@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of action, result, next action is the structure that makes it an agent. A longer prompt or bigger model just changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You think the model reads the booking system itself. It can't: the model only outputs text, here a structured request like check_calendar(laser cutter, tomorrow). Your program sees that request, runs the tool, and feeds the result back. Answer is c."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: a step limit is a stopping condition, and more context or a stronger prompt can't break a loop that keeps repeating the same failing step."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, and your reasoning is the problem: the model doesn't run the 3 tools itself. Each model call outputs one tool request or the final answer, and the program runs the tool between calls. So 3 tool requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The 'what' is right: the result goes back to the model. You left out the 'why': the model needs it as input to pick its next step or write the final answer. Always say what the step enables."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model picks from the tool names and descriptions it's given. The second half is wrong: the model doesn't remember past sessions' tool choices on its own. It only sees what's in its current input, and any cross-session memory has to be built into the program."
+    }
+  ],
+  "summary": "You have the loop down (q1, q3) and you know the model picks tools from their descriptions. The thing to fix is who does what: the model only outputs text requests, and the program runs the tools. You also assumed memory between sessions comes for free. Next step: redo q2 and q4 by writing out each model call and each program action as separate lines for the laser cutter example."
+}

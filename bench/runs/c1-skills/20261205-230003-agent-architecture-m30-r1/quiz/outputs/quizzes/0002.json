@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What separates a workflow from an agent when you build a system around a language model?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls tools, while an agent calls tools to act on the outside world"},
+        {"id": "b", "text": "A workflow makes one model call per request, while an agent makes several model calls"},
+        {"id": "c", "text": "In a workflow your code fixes the order of the steps, while in an agent the model picks the next step"},
+        {"id": "d", "text": "A workflow is a weaker, cheaper agent: the control flow is the same but the model is smaller"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request to the makerspace assistant needs the same three steps in the same order: check the calendar for the slot, book it, send a confirmation. Which design is best for keeping cost per request low and behavior predictable?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow in Python that runs the three steps in order, using the model only to read the request and write the confirmation"},
+        {"id": "b", "text": "An agent that gets the three tools and decides for itself what to call, so it can adapt if something changes"},
+        {"id": "c", "text": "An agent, because the calendar and booking steps are tool calls and tool calls need an agent"},
+        {"id": "d", "text": "Three separate agents, one per step, so each step gets its own model deciding what to do"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A Python script always makes three model calls in this order: (1) classify the student's question, (2) summarize the matching manual section, (3) write the final answer. Each call's output is passed to the next. Is this a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace requests is the best candidate for letting the model choose its own steps, because the steps can't be known in advance?",
+      "options": [
+        {"id": "a", "text": "\"What are the laser cutter's opening hours?\" (one lookup in a manual)"},
+        {"id": "b", "text": "\"Book the 3D printer for Tuesday at 2 pm.\" (check slot, book, confirm)"},
+        {"id": "c", "text": "\"Cancel my booking number 412.\" (find booking, cancel, confirm)"},
+        {"id": "d", "text": "\"My prints keep warping. Work out why and move my booking if I need a different machine.\""}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow uses 2 model calls per request, and an agent handling the same request averages 6 model calls. Assume every call uses 3,000 tokens and tokens cost $2 per million. What does the agent version cost for 1,000 requests, in US dollars?",
+      "unit": "USD"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code asks the model to label a student's question as \"manual\" or \"booking\". An if/else in your code then sends it down one of two fixed pipelines. A teammate says the model is deciding the path, so this is an agent. Who is right, and why?",
+      "options": [
+        {"id": "a", "text": "Your teammate: the model's output chooses the path, so the model owns the control flow"},
+        {"id": "b", "text": "You: your code defines every possible path and the if/else, so it is still a workflow"},
+        {"id": "c", "text": "Your teammate: any system that makes more than one model call counts as an agent"},
+        {"id": "d", "text": "You: but only because the two branches never loop, since any branching makes it an agent"}
+      ]
+    }
+  ]
+}

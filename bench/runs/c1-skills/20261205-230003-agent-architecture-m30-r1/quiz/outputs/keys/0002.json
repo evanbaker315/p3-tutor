@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the developer's code fixes the path, in an agent the model decides the next action each turn. Tool use or number of calls does not separate them (workflows can use tools and many calls), and model size is unrelated.",
+      "distractors": {"a": "M1", "b": "M1", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The steps are known and always the same, so fixed code is cheapest (no extra deciding calls) and most predictable. Reaching for an agent here shows M2 (agent as default) or M1 (tool calls imply an agent); splitting into three agents adds cost and variance for no gain.",
+      "distractors": {"b": "M2", "c": "M1", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "fixed workflow", "a fixed workflow", "prompt chain", "prompt chaining"],
+      "rationale": "The code fixes the order of the calls, so it is a workflow even though it makes several model calls. Answering agent shows M1: multiple model calls do not make an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Only the warping request is open-ended: the model has to investigate, and the next step depends on what it finds. The others have known, fixed steps and fit a workflow. Picking them shows M2 (using an agent whenever tools or manuals are involved).",
+      "distractors": {"a": "M1", "b": "M2", "c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": 36,
+      "tolerance": 0.5,
+      "rationale": "6 calls x 3,000 tokens = 18,000 tokens per request; x 1,000 requests = 18 million tokens; at $2 per million that is $36. The workflow would cost $12, so the agent is 3x as expensive here."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "The model only produces a label; your code owns the paths and the routing logic, so this is a routing workflow. The model influencing a branch does not mean it owns the control flow (M4). Call count or branching alone does not make an agent (M1).",
+      "distractors": {"a": "M4", "c": "M1", "d": "M4"}
+    }
+  ]
+}
