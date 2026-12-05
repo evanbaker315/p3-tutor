@@ -9,26 +9,24 @@ The question under each heading is there to get you started; delete it when you 
 
 ## How I like things explained
 
-<!-- Big picture first, or a concrete example first? Analogies, diagrams, math, code, stories? -->
-Start with a concrete example, then give the general idea.
-Define each new term the first time it appears.
+
+Simple English, concrete examples first, followed by the theory. Step by step explanations for complicated topics.
 
 ## Examples I relate to
 
-<!-- Your major, your hobbies, your job, sports, games, cooking: whatever makes an example click for you. -->
-Everyday situations, and simple engineering examples.
+
+Programming, software engineering, AI, and real world applications.
 
 ## How long and how dense
 
-<!-- Short and dense, or roomy with more worked examples? Bullet points or paragraphs? -->
-Short paragraphs in plain language, one idea at a time, with a worked example for anything new.
 
+Short and straight to the point. More detail for difficult concepts, but don't spend time explaining obvious stuff.
 ## How I like feedback
 
-<!-- Blunt or gentle? Just the fix, or the reasoning too? How much praise? -->
-Tell me plainly what was right and what was wrong, why, and what to do next.
+
+Blunt and direct. Explain what was wrong, why it was wrong, and how to fix it. No unnecessary praise.
 
 ## How I like to be talked to
 
-<!-- Casual or formal? Questions back to make me think, or straight answers? -->
-Friendly and direct, without filler or flattery.
+
+Casual and informal. Assume basic technical knowledge. Don't sound like a textbook or make simple things sound complicated.
