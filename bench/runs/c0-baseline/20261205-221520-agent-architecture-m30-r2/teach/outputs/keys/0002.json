@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls or sessions; it only sees the input the program sends. With nothing saved and loaded, Monday is unknown. Options b, c and d each assume automatic memory.",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The result is appended after call 2, so calls 3, 4 and 5 read it: three calls. Answering 5 counts calls that ran before the result existed; 1 assumes it is dropped after one use."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Every later call re-reads the tool result, so returning only the few relevant passages with their sources cuts tokens and keeps the answer checkable. A larger window (b) does not reduce tokens; a style instruction (c) does not change what is re-read; a whole manual (d) is worse."
+    },
+    {
+      "id": "q4",
+      "answer": "A student's training status (or a booking); the program loads it from storage into the next session's context, for example by a lookup tool or by reading a memory file at the start.",
+      "accepted": [
+        "Training status saved in a database, looked up and put into the context next session",
+        "Bookings or notes saved to a file, which the program reads back into the context",
+        "Student preferences stored in a file or database and loaded into the context at the start of the next session"
+      ],
+      "rationale": "Full credit needs both parts: something saved outside the model, and the program putting it back into the context. Saying the model remembers it is wrong (M3); naming only what to save is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "It would put a huge number of tokens in every call, which costs a lot, may exceed the window, and can make recall worse.",
+      "accepted": [
+        "Too costly because every call re-reads all the manuals",
+        "It would not fit in the context window",
+        "Very long contexts hurt accuracy (context rot)",
+        "Too many tokens re-billed on every call"
+      ],
+      "rationale": "Any one of cost per call, the window limit or context rot is a full answer. Reasons unrelated to context, such as manuals being copyrighted, are wrong."
+    }
+  ]
+}

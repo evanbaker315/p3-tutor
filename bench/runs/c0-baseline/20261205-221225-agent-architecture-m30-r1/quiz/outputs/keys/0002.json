@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the program's code decides the sequence of steps, in an agent the model decides what to do next. Both can use tools (a) and both can call the model many times (b); a workflow can contain model calls (d).",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the order of the steps, so this is a workflow even though the model is called twice and the program uses tools. Using a model (b) or tools (c) does not make a system an agent; what matters is whether the model chooses the next step. Workflows can include model calls (d).",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "it is the model", "the model decides", "the llm"],
+      "rationale": "In an agent the model chooses the next action (another tool call, or the final answer) while the program just carries it out and loops. Answering 'the program' describes a workflow."
+    },
+    {
+      "id": "q4",
+      "answer": 800,
+      "tolerance": 0,
+      "rationale": "The agent makes 7 x 200 = 1400 calls and the workflow 3 x 200 = 600, a difference of (7 - 3) x 200 = 800 calls. This is why a fixed workflow is easier to budget for: its call count is known in advance, while the agent's depends on the model's choices."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Checking training and then booking follows the same steps in the same order every time, so fixed code can own the flow, cheaper and more predictable. The other three need the model to decide which lookups or questions come next, which suits an agent."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "An agent decides its own number of steps, so cost and behaviour vary and are harder to test; fixed steps for predictable parts cost less and can be tested. Agents are not always more accurate (a), their cost is not automatically bounded (b), and workflows can use models (c)."
+    }
+  ]
+}

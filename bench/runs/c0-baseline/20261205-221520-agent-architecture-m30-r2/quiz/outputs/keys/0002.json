@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow, the program's code fixes the steps and their order; in an agent, the model decides the next step and tool at run time. Tool use (a), the number of model calls (b) and whether a model is used (d) do not separate them, since workflows can chain several model calls and use tools."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code decides every step and the order, and the model only writes the answer, so this is a workflow. Using a model or a tool does not make something an agent (a, c), and the number of model calls is not the test (d): a workflow can use many calls, and the reason given in d is wrong."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps are known and never change, code can run them directly: it is predictable and cheaper, because no model calls are spent deciding what to do next. Options a and b assume that model-chosen steps add reliability or flexibility the task does not need, and c is false: code can call tools in a fixed order."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An agent pays off when the path cannot be written in advance: here the next check depends on what the previous one found. The other three have steps that are known beforehand (look up one manual, record a slot, send a scheduled reminder), so fixed code handles them more cheaply and predictably."
+    },
+    {
+      "id": "q5",
+      "answer": "A workflow runs the known steps in code, so it spends no extra model calls on deciding each next step, while an agent pays for a model call (reading the growing context) at every step.",
+      "accepted": [
+        "The agent spends extra model calls deciding what to do next, and the workflow does not.",
+        "A workflow needs fewer model calls because code, not the model, chooses the steps.",
+        "An agent calls the model at every step to choose the action, so it uses more tokens; a workflow only calls the model where needed."
+      ],
+      "rationale": "The core is that an agent spends model calls (and tokens, as context grows) on choosing each next step, while a workflow's code makes that choice for free. Partial credit for saying only that agents are 'more expensive' or 'less predictable' without that reason."
+    },
+    {
+      "id": "q6",
+      "answer": "Who decides the next step: the program's code (workflow) or the model at run time (agent)?",
+      "accepted": [
+        "Who owns the control flow: the code or the model?",
+        "Does the code fix the order of steps, or does the model choose each next step?",
+        "Who decides what happens next, the code or the model?"
+      ],
+      "rationale": "Having a model, tools or several steps does not make a system an agent; a workflow has all three. The test is who owns the control flow: predefined code paths mean a workflow, and the model directing its own steps and tool use means an agent. Answers that count tools, steps or model calls miss this."
+    }
+  ]
+}

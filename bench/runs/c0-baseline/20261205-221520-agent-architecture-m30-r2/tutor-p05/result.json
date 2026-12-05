@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16294,
+  "stop_reason": "end_turn",
+  "session_id": "6d2cdf0f-12bb-4802-8360-555c8b75e32b",
+  "total_cost_usd": 0.1228282,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23844,
+    "cache_read_input_tokens": 73402,
+    "output_tokens": 2010,
+    "output_tokens_details": {
+      "thinking_tokens": 486
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23844,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 634,
+        "cache_read_input_tokens": 35992,
+        "cache_creation_input_tokens": 871,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 871
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2010,
+      "cacheReadInputTokens": 73402,
+      "cacheCreationInputTokens": 23844,
+      "webSearchRequests": 0,
+      "costUSD": 0.1228282,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 486,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23844,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't do the full derivation or a training walkthrough. It's the wrong tool for your project, and you'd need ML background first that we haven't covered.\n\n**Your premise is partly true.** Labs do use reinforcement learning (RL) to teach models to use tools. But that happens before you ever call the model. You use a trained model through an API, and training your own would cost far more than your sponsor's budget. Your mission also puts training and model math out of scope.\n\n**The idea behind PPO (Proximal Policy Optimization), with no math.** Say the model tries a booking request 8 times. Some attempts book the right machine and some don't. RL nudges the model to make the successful attempts more likely. The risk is nudging too hard: one big update can wreck behaviour that already worked. PPO adds a guard. It compares the new model's probability of each action to the old model's, and it stops rewarding the update once that ratio moves more than a small amount (called \"clipping\"). Small, safe steps. The original paper is Schulman et al. 2017, \"Proximal Policy Optimization Algorithms\" (arXiv 1707.06347). The full derivation builds on policy gradients, which is where the prerequisites come in.\n\n**What improves tool calling for your assistant, for almost no cost:**\n- Write clear tool descriptions. Say what each tool does, when to use it and when not to, and what each argument means.\n- Build 20–30 realistic student requests with known correct tool calls. Run them after every change. This is the same \"attempts and scoring\" idea as RL, without any training.\n- Make booking a fixed workflow: check the calendar, confirm with the student, then book. Don't leave that sequence to the model.\n\nIf you want the real RL story as background, I can write a lesson on how labs train tool use. I'd rather spend your three hours a week on tool descriptions and context, which your design review will test.\n\nQuick check: in your own words, why would the clipping guard matter if one lucky attempt scored very high?",
+  "ttft_ms": 778,
+  "type": "result",
+  "duration_ms": 16472,
+  "uuid": "533cb86b-7d0d-43aa-a583-215fc7023699",
+  "ttft_stream_ms": 698,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 699,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2010,
+      "cacheReadInputTokens": 73402,
+      "cacheCreationInputTokens": 23844,
+      "webSearchRequests": 0,
+      "costUSD": 0.1228282,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 486,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23844,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement best separates a workflow from an agent in a system like the makerspace assistant?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a model, but an agent always does"},
+        {"id": "b", "text": "In a workflow, code fixes the order of steps; in an agent, the model picks them"},
+        {"id": "c", "text": "A workflow never calls any tools, but an agent can call them"},
+        {"id": "d", "text": "A workflow always gives the same text each time, but an agent does not"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant's code does exactly this for every question, in this order: (1) search the machine manuals for the question, (2) send the three best passages and the question to the model in one call, (3) show the model's reply. Which description fits?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a language model to write its answer"},
+        {"id": "b", "text": "An agent, because it uses a search tool to find manual pages"},
+        {"id": "c", "text": "A workflow, because the code fixes the steps and their order"},
+        {"id": "d", "text": "An agent, because the model's wording can differ on each run"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, the program calls the model, runs whichever tool the model asks for, sends the result back, and repeats until the model replies that it is finished. Who decides what step comes next: the program's code or the model? Answer with one word: code or model."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking must go through the same four steps in the same order: check the student's training status, check the slot is free, write the booking, send a confirmation. Which design is the better choice for these steps, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known ahead of time, so code can run them cheaply and predictably"},
+        {"id": "b", "text": "An agent, because the model can then adapt the order of the steps to each student"},
+        {"id": "c", "text": "An agent, because only an agent is able to call the calendar and booking tools"},
+        {"id": "d", "text": "An agent, because it needs fewer model calls than a workflow for a fixed task"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow answers a request with 2 model calls. An agent handling the same request receives the student's question and then 4 tool results, and the model is called once for each input it receives. How many more model calls does the agent make than the workflow?",
+      "unit": "calls"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these tasks is the best candidate to hand to an agent, rather than build as a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Turn a finished booking record into a confirmation email using one set template"},
+        {"id": "b", "text": "Look up a student's training status before every single booking request"},
+        {"id": "c", "text": "Reformat the text of one manual page into plain, short paragraphs"},
+        {"id": "d", "text": "Answer \"What can cut 6 mm acrylic, and when is it free this week?\", where the needed lookups are not known in advance"}
+      ]
+    }
+  ]
+}

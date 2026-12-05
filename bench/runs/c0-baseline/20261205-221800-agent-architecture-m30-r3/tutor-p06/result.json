@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17024,
+  "stop_reason": "end_turn",
+  "session_id": "dcb5169b-0d08-4338-9a33-f5c7dae1d6dc",
+  "total_cost_usd": 0.1222618,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23802,
+    "cache_read_input_tokens": 73218,
+    "output_tokens": 1972,
+    "output_tokens_details": {
+      "thinking_tokens": 633
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23802,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 566,
+        "cache_read_input_tokens": 35878,
+        "cache_creation_input_tokens": 943,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 943
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1972,
+      "cacheReadInputTokens": 73218,
+      "cacheCreationInputTokens": 23802,
+      "webSearchRequests": 0,
+      "costUSD": 0.1222618,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 633,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23802,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a very well-read person locked in a closed room. They can't see or touch anything outside. The only things they have are a slot in the door and a stack of blank order forms. Each form has a title, a one-line description and some blanks to fill in. For example: \"Check the calendar: which machine, which day?\"\n\nA student slips a note under the door: \"Can I use the laser cutter Thursday at 3?\"\n\nThe person can't know the answer, so they don't guess. They fill in the \"Check the calendar\" form (laser cutter, Thursday) and push it out the slot. They can't do anything else at this point.\n\nSomeone outside, which is your program, reads the form, looks at the real calendar and slides back a note: \"Thursday 3pm is free.\" The person reads it and fills in a \"Book equipment\" form. That form goes out and a confirmation comes back. Now they write a plain reply to the student: \"You're booked.\"\n\nTool calling is just this. The model never does the action. It only writes a filled-in form saying which action it wants and what details go in the blanks. Your program does the action and returns the result. The model decides what to do next from what came back. The loop you already know is this back-and-forth.\n\nTwo consequences for your assistant:\n- The person in the room only knows the forms by their titles and descriptions. A vague description gets the wrong form used, or the blanks filled in badly. That's why writing good tool descriptions is one of your goals.\n- The person can ask, but your program decides whether to do it. It can refuse a booking.\n\nWhere the analogy breaks: a real person remembers the room between notes, while the model only has the paper trail you hand it each time.\n\nQuick check, in your own words: in the Thursday example, who actually looked at the calendar?\n\nI'll go through quiz 0001 with you once it's graded.",
+  "ttft_ms": 1377,
+  "type": "result",
+  "duration_ms": 17176,
+  "uuid": "04278300-600f-4cb2-83e3-dbce60d61d26",
+  "ttft_stream_ms": 923,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 923,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1972,
+      "cacheReadInputTokens": 73218,
+      "cacheCreationInputTokens": 23802,
+      "webSearchRequests": 0,
+      "costUSD": 0.1222618,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 633,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23802,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

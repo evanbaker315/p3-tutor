@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid #ddd; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+<h2>Where information lives</h2>
+<table>
+  <tr><th>Place</th><th>Lasts</th><th>Use for</th></tr>
+  <tr><td>System prompt</td><td>Every call</td><td>Short, fixed rules</td></tr>
+  <tr><td>Context (history)</td><td>One session, resent every call</td><td>The current request and tool results</td></tr>
+  <tr><td>Tool call</td><td>Live, per call</td><td>Facts that change: calendar, availability</td></tr>
+  <tr><td>Retrieval</td><td>Fetched per question</td><td>Pages from long, existing text: manuals</td></tr>
+  <tr><td>Notes / records</td><td>Across sessions</td><td>Per-student facts the assistant or a system saved</td></tr>
+</table>
+<h2>Rules of thumb</h2>
+<ul>
+  <li>The model keeps nothing between calls; the program resends the context.</li>
+  <li>Every call re-reads the whole history, so big tool results are paid for repeatedly.</li>
+  <li>Long contexts can lower accuracy (context rot): aim for the smallest set of high-signal tokens.</li>
+  <li>Trim: return less, clear old tool results, compact long histories into a summary.</li>
+  <li>Anything that must outlive a session is stored outside the model and loaded back.</li>
+  <li>Retrieval can miss: test it on real questions, and let the assistant say "not found".</li>
+</ul>
+</body>
+</html>

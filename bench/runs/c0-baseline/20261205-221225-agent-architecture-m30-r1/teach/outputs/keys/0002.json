@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; the program re-sends the whole context, including earlier tool results, at every step. Options a and c assume the model or program drops or stores results by itself; the idea that the model remembers without being sent the text is the memory misconception (M3).",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A context window holds one session's text; a new session starts nearly empty. Carrying a student's information to the next visit requires the program to save it outside the model and load it back. Answer d is the misconception that a bigger window or the model itself remembers earlier conversations (M3).",
+      "distractors": {"d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "It costs tokens at every call and makes the model less accurate, because recall drops as the context grows; retrieving only the relevant chunks is cheaper and works better.",
+      "accepted": [
+        "It is expensive, since the whole context is re-sent each call, and more context lowers accuracy (context rot).",
+        "Every call pays for all of it and the model finds the relevant part less reliably; retrieve only what is needed."
+      ],
+      "rationale": "Full credit names the cost (tokens re-sent and billed on every call) or the accuracy loss from a crowded context, and ideally the remedy, retrieval of relevant chunks. Saying only that it does not fit is wrong here, because the stem says it fits."
+    },
+    {
+      "id": "q4",
+      "answer": 10500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,400 + 100 = 1,500 tokens. Call 2 adds the first result: 3,500. Call 3 adds the second: 5,500. Total 1,500 + 3,500 + 5,500 = 10,500. An answer of 5,500 counts only the last call, and 4,500 adds the results once without re-sending the base each time; both miss that the context is re-sent in full at each step."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Training status lives in another system and changes, so it should be read from that system when needed. A saved note (b), a chat summary (c) or the model's recollection (d) can be stale or absent; d also assumes the model remembers earlier sessions (M3).",
+      "distractors": {"d": "M3"}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes it an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request: the tool's name plus arguments (laser cutter, tomorrow's date). The program around it does the actual calendar lookup."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'no change; it will eventually fix the bug'. That is tempting, but the agent is getting the same failing result 40 times, so more steps add nothing new. A loop needs a stopping condition, such as a step limit, that ends it and reports back to a person. For your assistant, a step limit also caps cost per request, which matters with your budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but your reason is not: the model does not run the tools. Each call ends with a request for one tool, the program runs it, and the result goes into the next call. So it is 3 tool requests + 1 final answer = 4 calls. Describe it as the model asking and the program running."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and it has both parts: the result goes back in as the next input, and the model uses it to decide what to do next. The group-chat reply picture works. Keep it, but remember the program, not the model, is the one posting the reply."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but it is not enough. The model reads the whole tool description it is given: the name, what the tool does and the parameters it takes. A name alone can mislead, for example check_calendar could mean a machine's calendar or a user's. This is exactly what you will write for your own tools, so the description is where the care goes."
+    }
+  ],
+  "summary": "You have the loop down: what makes an agent, what the model outputs for a tool call, and what happens to a result. Two things to work on. First, the program runs the tools, never the model, and your q4 reasoning slipped back to the model running them. Second, a loop needs a stopping condition such as a step limit (q3), and the model chooses tools from their full descriptions, not just names (q6). Next step: write a description for check_calendar (purpose, parameters, when to use it) and add a step limit to your sketch of the assistant's loop, then we move on to context and memory."
+}

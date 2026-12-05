@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; the program resends the history, and the model uses only what is in that call's context. Options a and d say the model remembers earlier calls itself, which is the memory misconception; option c is wrong because the program resends the earlier history, not only the newest result.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 7400,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 1,000 + 100 = 1,100; call 2 reads 1,600; call 3 reads 2,100; call 4 reads 2,600. The total is 1,100 + 1,600 + 2,100 + 2,600 = 7,400. An answer of 2,600 counts only the last call and misses that every call rereads the whole history; 2,600 shows that mistake."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval searches an existing collection, like the manuals, for the few relevant chunks. Student preferences are notes (b), live availability is a tool call (c), and a standing rule belongs in the system prompt (d).",
+      "distractors": {}
+    },
+    {
+      "id": "q4",
+      "answer": "The model's recall of information in the context gets less accurate as the context grows (context rot), so the relevant detail can be missed.",
+      "accepted": [
+        "context rot",
+        "the model can miss the relevant information among all the extra text",
+        "irrelevant text distracts the model and lowers accuracy",
+        "it is slower and the model loses track of the important part"
+      ],
+      "rationale": "As the number of tokens grows, the model's ability to recall information from the context decreases, so extra text can bury the relevant page. Answering only that it costs more repeats what the question excluded, and answering that the window overflows is a limit problem, not an accuracy one."
+    },
+    {
+      "id": "q5",
+      "answer": "The training status is stored outside the model, in a database or notes, and the program loads it into the context when the student returns.",
+      "accepted": [
+        "Save it in a database or a note and load it into the context next session",
+        "Write it to storage (a file or table) and read it back at the start of the next session",
+        "The program stores the fact and puts it back into the context later"
+      ],
+      "rationale": "Full credit needs both parts: it is saved somewhere outside the model, and it is put back into the context at the next session. Saying the model will remember it, or that a larger context window will keep it, shows the memory misconception.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Everything in the context is re-read and billed on every call, and a very long context makes it harder for the model to recall the one relevant page. A big window means the text can fit, not that putting it all in is wise. Option a is wrong because the model does not refuse a text that fits; options c and d are wrong because the system prompt is resent on every call within a session.",
+      "distractors": {"c": "M3", "d": "M3"}
+    }
+  ]
+}

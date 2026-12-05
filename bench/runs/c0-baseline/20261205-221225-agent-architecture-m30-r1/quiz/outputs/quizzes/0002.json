@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement best separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow can call tools, while an agent only writes text"},
+        {"id": "b", "text": "A workflow calls the model once, while an agent calls it often"},
+        {"id": "c", "text": "In a workflow the code fixes the steps; in an agent the model picks them"},
+        {"id": "d", "text": "A workflow never involves a model, while an agent always involves one"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant handles every booking request the same way. Step 1: the model turns the student's message into a machine name, date and time. Step 2: the program checks the calendar. Step 3: if the slot is free, the program books it. Step 4: the model writes a confirmation message. The order never changes. How should this design be classified?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code fixes the order and the model only fills in two steps"},
+        {"id": "b", "text": "An agent, because the model writes the confirmation message"},
+        {"id": "c", "text": "An agent, because the program uses a calendar tool and a booking tool"},
+        {"id": "d", "text": "Neither, because a program with fixed steps cannot use a model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In an agent, what decides which step happens next after a tool result comes back: the model or the program code around it? Answer in a few words."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The team compares two designs for answering questions. The fixed workflow always makes exactly 3 model calls per request. The agent averages 7 model calls per request, because it decides for itself how many steps to take. With 200 requests in a week, how many more model calls does the agent make than the workflow? Count model calls only.",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team wants to make one part of the assistant a fixed workflow. Which part is the best candidate?",
+      "options": [
+        {"id": "a", "text": "Answering open questions such as why a 3D print keeps warping"},
+        {"id": "b", "text": "Checking a student's training, then booking a slot, in the same order each time"},
+        {"id": "c", "text": "Handling a request that may need manuals, the calendar or a clarifying question"},
+        {"id": "d", "text": "Comparing two machines to suggest which suits a student's project best"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At a design review, a teammate says: \"Let's make the whole assistant an agent, since an agent can handle anything.\" The sponsor's model budget is small. Which reply is the strongest?",
+      "options": [
+        {"id": "a", "text": "An agent is always more accurate than a workflow, so the cost is worth paying"},
+        {"id": "b", "text": "An agent only calls the model as often as needed, so extra cost is not a concern"},
+        {"id": "c", "text": "A workflow cannot use a model, so it could not answer the students' questions"},
+        {"id": "d", "text": "An agent chooses its own number of steps, so fixed steps are cheaper and easier to test"}
+      ]
+    }
+  ]
+}

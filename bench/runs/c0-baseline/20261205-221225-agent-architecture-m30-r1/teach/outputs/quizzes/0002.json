@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant answers one request in three model calls, and the second call's tool result is a 3,000-token manual section. Which statement about the third call's input is correct?",
+      "options": [
+        {"id": "a", "text": "It holds only the newest tool result, since earlier ones were used"},
+        {"id": "b", "text": "It holds the manual section, because the program sends it again"},
+        {"id": "c", "text": "It lacks the manual section, since the model stored it by itself"},
+        {"id": "d", "text": "It holds a short summary, which the model writes without being asked"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team member says: \"We will use a model with a huge context window, so the assistant will remember each student from one visit to the next.\" What is wrong with this plan?",
+      "options": [
+        {"id": "a", "text": "A huge window is too slow, so it cannot be used in a chat"},
+        {"id": "b", "text": "A huge window needs an extra memory tool in order to work"},
+        {"id": "c", "text": "A window only covers one session; carrying over needs saved data"},
+        {"id": "d", "text": "Nothing is wrong; a large window keeps all earlier visits"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, why is putting all of your makerspace's machine manuals into the context of every call a poor design, even when they fit in the window?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Each model call's input is the system prompt plus tool descriptions (1,400 tokens in total), the student's question (100 tokens), and every tool result so far. A request takes three calls: the first has no tool result yet, then each of two tool results adds 2,000 tokens, which the next call includes. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's laser-cutter training expires next month and the training database is updated by staff. Where should the assistant get the student's current training status when they ask to book?",
+      "options": [
+        {"id": "a", "text": "A tool call to the training database, made at the time of the request"},
+        {"id": "b", "text": "A note the assistant saved the day the student finished training"},
+        {"id": "c", "text": "A summary of the student's last chat, loaded at session start"},
+        {"id": "d", "text": "The model's own recollection of training from earlier sessions"}
+      ]
+    }
+  ]
+}

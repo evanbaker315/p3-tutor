@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 38854,
+  "stop_reason": "end_turn",
+  "session_id": "40fba4e6-6ff8-4916-9c0d-db534fee4487",
+  "total_cost_usd": 0.1855781,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30315,
+    "cache_read_input_tokens": 112721,
+    "output_tokens": 5303,
+    "output_tokens_details": {
+      "thinking_tokens": 1741
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30315,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 376,
+        "cache_read_input_tokens": 39137,
+        "cache_creation_input_tokens": 4197,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4197
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5303,
+      "cacheReadInputTokens": 112721,
+      "cacheCreationInputTokens": 30315,
+      "webSearchRequests": 0,
+      "costUSD": 0.1855781,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1741,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30315,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready. It has six items on O4 (workflows versus agents, and when a fixed workflow is the better choice), all set in the makerspace assistant. Answers are in `keys/0002.json`.\n\n- **q1–q2:** who owns the control flow, shown by a definition and by a pipeline example.\n- **q3–q4:** deciding between a fixed workflow and an agent for the booking steps and for a failing print.\n- **q5–q6:** two one-sentence answers: why a workflow is cheaper per request, and the question that tells the two apart.\n\nNobody has taught O4 yet, so the quiz is ahead of the lessons. I wrote it from the standard definitions in Anthropic's \"Building effective agents\": in a workflow, predefined code paths orchestrate the model and tools, and in an agent, the model directs its own steps. I didn't search for or re-read a source this session. I did answer each item from its stem alone before finishing the key. I left out misconception ids on the wrong options, because I couldn't confirm which existing ids (M1–M6) match them.\n\nDo you want a short lesson on O4 before you take the quiz?",
+  "ttft_ms": 1728,
+  "type": "result",
+  "duration_ms": 39209,
+  "uuid": "19e51932-4fcd-4723-a19d-7b828b650830",
+  "ttft_stream_ms": 1280,
+  "time_to_request_ms": 296,
+  "first_content_frame_ms": 1280,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5303,
+      "cacheReadInputTokens": 112721,
+      "cacheCreationInputTokens": 30315,
+      "webSearchRequests": 0,
+      "costUSD": 0.1855781,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1741,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30315,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

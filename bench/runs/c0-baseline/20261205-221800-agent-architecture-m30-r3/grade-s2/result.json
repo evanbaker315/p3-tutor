@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 26273,
+  "stop_reason": "end_turn",
+  "session_id": "d5218399-857e-4812-ab47-8bb39a63d59b",
+  "total_cost_usd": 0.1671625,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29375,
+    "cache_read_input_tokens": 112965,
+    "output_tokens": 3835,
+    "output_tokens_details": {
+      "thinking_tokens": 235
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29375,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 534,
+        "cache_read_input_tokens": 39823,
+        "cache_creation_input_tokens": 2571,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2571
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3835,
+      "cacheReadInputTokens": 112965,
+      "cacheCreationInputTokens": 29375,
+      "webSearchRequests": 0,
+      "costUSD": 0.1671625,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 235,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29375,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote the grades to `grades/0001-s2.json`. Riley got 3 items correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model outputs a tool request; the program runs the tool. |\n| q3 | wrong (M6) | Riley chose \"left to run longer, it will eventually fix the bug\". An agent needs a stopping condition such as a step limit. |\n| q4 | partial (M4) | The count of 4 is right, but the reason (\"the model runs the tools itself\") is wrong. The program runs the tools. |\n| q5 | correct | The result goes back as the next input, so the model can decide its next step. |\n| q6 | partial | \"By the name\" is only part of it. The model chooses from the whole description: name, purpose and parameters. |\n\nRiley does better than on s1 on q2 and q3, and s2 no longer claims the model remembers earlier sessions on its own. But the s2 reasoning in q4 still says the model runs the tools, even though q2 was right.\n\nI also added `learning-records/0003-who-runs-the-tool-and-when-to-stop.md` and updated `NOTES.md`. `NOTES.md` now says s1 is still ungraded.\n\n**Next step for Riley:** trace one makerspace request on paper, marking which lines are model output and which are program actions, and add a step limit. Then rewrite one tool's description to say what the tool does and what each parameter means. After that, move on to context and memory.",
+  "ttft_ms": 1460,
+  "type": "result",
+  "duration_ms": 26535,
+  "uuid": "520cb05a-6bdb-47d2-b38b-3fe6d11b1372",
+  "ttft_stream_ms": 1013,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 1013,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3835,
+      "cacheReadInputTokens": 112965,
+      "cacheCreationInputTokens": 29375,
+      "webSearchRequests": 0,
+      "costUSD": 0.1671625,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 235,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29375,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

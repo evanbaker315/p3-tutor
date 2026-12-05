@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your makerspace assistant they passed the 3D printer training. On Friday they open a new session and ask, \"Can I book the printer?\" Nothing was saved by your program. What does the model know about Monday?",
+      "options": [
+        {"id": "a", "text": "Nothing, because the new session's input holds no Monday text"},
+        {"id": "b", "text": "The training result, because the model keeps what users tell it"},
+        {"id": "c", "text": "Only the facts, because it summarizes each session on its own"},
+        {"id": "d", "text": "Everything, because the window carries over until it is full"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Each model call re-reads the whole context. A request makes five model calls. A tool result of 2,000 tokens is appended to the context after the second call and stays there. How many model calls read those 2,000 tokens?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team's search_manuals tool currently returns whole chapters of about 5,000 tokens, and costs are too high. Which change reduces cost most directly without losing the answer?",
+      "options": [
+        {"id": "a", "text": "Return the three best-matching passages, each with manual and page"},
+        {"id": "b", "text": "Switch to a model whose context window is twice as large"},
+        {"id": "c", "text": "Add to the system prompt that answers should be short"},
+        {"id": "d", "text": "Return the whole manual so no second search is needed"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one thing the makerspace assistant should save outside the model between sessions, and say in one sentence how it gets back to the model in the next session."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate proposes pasting all 40 machine manuals into the system prompt so the assistant never needs to search. Give one reason against this."
+    }
+  ]
+}

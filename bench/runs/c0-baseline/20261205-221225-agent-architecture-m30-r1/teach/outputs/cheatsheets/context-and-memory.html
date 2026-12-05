@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #8884; }
+  </style>
+</head>
+<body>
+<h1>Context and memory: one page</h1>
+<p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+<h2>Terms</h2>
+<ul>
+  <li><strong>Context window:</strong> all the text the model can read in one call, including its own output.</li>
+  <li><strong>Token:</strong> a piece of a word; the unit for window limits and cost.</li>
+  <li><strong>Context rot:</strong> recall gets worse as the context grows.</li>
+  <li><strong>Compaction:</strong> summarize a long context and start a fresh one with the summary.</li>
+  <li><strong>Retrieval:</strong> fetch only relevant chunks into the context when needed.</li>
+  <li><strong>Notes:</strong> saved outside the model, read back in a later session.</li>
+</ul>
+<h2>Where does it go?</h2>
+<table>
+  <tr><th>Information</th><th>Home</th></tr>
+  <tr><td>Results from this request</td><td>Context only</td></tr>
+  <tr><td>Manual content</td><td>Retrieved on demand (search tool)</td></tr>
+  <tr><td>Facts in another system that can change (training, bookings)</td><td>Tool call, read fresh</td></tr>
+  <tr><td>What only the assistant learned (preferences)</td><td>Short saved note, loaded at session start</td></tr>
+</table>
+<h2>Rules of thumb</h2>
+<ul>
+  <li>Every call re-sends the whole context: later steps cost more.</li>
+  <li>A bigger window does not carry anything into the next session.</li>
+  <li>Return few chunks with their source; clear finished tool results.</li>
+</ul>
+</body>
+</html>

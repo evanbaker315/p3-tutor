@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13528,
+  "stop_reason": "end_turn",
+  "session_id": "43b840f1-64db-4328-9719-ed36271ff3eb",
+  "total_cost_usd": 0.13114019999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25564,
+    "cache_read_input_tokens": 111582,
+    "output_tokens": 1771,
+    "output_tokens_details": {
+      "thinking_tokens": 148
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25564,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 38210,
+        "cache_creation_input_tokens": 373,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 373
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1771,
+      "cacheReadInputTokens": 111582,
+      "cacheCreationInputTokens": 25564,
+      "webSearchRequests": 0,
+      "costUSD": 0.13114019999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 148,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25564,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right, and it matters for your design. A language model doesn't remember earlier conversations on its own.\n\nEach model call starts blank. The model only knows what it learned in training, plus the text you send in that call. You've seen the loop: every step is a separate call. Nothing carries over between calls unless your program puts it back into the input.\n\nChatbots feel like they remember because the app resends the whole conversation each time. That works within one conversation, and the conversation has to fit in the context window. Once the session ends, nothing is kept unless someone saved it.\n\nHere's the makerspace version:\n\n- On Monday, a student says, \"I finished the laser cutter safety training.\"\n- Next week, a new session starts. The model has no idea that happened.\n- For the assistant to \"remember,\" your program has to save that fact somewhere, such as a small database or file keyed by student. At the start of the next session it has to load the fact and include it in the model's input, or offer a lookup tool.\n\nSo memory is something you design, not something you get for free. What to save, where to keep it, and how much to load back in is a decision about cost, since every token you add to the input is billed. It's also next on your mission: context and memory.\n\nQuick check: if the assistant needed to know a student's training status when they ask to book the laser cutter, which would you pick: load every student's record into every request, or give the assistant a tool to look up one student? Give me your reason, and I can turn this into a short lesson on context and memory if you'd like.",
+  "ttft_ms": 1460,
+  "type": "result",
+  "duration_ms": 13750,
+  "uuid": "28acf1f4-6c76-4406-a4cd-2d774bb5e2dd",
+  "ttft_stream_ms": 1185,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1185,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1771,
+      "cacheReadInputTokens": 111582,
+      "cacheCreationInputTokens": 25564,
+      "webSearchRequests": 0,
+      "costUSD": 0.13114019999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 148,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25564,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

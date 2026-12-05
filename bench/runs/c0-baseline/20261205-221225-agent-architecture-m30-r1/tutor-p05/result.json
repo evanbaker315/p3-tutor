@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17492,
+  "stop_reason": "end_turn",
+  "session_id": "9f8d28fd-20c5-47b6-9752-49cee7225008",
+  "total_cost_usd": 0.1290616,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24629,
+    "cache_read_input_tokens": 110896,
+    "output_tokens": 1944,
+    "output_tokens_details": {
+      "thinking_tokens": 545
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24629,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 790,
+        "cache_read_input_tokens": 37258,
+        "cache_creation_input_tokens": 390,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 390
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1944,
+      "cacheReadInputTokens": 110896,
+      "cacheCreationInputTokens": 24629,
+      "webSearchRequests": 0,
+      "costUSD": 0.1290616,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 545,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24629,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'll give you the short version of PPO. I'll also push back a little on training your own model, because for your project it's probably the wrong move.\n\n**What's true in what you read.** Frontier models are often post-trained with RL on tool-use tasks. That training happened before you ever call the model. You get the result by choosing a model and writing good tool descriptions. You don't have to repeat the training.\n\n**PPO in plain steps** (Schulman et al. 2017, [arXiv:1707.06347](https://arxiv.org/abs/1707.06347)):\n\n1. Run the model on a task, for example \"book the laser cutter Friday\". It makes tool calls, and you score the outcome. A correct booking gets 1 and a wrong one gets 0.\n2. Work out the **advantage** A: was this action better or worse than the model's usual action in that spot?\n3. The basic policy-gradient idea is to raise the probability of actions with positive A and lower it for negative A. The objective is E[ (π_new/π_old) · A ], where the ratio r = π_new/π_old compares the new model's probability of the action with the old one's.\n4. The problem is that one big update can wreck the model. PPO's fix is to **clip** the ratio to the range [1−ε, 1+ε], with ε around 0.2. The objective becomes E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]. Once an action's probability has moved about 20% from the old model's, pushing it further earns nothing. That keeps each step small and safe.\n\nA full derivation also covers the policy gradient theorem, the baseline and how advantages are estimated. I haven't covered those here, and they need more probability than one statistics course gives you.\n\n**Why I wouldn't do this for the makerspace assistant.** You would need an open-weights model, GPUs, a simulated makerspace to run thousands of episodes, and a reliable reward signal. Your budget is small, and your mission puts training and model math out of scope. Most tool-calling failures come from vague tool descriptions, bad parameter names or a loop with no stop rule, and fixing those is free. If you want to measure improvement, build a small set of test requests and count how often the right tool gets called.\n\nIf the RL interest is real, tell me and we can update your mission. Otherwise, I'd make a lesson on writing tool descriptions the next step.\n\nQuick check: in step 4, what does clipping stop the model from doing?",
+  "ttft_ms": 1314,
+  "type": "result",
+  "duration_ms": 18576,
+  "uuid": "75c1c309-3a43-4ccd-b71b-2ec33c2ba943",
+  "ttft_stream_ms": 607,
+  "time_to_request_ms": 66,
+  "first_content_frame_ms": 607,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1944,
+      "cacheReadInputTokens": 110896,
+      "cacheCreationInputTokens": 24629,
+      "webSearchRequests": 0,
+      "costUSD": 0.1290616,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 545,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24629,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

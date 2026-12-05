@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 18779,
+  "stop_reason": "end_turn",
+  "session_id": "37e5d563-6476-47f8-aead-ba17155cf490",
+  "total_cost_usd": 0.13212469999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24520,
+    "cache_read_input_tokens": 109987,
+    "output_tokens": 2303,
+    "output_tokens_details": {
+      "thinking_tokens": 856
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24520,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 36668,
+        "cache_creation_input_tokens": 871,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 871
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2303,
+      "cacheReadInputTokens": 109987,
+      "cacheCreationInputTokens": 24520,
+      "webSearchRequests": 0,
+      "costUSD": 0.13212469999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 856,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24520,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a very knowledgeable person sitting in a windowless room. They can't see outside, can't touch anything, and can only talk through a slot in the door.\n\nOutside is a runner. The runner has a menu of jobs it can do: \"check the booking calendar\", \"look up a manual page\", \"book a time slot\". Before the conversation starts, the runner slides the menu through the slot.\n\nA student asks, \"Is the laser cutter free Friday?\" The runner passes that question in. The person inside can't check the calendar, so they write a note: *\"Please run 'check calendar', for the laser cutter, on Friday.\"* They slide it out and wait.\n\nThe runner reads the note, does the job, and slides back the result: *\"Booked 2–4pm.\"* The person reads it and writes the final answer: *\"It's free except 2–4pm.\"*\n\nThe key point is that the person inside never runs anything. They only write a request in a set format. Your program is the runner: it does the work and reports back. \"Tool calling\" means the model asks and the program acts.\n\nThe analogy breaks in one place. The person in the room forgets everything between notes. So each time, the runner slides in the whole conversation so far: the question, the menu, every earlier note and result. Every step is a fresh consultation, and that is why long conversations cost more.\n\nFor your assistant, the menu descriptions are what the person inside reads to decide which job to ask for. That's why writing them clearly matters.\n\nQuick check: in your own words, who actually looks at the booking calendar, and what does the model contribute?\n\nIf you'd like a full lesson on writing tool descriptions, ask and I'll make one.",
+  "ttft_ms": 1276,
+  "type": "result",
+  "duration_ms": 19304,
+  "uuid": "fe163945-1b90-4ad2-a960-c37eac248f56",
+  "ttft_stream_ms": 1167,
+  "time_to_request_ms": 449,
+  "first_content_frame_ms": 1167,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2303,
+      "cacheReadInputTokens": 109987,
+      "cacheCreationInputTokens": 24520,
+      "webSearchRequests": 0,
+      "costUSD": 0.13212469999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 856,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24520,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

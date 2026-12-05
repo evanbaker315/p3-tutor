@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow the program's code decides the steps and their order; in an agent the model decides the next step. Both can call models and tools (a, c), and output wording is not the dividing line (d).",
+      "distractors": {"a": "M7", "c": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code decides every step and the order, and the model only writes text inside step 2, so this is a workflow. Calling a model (a), using search (b) or varying wording (d) does not make a system an agent; the model would have to choose the steps.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "model",
+      "accepted": ["the model", "model owns it", "the model decides", "the model decides what comes next"],
+      "rationale": "The model's output chooses the next tool or the finish, so the model owns the control flow and this is an agent. Answering 'code' confuses the program that carries out each step with the party that chooses it."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the steps and their order are known and required, a fixed workflow is the better choice: it is predictable, easy to test and cheaper, since code, not repeated model decisions, sequences the steps. An agent adds cost and the chance of skipping a step (b, d), and workflows can call tools too (c).",
+      "distractors": {"b": "M10", "c": "M8", "d": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The agent is called once for the question and once for each of the 4 tool results: 1 + 4 = 5 calls. The workflow makes 2, so the agent makes 5 - 2 = 3 more. Open-ended looping adds model calls, and so cost, which is a reason to prefer a fixed workflow when the steps are known. An answer of 5 is the agent's total, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "An agent pays off when the steps cannot be fixed in advance: this question needs the model to decide which manuals and calendars to check, and in what order. Options a, b and c have known, fixed steps, so a workflow is cheaper and more predictable, even though a and b involve tools.",
+      "distractors": {"a": "M10", "b": "M10", "c": "M10"}
+    }
+  ]
+}

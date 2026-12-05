@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop of model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what one call can do. The loop is the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the model reads the calendar by opening the booking system on its own'. The model can only write text, so at this point it outputs a request: check_calendar, with the laser cutter and tomorrow's date as arguments (option c). The program around the model runs the tool and sends back the result. It is tempting to think the model does the work, because the final answer looks like it did."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. Repeating the same failing edit means more steps add nothing, so the fix is a stopping condition such as a step limit that ends the loop and reports back. A bigger context window would not help, because all 40 steps already fit. Your makerspace assistant needs the same safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, saying the model runs the 3 tools itself. It does not: each call ends with one tool request or the final answer, and the program runs the tools between calls. So the count is 3 tool requests + 1 final answer = 4 model calls. A check: the model is called once for the question and once after each of the three results. This is the same belief as in q2, and fixing it will fix both."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right what. The answer is missing the why: the model has not seen the result, so it needs it in its next input to decide the next step or write the final answer. Next time add a 'so that...' clause. Also note that this means the program calls the model again, which is why each step is a separate model call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is given a list of tools, each with a name and a description, and picks the one that fits. The second half is wrong. The model does not remember which tool it picked in earlier sessions. Each call starts fresh, and anything from past sessions has to be put back into its input by the program. Memory is not automatic, which matters for your plan to remember each student's training status."
+    }
+  ],
+  "summary": "You have the loop down (q1) and you know to put a stopping condition on it (q3). You also know that the model picks tools from the descriptions it is given. The one idea to fix is who does what: the model only writes text, including requests for tools, and the program runs the tools and calls the model again. That belief cost you q2 and q4. A related slip was thinking the model remembers earlier sessions by itself. Next step: redraw your laser cutter trace and label each arrow 'model' or 'program', then count the model calls. After that we move on to context and memory, where the second slip gets fixed."
+}

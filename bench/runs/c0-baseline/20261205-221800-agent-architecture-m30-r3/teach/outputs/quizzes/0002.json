@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's loop is on its fifth model call for one student's request. Which statement best describes what the model has available on this call?",
+      "options": [
+        {"id": "a", "text": "Its own memory of calls one to four, plus the newest tool result"},
+        {"id": "b", "text": "Only the context the program sends on this call, nothing else"},
+        {"id": "c", "text": "Only the newest tool result, since each call starts completely empty"},
+        {"id": "d", "text": "Everything from calls one to four, saved inside the model itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your system prompt and tool descriptions take 1,000 tokens, and the student's question takes 100. The assistant makes three tool calls, and each tool result adds 500 tokens to the history (ignore the size of the model's own requests). The model is called four times, and every call receives the full history so far. How many tokens does the model read in total across the four calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which job is the best fit for retrieval over the manuals, rather than for a saved note, a tool call or the system prompt?",
+      "options": [
+        {"id": "a", "text": "Finding the paragraph on cleaning the lens in a long manual"},
+        {"id": "b", "text": "Knowing that this student prefers short answers and large print"},
+        {"id": "c", "text": "Learning which machine slots are free at 3 pm tomorrow afternoon"},
+        {"id": "d", "text": "Reminding the model that it must be polite to every student"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Besides a higher token bill, give one reason that filling the context with far more text than the question needs can make the assistant's answers worse."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student finishes safety training today. The model keeps nothing after a session ends. In one or two sentences, how can the assistant know about the training when the student returns next week?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate suggests putting all twenty machine manuals into the system prompt, because the model's context window is big enough to hold them. What is the best objection?",
+      "options": [
+        {"id": "a", "text": "A window that large cannot be used, because the model will refuse it"},
+        {"id": "b", "text": "The text is paid for on every call and can bury the relevant page"},
+        {"id": "c", "text": "Manuals in the system prompt are forgotten as soon as the session ends"},
+        {"id": "d", "text": "System prompts are read only once, so later calls will not see them"}
+      ]
+    }
+  ]
+}

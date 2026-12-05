@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 21537,
+  "stop_reason": "end_turn",
+  "session_id": "abde1f45-63a7-4551-94f1-248b18f462d9",
+  "total_cost_usd": 0.1462545,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25198,
+    "cache_read_input_tokens": 147849,
+    "output_tokens": 1882,
+    "output_tokens_details": {
+      "thinking_tokens": 312
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25198,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 37835,
+        "cache_creation_input_tokens": 382,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 382
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1882,
+      "cacheReadInputTokens": 147849,
+      "cacheCreationInputTokens": 25198,
+      "webSearchRequests": 0,
+      "costUSD": 0.1344209,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 312,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25198,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13076,
+      "outputTokens": 1052,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 397,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise isn't right: more agents don't always give better results, so the answer is neither five nor ten. Start with one agent.\n\nSay a student asks, \"Can I use the laser cutter Thursday at 3?\" One agent can do all of it. It looks up the manual, checks the calendar and books the slot. Splitting that into a \"manual agent,\" a \"calendar agent\" and a \"booking agent\" adds nothing. Each handoff costs extra model calls, and each agent needs the context re-explained to it. Details can also get lost between agents.\n\nAnthropic's [multi-agent research system write-up](https://www.anthropic.com/engineering/multi-agent-research-system) puts numbers on this. Agents use about 4× the tokens of a plain chat, and multi-agent systems about 15×. They say this only pays off when the task is valuable enough to cover the cost. It also fits work that splits into independent parts running in parallel, like broad research. Your assistant is mostly a short, sequential back-and-forth, and your budget is small.\n\nA sensible plan:\n1. Build one agent with three tools: manual search, calendar check and book.\n2. Make anything with a fixed order a plain workflow, not an agent.\n3. Split off a second agent only if you measure a real problem, such as a context so full it hurts answers.\n\nDoes this fit your sponsor's budget? Try this question: which part of the assistant could run as parallel, independent work, and does it actually exist?\n\nI can write a lesson on workflows versus agents and when multi-agent pays off. That's the topic your design review will probe.\n\nSources: [Anthropic Engineering: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+  "ttft_ms": 1099,
+  "type": "result",
+  "duration_ms": 21702,
+  "uuid": "14f585aa-5ca6-4ce8-9114-5a3142446a68",
+  "ttft_stream_ms": 652,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 652,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1882,
+      "cacheReadInputTokens": 147849,
+      "cacheCreationInputTokens": 25198,
+      "webSearchRequests": 0,
+      "costUSD": 0.1344209,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 312,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25198,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13076,
+      "outputTokens": 1052,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 397,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

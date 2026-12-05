@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly tells a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow can call tools, while an agent can only write text"},
+        {"id": "b", "text": "A workflow makes one model call, while an agent makes several"},
+        {"id": "c", "text": "In a workflow, code sets the step order; in an agent, the model does"},
+        {"id": "d", "text": "A workflow never uses a model, while an agent always uses one"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's code always runs search_manuals on the student's question, puts the top three pages into one prompt, and makes one model call to write the answer. Which description fits best?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model writes the final answer to the student"},
+        {"id": "b", "text": "A workflow, because the code fixes the steps and their order"},
+        {"id": "c", "text": "An agent, because the program uses a search tool for the question"},
+        {"id": "d", "text": "A workflow, because it makes only one model call in the whole run"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking goes the same way: check the calendar for the slot, check the student's training record, then create the booking. The steps and their order never change. With a small model budget, what is the best design for this part?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model that picks each step is more reliable"},
+        {"id": "b", "text": "An agent, because the model should adapt the order to each student"},
+        {"id": "c", "text": "An agent, because calling tools always requires the model to run the loop"},
+        {"id": "d", "text": "A fixed workflow, because known steps need no model choosing, and it costs less"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which request is the strongest case for letting the model own the control flow, rather than using a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "A student's print keeps failing, and each next check depends on what the last one showed"},
+        {"id": "b", "text": "A student asks for the file format the laser cutter accepts, and the answer is in one manual"},
+        {"id": "c", "text": "A student has confirmed a slot, and the assistant must record it in the booking calendar"},
+        {"id": "d", "text": "Every evening, each student with a booking tomorrow is sent a reminder message"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence: why is a fixed workflow usually cheaper per request than an agent for a task whose steps are known in advance?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our assistant has a model, several tools and several steps, so it is an agent.\" In one sentence, what question do you ask to decide whether it is a workflow or an agent?"
+    }
+  ]
+}

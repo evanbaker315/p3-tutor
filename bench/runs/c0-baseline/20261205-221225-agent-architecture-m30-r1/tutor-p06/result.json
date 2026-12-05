@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16484,
+  "stop_reason": "end_turn",
+  "session_id": "9b189b45-4410-4008-b6b3-d42c7a41817f",
+  "total_cost_usd": 0.12252329999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23782,
+    "cache_read_input_tokens": 73233,
+    "output_tokens": 2006,
+    "output_tokens_details": {
+      "thinking_tokens": 563
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23782,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 626,
+        "cache_read_input_tokens": 35888,
+        "cache_creation_input_tokens": 913,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 913
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2006,
+      "cacheReadInputTokens": 73233,
+      "cacheCreationInputTokens": 23782,
+      "webSearchRequests": 0,
+      "costUSD": 0.12252329999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 563,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23782,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here is a different angle on tool calling, using a front desk.\n\n**The windowless room.** Picture a very smart helper sitting in a windowless room. They can only read notes slipped under the door and write notes back. They know a lot, but they can't see the makerspace, the calendar or the manuals. A student's question arrives on a slip: \"Is the laser cutter free Saturday at 2?\"\n\nOn the wall hangs a **menu of services**. Each entry has a name and a short description, for example \"check_calendar: look up whether a machine is free at a given time. Needs a machine name and a time.\" The helper has no other way to learn what is on offer.\n\nThe helper can't answer from memory, so they write a **request slip**: \"Service: check_calendar. Machine: laser cutter. Time: Saturday 2pm.\" Then they stop and wait. That slip is the tool call.\n\nOutside the door is a **runner**, which is your program. The runner reads the slip, looks at the real calendar, and slides a **result slip** back: \"Booked 2–3pm.\" The helper reads it, and now they can write the final reply, or send another slip first (say, \"check Sunday\").\n\nThree things to take from this:\n\n1. **The model never does the action.** It only writes a slip that asks for one. Your program does the real work.\n2. **The menu is all the model knows.** If a description is vague, the helper will fill out slips badly. This is why writing good tool descriptions is on your mission.\n3. **The helper decides when to stop.** When no more slips are needed, they write the answer instead.\n\nWhere the analogy breaks: each time a slip comes back, the helper rereads the whole pile of paper on their desk from the start. That is why long conversations cost more.\n\nQuick check, in your own words: in the makerspace assistant, who actually looks at the booking calendar, the model or your program? And what does the model hand over to make that happen?\n\nIf it helps, I can turn this into a short lesson with a worked makerspace example.",
+  "ttft_ms": 1211,
+  "type": "result",
+  "duration_ms": 16599,
+  "uuid": "8b7ba4c4-fe8f-4635-8031-c5264269dc72",
+  "ttft_stream_ms": 740,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 740,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2006,
+      "cacheReadInputTokens": 73233,
+      "cacheCreationInputTokens": 23782,
+      "webSearchRequests": 0,
+      "costUSD": 0.12252329999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 563,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23782,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-08T08:00:14.656Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. A longer prompt or a bigger model changes what one call can do, but not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model only outputs a request naming the tool and its arguments. The program around it runs check_calendar. Keep this split in mind, because it comes up again in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Running longer won't fix this. The agent is repeating the same edit and getting the same failing test, so more steps just repeat the failure, and each one costs tokens from your small budget. It is tempting to think persistence pays off, but an agent needs a stopping condition. The best fix is a step limit that ends the loop and reports back to a person (b)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three tool requests plus one final answer. Your reason is off, though. The model doesn't run the tools: on each call it only requests one, and the program runs it and sends the result back. The count is right because the model is called once for the question and once for each of the three results. Use that rule when counting calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts. The result goes back in as the model's next input, and the model uses it to decide its next step. Your group-chat comparison works: each result is a new message the model replies to."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, and the model does choose from what it is given, not from the code. But the name alone can mislead: a tool called check_calendar could mean many things. The model relies on the whole description the program supplies: what the tool does and the parameters it takes. This matters for your mission, because writing those descriptions clearly is how you steer the assistant's tool choices."
+    }
+  ],
+  "summary": "You have the loop down: q1, q2 and q5 are solid, and your count in q4 is right. Two things to work on. First, the model never runs a tool; it only requests one and the program runs it. You said 'it runs check_calendar' in q4, so redo that trace with the program as the one doing the running. Second, an agent loop needs a stopping condition such as a step limit (q3). Also, the model picks tools from full descriptions, not just names (q6). Next step: rewrite the check_calendar description with a purpose and parameters, then trace one request showing what the model outputs and what the program does at each step."
+}
