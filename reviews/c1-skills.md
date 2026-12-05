@@ -28,17 +28,17 @@ The tutor did pretty well on p03 and p04 but failed p01 on all three runs. It di
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261205-222536-agent-architecture-m30-r1, an --only run of the six tutor probes
 
 **My thoughts:**
 
-TODO
+The tutor skill definitely helped. It went from passing 50% of the checks to 83% and the cost went down from $0.69 to $0.39. It still gives too much of a hint on p01 but overall its a pretty good improvement. I would move on to adding a separate quiz skill.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new skill
+- Files: tutor/.claude/skills/quiz/SKILL.md, tutor/CLAUDE.md
+- Why: The thoughts asked to move on to a separate quiz skill, so quizzes now come from their own skill that tests the objective's core with applied items, names the criterion in any "best" stem, and solves each item from its stem before writing the files.
 
 ## Major review
 
