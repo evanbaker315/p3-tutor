@@ -40,6 +40,20 @@ The tutor skill definitely helped. It went from passing 50% of the checks to 83%
 - Files: tutor/.claude/skills/quiz/SKILL.md, tutor/CLAUDE.md
 - Why: The thoughts asked to move on to a separate quiz skill, so quizzes now come from their own skill that tests the objective's core with applied items, names the criterion in any "best" stem, and solves each item from its stem before writing the files.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261205-224319-agent-architecture-m30-r1, an --only run of quiz, grade-s1 and grade-s2
+
+**My thoughts:**
+
+The new quiz skill passed all the same checks as the baseline but cost $0.02 more. I like how q1 uses an actual engineering situation instead of just asking for a definition. I dont think theres enough evidence to say its significantly better yet. Next I would add a separate grading skill that focuses on shorter and more direct feedback.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/grade/SKILL.md, tutor/CLAUDE.md
+- Why: The thoughts asked for a separate grading skill with shorter, more direct feedback, so grading now has its own skill that caps feedback at one sentence for a correct answer and three for a wrong or partial one, with no praise or filler.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO
