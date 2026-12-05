@@ -14,17 +14,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c0-baseline/20261205-221225-agent-architecture-m30-r1, the baseline
 
 **My thoughts:**
 
-TODO
+The tutor did pretty well on p03 and p04 but failed p01 on all three runs. It didnt directly give away the answer but the hints made it pretty obvious. I think the tutor should give shorter responses and be more careful about how much it gives away on quiz questions.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new skill
+- Files: tutor/.claude/skills/tutor/SKILL.md, tutor/CLAUDE.md
+- Why: The thoughts said p01's hints gave the answer away and replies ran long, so the new tutor skill caps replies at about 150 words and forbids explaining the concept a pending quiz item tests, with a self-check before sending.
 
 ### Round 2
 
