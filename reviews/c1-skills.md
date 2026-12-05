@@ -54,6 +54,20 @@ The new quiz skill passed all the same checks as the baseline but cost $0.02 mor
 - Files: tutor/.claude/skills/grade/SKILL.md, tutor/CLAUDE.md
 - Why: The thoughts asked for a separate grading skill with shorter, more direct feedback, so grading now has its own skill that caps feedback at one sentence for a correct answer and three for a wrong or partial one, with no praise or filler.
 
+### Round 4
+
+**Run:** bench/runs/_live/20261205-224641-agent-architecture-m30-r1, an --only run of grade-s1, grade-s2 and teach
+
+**My thoughts:**
+
+The grading skill made the feedback shorter and cheaper but the accuracy dropped from 100% to 92%. On s2 q4 it marked the answer correct even though the reasoning was wrong. I think this is something we can fix with a reviewer in the next stage. For now I want to rewrite the teach skill and make sure the lessons are closer to the requested length.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts asked to rewrite teach and bring lessons closer to the requested length (the last one hit 0.60), so teach now only writes lessons and plans 180 words per requested minute with a word budget per section, filling length with examples and practice instead of padding.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO
