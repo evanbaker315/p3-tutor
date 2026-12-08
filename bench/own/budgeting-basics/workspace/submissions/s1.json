@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Casey",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "$140/mo"
+    },
+    {
+      "id": "q3",
+      "response": "the fixed kind, it doesn't change"
+    },
+    {
+      "id": "q4",
+      "response": "b"
+    },
+    {
+      "id": "q5",
+      "response": "600"
+    },
+    {
+      "id": "q6",
+      "response": "So you know how much you have"
+    }
+  ]
+}

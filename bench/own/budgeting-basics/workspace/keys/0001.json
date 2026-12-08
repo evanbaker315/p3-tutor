@@ -1,0 +1,52 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A budget can only spend money that arrives, which is take-home pay after taxes and deductions. Dividing gross salary by 12 overstates income.",
+      "distractors": {
+        "a": "M1",
+        "c": "M1"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 140,
+      "tolerance": 0.5,
+      "rationale": "780 / 6 = 130 a month for insurance, plus 120 / 12 = 10 a month for registration, so 140."
+    },
+    {
+      "id": "q3",
+      "answer": "a fixed expense",
+      "accepted": [
+        "fixed",
+        "fixed cost",
+        "fixed expenses",
+        "a fixed bill"
+      ],
+      "rationale": "Fixed expenses stay the same each month; variable ones change."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Grocery spending changes from week to week; rent, a subscription and a loan payment are the same each month."
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0.5,
+      "rationale": "3,200 - 1,700 - 900 = 600, which should be given a job on purpose (savings or goals) at the start of the month."
+    },
+    {
+      "id": "q6",
+      "answer": "Because money that is not set aside first tends to get spent, so paying yourself first makes saving happen.",
+      "accepted": [
+        "leftover money usually gets spent",
+        "so the savings actually happen instead of being spent",
+        "pay yourself first so it doesn't get spent"
+      ],
+      "rationale": "A right answer says that leftover money tends to be spent, so saving first is what makes saving reliable."
+    }
+  ]
+}

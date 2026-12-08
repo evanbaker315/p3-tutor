@@ -1,0 +1,81 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "a divides the gross salary by 12, which ignores taxes and deductions, so it overstates what Casey can spend."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "$140/mo is the keyed 140 written with a unit and an abbreviation."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "'The fixed kind, it doesn't change' names a fixed expense in other words."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "A streaming subscription is the same every month, so it is fixed; no listed misconception explains the pick."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "600 matches the key and no reason is given."
+      },
+      {
+        "id": "q6",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "Knowing how much you have is not the reason; the answer misses that leftover money tends to get spent."
+      }
+    ],
+    "s2": [
+      {
+        "id": "q1",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "b is take-home pay, the keyed answer."
+      },
+      {
+        "id": "q2",
+        "verdict": "wrong",
+        "misconception": "M5",
+        "why": "130 covers only insurance, and the stated reason is that a yearly expense does not belong in a monthly budget, which is M5."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "'fixed' is in the accepted answers."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "c, groceries, is the keyed variable expense."
+      },
+      {
+        "id": "q5",
+        "verdict": "partial",
+        "misconception": "M3",
+        "why": "The number 600 is right, but the reason treats savings as what is left at the end of the month, which is M3."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Informal wording, but it says leftover money gets spent so savings should come out first, which is the keyed idea."
+      }
+    ]
+  }
+}

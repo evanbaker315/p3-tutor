@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Casey",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "b"
+    },
+    {
+      "id": "q2",
+      "response": "130, registration is once a year so it doesn't go in the monthly budget"
+    },
+    {
+      "id": "q3",
+      "response": "fixed"
+    },
+    {
+      "id": "q4",
+      "response": "c"
+    },
+    {
+      "id": "q5",
+      "response": "600, because that's what is left over at the end of the month to put into savings"
+    },
+    {
+      "id": "q6",
+      "response": "if you wait till the end of the month you'll probably have spent it, so take it out first"
+    }
+  ]
+}

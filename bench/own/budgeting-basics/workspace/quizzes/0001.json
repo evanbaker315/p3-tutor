@@ -1,0 +1,81 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Building your first monthly budget",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Jordan's offer letter says $54,000 a year. Which amount should Jordan use as monthly income when building a first budget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$4,500, the yearly salary divided by twelve months"
+        },
+        {
+          "id": "b",
+          "text": "The amount that actually arrives in the bank each month"
+        },
+        {
+          "id": "c",
+          "text": "$4,500 minus rent, since rent is always paid first"
+        },
+        {
+          "id": "d",
+          "text": "Whatever the bank balance shows on the first of the month"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Car insurance costs $780 every six months, and car registration costs $120 once a year. How much should you set aside each month to cover both, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What do you call an expense that is the same amount every month, such as rent or a phone plan?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which of these is a variable expense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A $1,150 monthly rent payment"
+        },
+        {
+          "id": "b",
+          "text": "A $15 monthly streaming subscription"
+        },
+        {
+          "id": "c",
+          "text": "Groceries, which change from week to week"
+        },
+        {
+          "id": "d",
+          "text": "A $210 monthly student loan payment"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Sam takes home $3,200 a month. Fixed expenses are $1,700 and planned variable spending is $900. How many dollars a month are left to assign to savings or other goals?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In one sentence: why should a budget set the savings amount aside on payday rather than saving whatever is left at the end of the month?"
+    }
+  ]
+}

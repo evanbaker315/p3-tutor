@@ -1,0 +1,90 @@
+{
+  "id": "budgeting-basics",
+  "title": "Personal budgeting fundamentals",
+  "learner_summary": "A 22-year-old recent graduate in their first full-time job, living alone and paying rent, a phone plan, car insurance and a small student loan. They have never kept a written budget and usually check their bank balance to see what they can spend. In one earlier session they learned to build a monthly budget from take-home pay and to sort expenses into fixed and variable, and they took a short quiz on it.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1",
+    "s2"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Build a monthly budget from take-home pay, sorting expenses into fixed, variable and irregular, and turning irregular expenses into a monthly amount."
+    },
+    {
+      "id": "O2",
+      "text": "Split take-home pay among needs, wants and savings with the 50/30/20 guideline, and give every dollar a job with a zero-based budget."
+    },
+    {
+      "id": "O3",
+      "text": "Explain what an emergency fund is for, size a starter and a full emergency fund from monthly essential expenses, and say where to keep it."
+    },
+    {
+      "id": "O4",
+      "text": "Explain why paying more than the minimum on high-interest debt saves money, and how interest rate affects which debt to pay down first."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "The 50/30/20 guideline puts about 50% of take-home pay toward needs, 30% toward wants, and 20% toward savings and extra debt payments."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "The 50/30/20 percentages are taken from after-tax (take-home) pay, not from gross salary."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Minimum required payments on debts count as needs, while payments above the minimum count toward the 20% savings and debt share."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "In a zero-based budget, income minus everything assigned (spending, saving and debt payments) equals zero, so every dollar has a job; it does not mean the bank account ends at zero."
+    },
+    {
+      "id": "F2.5",
+      "objective": "O2",
+      "text": "50/30/20 is a starting guideline, not a rule: where rent is high, needs can take more than 50% and the other shares shrink to fit."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "A budget should start from the gross salary in the offer letter.",
+      "correction": "Start from take-home pay, the amount that actually arrives after taxes and deductions."
+    },
+    {
+      "id": "M2",
+      "text": "Budgeting means cutting out all spending on fun.",
+      "correction": "Wants get a planned share; the point is choosing where money goes, not banning enjoyment."
+    },
+    {
+      "id": "M3",
+      "text": "Savings are whatever is left at the end of the month.",
+      "correction": "Pay yourself first: set the savings amount aside on payday, because leftover money tends to get spent."
+    },
+    {
+      "id": "M4",
+      "text": "A zero-based budget means spending all your money until the account is empty.",
+      "correction": "Zero means every dollar is assigned a job, and saving is one of those jobs."
+    },
+    {
+      "id": "M5",
+      "text": "Expenses that come once or twice a year do not belong in a monthly budget.",
+      "correction": "Divide irregular expenses by the months between them and set that amount aside each month."
+    },
+    {
+      "id": "M6",
+      "text": "An emergency fund should be invested in stocks so it grows.",
+      "correction": "Keep it somewhere safe and easy to reach, like a high-yield savings account, because it must be there in full when an emergency hits."
+    }
+  ]
+}
