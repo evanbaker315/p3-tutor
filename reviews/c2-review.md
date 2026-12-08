@@ -49,9 +49,9 @@ The grade reviewer caught the exact issue we had with s2 q4 and changed the grad
 
 **What changed:**
 
-- Kind: 
-- Files: 
-- Why: 
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts asked for a lesson reviewer that checks technical accuracy, length and fit to the learner, so a lesson-reviewer subagent now reviews the draft lesson in four sections (facts with sources, pedagogy and fit, alignment, overall and length), and the teach skill fixes its findings in at most two passes before writing the lesson.
 
 ## Major review
 

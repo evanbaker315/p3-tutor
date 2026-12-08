@@ -47,7 +47,7 @@ Lessons written without a plan come out about a third short, so plan **above** t
 
 ## 4. Write the lesson
 
-Write `lessons/NNNN-<slug>.html` once, with the next 4-digit number, from the template:
+Write the lesson first as a draft, `drafts/lesson-NNNN.html` (create `drafts/` if needed), with the next 4-digit number, from the template. Never put a draft in `lessons/`.
 
 - Opening: the win in one sentence and why it matters for the mission. Warm-up recall on earlier material if the records show any.
 - One idea per section: plain explanation, a concrete example from the learner's world (programming, AI, their project), then a practice question with the answer revealed on demand (`<details>`).
@@ -56,7 +56,15 @@ Write `lessons/NNNN-<slug>.html` once, with the next 4-digit number, from the te
 - Summary (three to five lines), the primary source and two to four others, and a pointer to `/quiz` and `/tutor`.
 - Self-contained: inline CSS, figures as inline SVG, no remote scripts, stylesheets or fonts. Ordinary links to sources are fine; only link pages you actually fetched.
 
-## 5. Finish
+## 5. Review loop, at most two passes
+
+1. Start the `lesson-reviewer` subagent with the Agent tool, giving it the draft path, the objective id and text, and the requested minutes. **Wait for its report.**
+2. Fix each finding in the draft (a facts finding comes with a source; use it), or decide it is wrong and note why in one line.
+3. If the verdict was `REVISE`, run the reviewer once more on the fixed draft; after the second pass, stop. If it is `PASS`, stop.
+4. Write a short record to `review-records/NNNN-lesson.md`: each pass's findings and what you did about each.
+5. Write the final `lessons/NNNN-<slug>.html` once, with the Write tool, from the reviewed draft. Exactly one new file in `lessons/`.
+
+## 6. Finish
 
 Add a line to `NOTES.md` for anything you learned about the learner.
 Finish with a short message: the lesson's path, what it covers, its length in minutes, and that they can ask `/quiz` for a quiz or ask you anything.
