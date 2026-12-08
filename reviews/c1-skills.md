@@ -70,7 +70,7 @@ The grading skill made the feedback shorter and cheaper but the accuracy dropped
 
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** bench/runs/c1-skills/20261205-230003-agent-architecture-m30-r1
 
 **Live tries:**
 

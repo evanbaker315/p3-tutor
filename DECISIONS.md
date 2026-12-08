@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+I think adding the tutor skill in round 1 made the biggest difference. The tutor went from passing 50% of the checks to 83% in the live run and the cost went down from $0.69 to $0.39. The full c1 run only passed 67% but thats still better than the baseline. I also changed the learner preferences though so I cant say all of the improvement came from the skill itself.
 
 ---
 

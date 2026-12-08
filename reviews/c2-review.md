@@ -27,11 +27,11 @@ I would start with the quiz reviewer since that was the biggest drop in accuracy
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261208-230403-agent-architecture-m30-r1, an --only run of quiz, grade-s1 and grade-s2
 
 **My thoughts:**
 
-TODO
+The quiz reviewer fixed the ambiguity issue but also tripled the cost from $0.20 to $0.60. I think it helped but im not sure the extra cost is worth it yet. Next I want the grade reviewer to make sure the reasoning is correct and not just the final answer, like the issue we had with s2 q4.
 
 **What changed:**
 
