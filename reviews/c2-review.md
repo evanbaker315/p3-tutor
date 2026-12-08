@@ -39,6 +39,20 @@ The quiz reviewer fixed the ambiguity issue but also tripled the cost from $0.20
 - Files: tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/grade/SKILL.md
 - Why: The thoughts asked for a grade reviewer that checks the reasoning and not just the final answer (the s2 q4 miss), so a grade-reviewer subagent now reads each draft verdict against the learner's whole response and the key, and the grade skill fixes its findings in at most two passes before writing the grades file.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261208-232118-agent-architecture-m30-r1, an --only run of grade-s1, grade-s2 and teach
+
+**My thoughts:**
+
+The grade reviewer caught the exact issue we had with s2 q4 and changed the grade from correct to partial. The cost went from $0.28 to $0.51 but I think catching incorrect reasoning could be worth the extra cost. Next I want the lesson reviewer to check technical accuracy, length and whether the lesson actually fits the learner.
+
+**What changed:**
+
+- Kind: 
+- Files: 
+- Why: 
+
 ## Major review
 
 **Run:** bench/runs/c2-review/TODO
