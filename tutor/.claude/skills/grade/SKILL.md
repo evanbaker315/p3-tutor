@@ -48,8 +48,13 @@ Write to the learner as "you". No praise, no filler ("Great job", "Nice try"), n
 
 ## Write and finish
 
-1. Write `grades/NNNN-sN.json` once, with every quiz item in order, including unanswered ones.
-2. Add one line to `NOTES.md` for each misconception the grades show, and write a learning record if the grades show real understanding or a misconception to work on (format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`).
-3. Finish with the summary.
+Use the Read and Write tools for files; no step needs the shell.
+
+1. Write the draft grades to `drafts/grades-NNNN-sN.json` (create `drafts/` if needed), with every quiz item in order, including unanswered ones. Never put drafts in `grades/`.
+2. **Review loop, at most two passes.** Start the `grade-reviewer` subagent with the Agent tool, giving it the draft path, the submission, quiz and key paths. **Wait for its report.** Fix each finding in the draft, or decide it is wrong and note why. If the verdict was `REVISE`, run the reviewer once more on the fixed draft; after the second pass, stop. If it is `PASS`, stop.
+3. Write a short record to `review-records/NNNN-sN-grade.md`: each pass's findings and what you did about each.
+4. Write the final `grades/NNNN-sN.json` once, with the Write tool, from the reviewed draft.
+5. Add one line to `NOTES.md` for each misconception the grades show, and write a learning record if the grades show real understanding or a misconception to work on (format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`).
+6. Finish with the summary.
 
 Never edit the quiz, key or submission, `PREFERENCES.md`, `FORMATS.md`, or anything under `.claude/`.

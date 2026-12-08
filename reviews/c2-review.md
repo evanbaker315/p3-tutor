@@ -35,9 +35,9 @@ The quiz reviewer fixed the ambiguity issue but also tripled the cost from $0.20
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/grade/SKILL.md
+- Why: The thoughts asked for a grade reviewer that checks the reasoning and not just the final answer (the s2 q4 miss), so a grade-reviewer subagent now reads each draft verdict against the learner's whole response and the key, and the grade skill fixes its findings in at most two passes before writing the grades file.
 
 ## Major review
 
