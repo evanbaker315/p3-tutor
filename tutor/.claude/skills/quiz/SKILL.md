@@ -43,11 +43,16 @@ If the request above is empty, the request is the learner's latest message.
 
 Per item: `answer`, `rationale` (why it is right, and what the typical wrong answer shows), `accepted` for `short`, `tolerance` for `numeric`, and `distractors` mapping each misconception option to its `M#`, reusing ids the workspace already has.
 
-## Check before you write the files
+## Check, review, then write the files
 
-- Solve every item from its stem alone, without your key, as a careful learner would. Rewrite any item where you hesitate, or where an expert could defend a second option.
-- Check: every item carries the objective id; the quiz file holds no answers; options of one item are about the same length, so length gives nothing away.
-- Then write `quizzes/NNNN.json` and `keys/NNNN.json`, each once.
+1. Solve every item from its stem alone, without your key, as a careful learner would. Rewrite any item where you hesitate, or where an expert could defend a second option.
+2. Write the draft quiz to `drafts/quiz-NNNN.json` and the draft key to `drafts/key-NNNN.json` (create `drafts/` if needed). Never put drafts in `quizzes/` or `keys/`.
+3. **Review loop, at most two passes.** Start the `quiz-reviewer` subagent with the Agent tool, giving it the two draft paths, the objective id and text, and the lesson path if there is one. **Wait for its report** before you go on.
+   - For each finding, fix the draft or decide it is wrong and note why in one line.
+   - If the verdict was `REVISE`, run the reviewer once more on the fixed drafts. After the second pass, stop: fix what you can and finish.
+   - If the verdict is `PASS`, stop.
+4. Write a short record to `review-records/NNNN-quiz.md`: each pass's findings and what you did about each.
+5. Write the final `quizzes/NNNN.json` and `keys/NNNN.json` once each, with the Write tool, from the reviewed drafts. Check: every item carries the objective id, and the quiz file holds no answers.
 
 ## Finish
 

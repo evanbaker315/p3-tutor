@@ -21,9 +21,9 @@ I would start with the quiz reviewer since that was the biggest drop in accuracy
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/quiz/SKILL.md
+- Why: The thoughts said q5 was ambiguous and the solvers split, so a quiz-reviewer subagent now solves the draft quiz blind, checks each stem for a second reading and the key for errors, and the quiz skill fixes its findings in at most two passes before writing the files.
 
 ### Round 2
 
