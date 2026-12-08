@@ -80,25 +80,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -106,31 +106,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -138,19 +138,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -158,13 +158,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -174,4 +174,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The separate skills brought the cost down from $1.78 to $1.35 but the quiz got worse. Q5 was ambiguous and the two solvers got different answers, so the quiz reviewer should check the wording and answer keys. The grade reviewer should check both the answer and the reasoning behind it. The lesson reviewer should make sure the lesson is closer to the requested length without losing any important information.

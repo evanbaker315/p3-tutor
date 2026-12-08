@@ -13,11 +13,11 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c1-skills/20261205-230003-agent-architecture-m30-r1, the c1-skills full run
 
 **My thoughts:**
 
-TODO
+I would start with the quiz reviewer since that was the biggest drop in accuracy. Q5 had two different answers from the solvers so the reviewer should check for ambiguous questions and wrong answer keys before finalizing the quiz.
 
 **What changed:**
 
