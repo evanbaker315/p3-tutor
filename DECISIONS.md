@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I think the quiz reviewer earned its cost. It went from 206.3k to 555.4k tokens but fixed the ambiguity issue and caught questions where the correct answer was too obvious. I dont think the lesson reviewer earned its cost since it went from 367.6k to 1.96M tokens. It caught a double counted model call but the lesson only got slightly closer to the requested length and the fit to the learner actually got worse.
 
 ---
 

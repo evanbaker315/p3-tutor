@@ -55,7 +55,7 @@ The grade reviewer caught the exact issue we had with s2 q4 and changed the grad
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261208-234531-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -65,25 +65,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -91,31 +91,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -123,26 +123,26 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 ### Compared with the previous step
 
-TODO
+The quiz ambiguity issue is gone and the grade reviewer caught the reasoning issue with s2 q4 in the live run. The lesson length improved from 0.80 to 0.87 but the fit to the learner went down from 5 to 4. Overall the results improved in some areas but the cost almost doubled.
 
 ### What the next step should fix
 
-TODO
+The lesson reviewer caught a double counted model call and section times that added up to 45 minutes instead of 30. I want the lesson planner to catch these issues before the lesson is written instead of having to fix them afterwards. The lesson is also still a bit dense and below the requested length. Splitting the planning and writing should hopefully improve the structure without needing as many revisions.

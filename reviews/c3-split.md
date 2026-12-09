@@ -12,11 +12,11 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261208-234531-agent-architecture-m30-r1, the c2-review full run
 
 **My thoughts:**
 
-TODO
+I want to separate the lesson planning from the actual writing. The lesson reviewer used over 5 times as many tokens and still didnt get the lesson to the requested length. I want the planner to figure out the sources, structure and word counts before writing starts so there is less that needs to be fixed afterwards.
 
 **What changed:**
 
