@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 374549,
+  "stop_reason": "end_turn",
+  "session_id": "b9a611e5-b8d9-4467-a73e-aa970a81acde",
+  "total_cost_usd": 1.153673895,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13695,
+    "cache_read_input_tokens": 497187,
+    "output_tokens": 7968,
+    "output_tokens_details": {
+      "thinking_tokens": 460
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13695,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 722,
+        "cache_read_input_tokens": 88397,
+        "cache_creation_input_tokens": 1203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1203
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 64,
+      "outputTokens": 42906,
+      "cacheReadInputTokens": 1614012,
+      "cacheCreationInputTokens": 164394,
+      "webSearchRequests": 0,
+      "costUSD": 1.1164456999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9440,
+      "cacheCreationEphemeral5mInputTokens": 87813,
+      "cacheCreationEphemeral1hInputTokens": 76581,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 60176,
+      "outputTokens": 12187,
+      "cacheReadInputTokens": 29047,
+      "cacheCreationInputTokens": 38613,
+      "webSearchRequests": 2,
+      "costUSD": 0.03722819499999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6163,
+      "cacheCreationEphemeral5mInputTokens": 38613,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfcoime-beafcb7e"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 3
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is at `lessons/0001-context-and-memory.html`. It runs about 30 minutes, at roughly 4,700 visible words. The reviewer's count was 1.05 times the 30 minutes, inside the length band.\n\n**What it covers**, using the makerspace assistant as the running example:\n- **Context window:** the model sees only what is in the window, and a fuller window means worse recall (context rot).\n- **Between steps:** every step is a separate call, so the history is resent each time. One worked trace comes to 10,200 input tokens (made-up numbers), which shows why cost depends on context size.\n- **Full windows:** clear old tool results first, then compaction, then sub-agents.\n- **Between sessions:** the model keeps nothing, so memory is something your program builds by saving and loading.\n- **Notes:** short, stable facts such as a student's preferences go in notes. Facts that change or gate a safety rule, like training status and free slots, are read live with a tool.\n- **Retrieval:** up-front versus just-in-time lookup in the long manuals. Small rules that must always apply, like the safety rules, go in the system prompt.\n\nIt also has a warm-up on the agent loop, four misconception boxes and three figures. There are six check-yourself questions, a worked placement example with a faded one, and a cost check. I tied the sources to Anthropic's context-engineering post, the memory tool docs and the context-management announcement, and recorded them in `RESOURCES.md`.\n\n**Review:** the reviewer asked for revisions on both passes. I fixed everything except one density trim (duplicated answer text in the \"Show the answer\" blocks), which I skipped because it is minor. The record is in `review-records/0001-lesson.md`.\n\nI copied the finished draft into `lessons/` with `cp` rather than the Write tool, to avoid re-sending the whole file. It is the only new file there. The `drafts/` folder holds the draft and its build parts.\n\nI added a line to `NOTES.md` on what to check about your understanding. No community is listed in the lesson yet, so it points you to your design review as the test.\n\nAsk me for a quiz on this lesson whenever you want one, or ask me anything about it.",
+  "ttft_ms": 2127,
+  "type": "result",
+  "duration_ms": 101338,
+  "uuid": "8d8afe8c-0654-4260-b67a-612db9c24055",
+  "ttft_stream_ms": 831,
+  "time_to_request_ms": 51,
+  "first_content_frame_ms": 831,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

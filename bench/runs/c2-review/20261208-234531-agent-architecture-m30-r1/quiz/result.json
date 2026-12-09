@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 151926,
+  "stop_reason": "end_turn",
+  "session_id": "aa522e37-2a1b-4085-8a3b-c9c70e4d57e0",
+  "total_cost_usd": 0.522726,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 40554,
+    "cache_read_input_tokens": 364364,
+    "output_tokens": 16380,
+    "output_tokens_details": {
+      "thinking_tokens": 2432
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40554,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 346,
+        "cache_read_input_tokens": 49737,
+        "cache_creation_input_tokens": 3836,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3836
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 22919,
+      "cacheReadInputTokens": 457685,
+      "cacheCreationInputTokens": 74741,
+      "webSearchRequests": 0,
+      "costUSD": 0.522726,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4423,
+      "cacheCreationEphemeral5mInputTokens": 34187,
+      "cacheCreationEphemeral1hInputTokens": 40554,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01BzvnrPXRwCQofRDEPuVVB2",
+      "tool_input": {
+        "command": "cd /private/var/folders/fy/cttdmyw16358l5m3xc850bj00000gn/T/p3-ttpvuwb9; mkdir -p drafts review-records\ncat > drafts/quiz-0002.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"objective\": \"O4\",\n  \"title\": \"Workflows vs agents: who owns the control flow\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"In agent design, what is the difference between a workflow and an agent?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A workflow never calls a language model, while an agent always does\"},\n        {\"id\": \"b\", \"text\": \"A workflow uses one model call in total, while an agent makes several calls\"},\n        {\"id\": \"c\", \"text\": \"In a workflow, your code fixes the order of steps; in an agent, the model decides the next step\"},\n        {\"id\": \"d\", \"text\": \"In a workflow, the model runs the tools itself; in an agent, your program runs them\"}\n      ]\n    },\n    {\n      \"id\": \"q2\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"A Python function for the makerspace assistant does this on every booking request: (1) one model call extracts the machine name and time from the student's message, (2) plain code checks the calendar, (3) plain code books the slot if free, (4) one model call writes the confirmation text. Which description fits?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A workflow, because the code fixes the order of the steps and the model only fills in the text inside them\"},\n        {\"id\": \"b\", \"text\": \"An agent, because it uses a language model and a calendar tool to complete a goal\"},\n        {\"id\": \"c\", \"text\": \"An agent, because it makes more than one model call for a single request\"},\n        {\"id\": \"d\", \"text\": \"Neither, because a system with two model calls must be a multi-agent system\"}\n      ]\n    },\n    {\n      \"id\": \"q3\",\n      \"type\": \"short\",\n      \"objective\": \"O4\",\n      \"stem\": \"You give the assistant three tools (search_manual, check_calendar, book_slot) and a loop that keeps running until the model replies with a final answer. In that design, who decides which tool is called next and when to stop: your code or the model?\"\n    },\n    {\n      \"id\": \"q4\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Your team must handle \\\"cancel my booking\\\". The steps never change: look up the booking, delete it, send a confirmation. With a small model budget and a need for predictable behavior, what is the best design for this task?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"An agent, because the model can then invent better cancellation steps for each student\"},\n        {\"id\": \"b\", \"text\": \"An agent, because agents always cost less per request than code that calls the model\"},\n        {\"id\": \"c\", \"text\": \"An agent, because a fixed sequence cannot call tools reliably\"},\n        {\"id\": \"d\", \"text\": \"A fixed workflow, because with known steps the model has no decisions to make, so code is cheaper and more predictable\"}\n      ]\n    },\n    {\n      \"id\": \"q5\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"A student writes: \\\"The 3D printer's first layer keeps peeling off, what should I check?\\\" The needed manual sections and the number of lookups differ for every such question. Which design fits this task best, given that the path cannot be written in advance?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A fixed workflow with exactly three manual searches, since every question gets the same path\"},\n        {\"id\": \"b\", \"text\": \"An agent, because the model can choose which sections to search next based on what it has found so far\"},\n        {\"id\": \"c\", \"text\": \"A fixed workflow, because workflows are the only design that can search manuals\"},\n        {\"id\": \"d\", \"text\": \"An agent, because agents are guaranteed to find the right answer in fewer steps than a workflow\"}\n      ]\n    },\n    {\n      \"id\": \"q6\",\n      \"type\": \"numeric\",\n      \"objective\": \"O4\",\n      \"stem\": \"For 200 booking requests, a fixed workflow always makes 3 model calls per request. An agent version averages 5 model calls per request. Assume every model call costs $0.01. How many dollars more does the agent version cost for the 200 requests?\",\n      \"unit\": \"dollars\"\n    }\n  ]\n}\nEOF\ncat > drafts/key-0002.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"items\": [\n    {\"id\": \"q1\", \"answer\": \"c\", \"rationale\": \"The difference is who owns the control flow: in a workflow your code sets the path; in an agent the model chooses the next step in a loop. Both can use models and tools.\", \"distractors\": {\"a\": \"M11\", \"b\": \"M12\", \"d\": \"M13\"}},\n    {\"id\": \"q2\", \"answer\": \"a\", \"rationale\": \"The order is fixed by code and the model only does steps inside it, so it is a workflow. Using a model or a tool, or making several calls, does not make something an agent.\", \"distractors\": {\"b\": \"M12\", \"c\": \"M12\", \"d\": \"M14\"}},\n    {\"id\": \"q3\", \"answer\": \"the model\", \"accepted\": [\"model\", \"the model decides\", \"the LLM\", \"the language model\", \"the model decides both\"], \"rationale\": \"In an agent the model owns the control flow: it picks the next tool and decides when to stop, while your code only runs the tools and repeats the loop. Answering 'my code' treats a loop as fixed control flow.\"},\n    {\"id\": \"q4\", \"answer\": \"d\", \"rationale\": \"When the steps are known and never change, a fixed workflow is cheaper (fewer model calls), more predictable and easier to test. Agents add flexibility you do not need here.\", \"distractors\": {\"a\": \"M15\", \"b\": \"M16\", \"c\": \"M17\"}},\n    {\"id\": \"q5\", \"answer\": \"b\", \"rationale\": \"When the path depends on what each lookup returns, the model must choose the next step, which is where an agent pays off. Agents give flexibility, not guaranteed speed or correctness.\", \"distractors\": {\"a\": \"M15\", \"c\": \"M17\", \"d\": \"M16\"}},\n    {\"id\": \"q6\", \"answer\": 4, \"tolerance\": 0.01, \"rationale\": \"Workflow: 200 x 3 x $0.01 = $6. Agent: 200 x 5 x $0.01 = $10. Difference $4. An answer of 10 or 6 gives one total instead of the difference.\"}\n  ]\n}\nEOF"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013QiaTHAifezBvALGXJ2qzh",
+      "tool_input": {
+        "command": "cd /private/var/folders/fy/cttdmyw16358l5m3xc850bj00000gn/T/p3-ttpvuwb9; python3 -I - <<'EOF'\nimport json\nq=json.load(open('drafts/quiz-0002.json')); k=json.load(open('drafts/key-0002.json'))\nI={i['id']:i for i in q['items']}; K={i['id']:i for i in k['items']}\ndef opts(l): return [{\"id\":c,\"text\":t} for c,t in zip(\"abcd\",l)]\nI['q2']['options'][3]['text']=\"An agent, because a model reads the student's text and pulls out the machine name and time\"\nK['q2']['distractors']={\"b\":\"M12\",\"c\":\"M12\",\"d\":\"M12\"}\nI['q3']['stem']=\"Here is an assistant loop: the model is given three tools (search_manual, check_calendar, book_slot) and keeps choosing tools until it writes a final answer. In one sentence, what would you change in the design to turn it into a workflow?\"\nK['q3'].update(answer=\"Fix the order of the steps in code, so your code (not the model) decides what runs next\",\n accepted=[\"Hard-code the sequence of steps\",\"Your code decides the order of steps and the model only does work inside them\",\"Let the code choose the next step instead of the model\",\"Replace the model-chosen loop with a fixed sequence of calls in code\"],\n rationale=\"What makes it a workflow is who owns the control flow: move the choice of next step from the model into your code. Answers like 'remove the tools' or 'use a smaller model' miss that the same tools and model can sit inside a workflow.\")\nI['q4']['stem']=\"Your team must handle \\\"cancel my booking\\\". The steps never change: look up the booking, delete it, send a confirmation. For this task, which design is best if the criterion is low cost per request and predictable behavior?\"\nI['q4']['options']=opts([\"An agent, because the model can adapt if the cancellation rules change later\",\"A fixed workflow, because with known steps code can run them in order with fewer model calls and less variation\",\"An agent, because agents are more reliable than fixed code at calling tools\",\"An agent, because agents use fewer model calls when the steps are already known\"])\nK['q4'].update(answer=\"b\",distractors={\"a\":\"M14\",\"c\":\"M15\",\"d\":\"M15\"})\nI['q5']['stem']=\"A student writes: \\\"The 3D printer's first layer keeps peeling off, what should I check?\\\" Which manual sections are needed, and how many lookups, differs for every such question. Which design is the best fit for this task?\"\nI['q5']['options']=opts([\"A fixed workflow that always runs three manual searches, then one model call to write the answer\",\"A fixed workflow, because workflows are cheaper and cost is the most important limit here\",\"An agent, because agents always produce a correct answer\",\"An agent, because the model can pick the next section to search from what earlier lookups returned\"])\nK['q5'].update(answer=\"d\",distractors={\"a\":\"M16\",\"b\":\"M16\",\"c\":\"M15\"},rationale=\"When the path depends on what each lookup returns, the model must choose the next step, which is where an agent pays off. A fixed path would miss cases, and cost alone does not decide it. Agents give flexibility, not guaranteed correctness.\")\nI['q6'].pop('unit'); I['q6']['type']='mcq'\nI['q6']['stem']=\"The assistant must book a machine slot. Booking a free slot is always the same steps (check calendar, book, confirm). If the slot is taken, the student wants help finding an alternative across machines, times and the manuals' rules, which takes an unpredictable number of lookups. Which split gives the best balance of cost and flexibility?\"\nI['q6']['options']=opts([\"One fixed workflow for the whole request, with the same steps for every case\",\"A fixed workflow for the booking steps, and an agent only for finding alternatives when the slot is taken\",\"An agent for the booking steps, and a fixed workflow for finding alternatives\",\"One agent for the whole request, so the model controls every step\"])\nK['q6']={\"id\":\"q6\",\"answer\":\"b\",\"rationale\":\"Use code for the parts whose steps are known (cheaper, predictable) and give the model control only where the path is open-ended. Reversing the split (c) pays for flexibility where none is needed. One design for everything gives up either flexibility (a) or cost and predictability (d).\",\"distractors\":{\"a\":\"M16\",\"c\":\"M17\",\"d\":\"M14\"}}\nq['items']=[I[x] for x in ['q1','q2','q3','q4','q5','q6']]; k['items']=[K[x] for x in ['q1','q2','q3','q4','q5','q6']]\njson.dump(q,open('drafts/quiz-0002.json','w'),indent=2); json.dump(k,open('drafts/key-0002.json','w'),indent=2)\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002, \"Workflows vs agents: who owns the control flow\", is written. It has 6 items on O4: 5 multiple choice and 1 short answer. The answers are in `keys/0002.json` and stay hidden until grading.\n\n- **No lesson yet:** none exists for O4, so the quiz is ahead of the lessons. I built it from the objective's core idea: who owns the control flow, and when a fixed workflow is the better choice. The scenarios come from the makerspace assistant (booking, cancelling, manual troubleshooting).\n- **Review:** I ran the reviewer twice, and it still said REVISE on the second pass. I stopped there, as the instructions say. I fixed most of its points and left a few as they were; `review-records/0002-quiz.md` has the details.\n- **Misconception ids:** the key uses M11 to M18. I didn't open `keys/0001.json`, and no earlier ids appear in your notes or records. If quiz 0001's key already uses some of these numbers, they may overlap and need merging at grading.",
+  "ttft_ms": 1342,
+  "type": "result",
+  "duration_ms": 145023,
+  "uuid": "f78de707-8d2c-43f4-b89c-220a4bf05b12",
+  "ttft_stream_ms": 932,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 932,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 22919,
+      "cacheReadInputTokens": 457685,
+      "cacheCreationInputTokens": 74741,
+      "webSearchRequests": 0,
+      "costUSD": 0.522726,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4423,
+      "cacheCreationEphemeral5mInputTokens": 34187,
+      "cacheCreationEphemeral1hInputTokens": 40554,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

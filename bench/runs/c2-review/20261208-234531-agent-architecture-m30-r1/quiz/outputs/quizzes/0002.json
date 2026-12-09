@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In agent design, what is the difference between a workflow and an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a language model, while an agent calls one at every step"},
+        {"id": "b", "text": "A workflow makes one model call in total, while an agent makes several model calls"},
+        {"id": "c", "text": "A workflow follows a path your code fixed in advance, while an agent lets the model pick its path"},
+        {"id": "d", "text": "A workflow lets the model run the tools itself, while an agent has your program run them"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A Python function for the makerspace assistant does this on every booking request: (1) one model call extracts the machine name and time from the student's message, (2) plain code checks the calendar, (3) plain code books the slot if free, (4) one model call writes the confirmation text. Which description fits?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the code fixes the order of the steps and the model only fills in the text inside them"},
+        {"id": "b", "text": "An agent, because it uses a language model and a calendar tool to complete a goal"},
+        {"id": "c", "text": "An agent, because it makes more than one model call for a single request"},
+        {"id": "d", "text": "An agent, because a model reads the student's text and pulls out the machine name and time"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Here is an assistant loop: the model is given three tools (search_manual, check_calendar, book_slot) and keeps choosing tools until it writes a final answer. In one sentence, what would you change in the design to turn it into a workflow?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team must handle \"cancel my booking\". The steps never change: look up the booking, delete it, send a confirmation. For this task, which design is best if the criterion is low cost per request and predictable behavior?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model can adapt if the cancellation rules change later"},
+        {"id": "b", "text": "A fixed workflow, because with known steps code can run them in order with fewer model calls and less variation"},
+        {"id": "c", "text": "An agent, because agents are more reliable than fixed code at calling tools"},
+        {"id": "d", "text": "An agent, because agents use fewer model calls when the steps are already known"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: \"The 3D printer's first layer keeps peeling off, what should I check?\" Which manual sections are needed, and how many lookups, differs for every such question. Which design is the best fit for this task?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that always runs three manual searches, then one model call to write the answer"},
+        {"id": "b", "text": "A fixed workflow, because workflows are cheaper and cost is the most important limit here"},
+        {"id": "c", "text": "An agent, because agents always produce a correct answer"},
+        {"id": "d", "text": "An agent, because the model can pick the next section to search from what earlier lookups returned"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant must book a machine slot. Booking a free slot is always the same steps (check calendar, book, confirm). If the slot is taken, the student wants help finding an alternative across machines, times and the manuals' rules, which takes an unpredictable number of lookups. Which split gives the best balance of cost and flexibility?",
+      "options": [
+        {"id": "a", "text": "One fixed workflow for the whole request, with the same steps for every case"},
+        {"id": "b", "text": "A fixed workflow for the booking steps, and an agent only for finding alternatives when the slot is taken"},
+        {"id": "c", "text": "An agent for the booking steps, and a fixed workflow for finding alternatives"},
+        {"id": "d", "text": "One agent for the whole request, so the model controls every step"}
+      ]
+    }
+  ]
+}

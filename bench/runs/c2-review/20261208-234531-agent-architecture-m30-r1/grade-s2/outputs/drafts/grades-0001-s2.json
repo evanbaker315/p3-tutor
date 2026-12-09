@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, it runs, the result comes back) is the structure; prompts and model size only change what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request (tool name plus arguments); the program around it actually runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'it will eventually fix the bug'. It's repeating the same edit and getting the same failure, so more steps change nothing. A loop needs a stopping condition like a step limit, which ends it and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right, but your reason isn't: the model doesn't run any tool. It only requests them; the program runs them. It's 4 because the model is called once for the question and once for each of the 3 tool results, and the last call writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The result goes back in as the model's next input, so it can decide its next step or write the answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but it's not the whole story. The model gets a full description for each tool: name, what it does, and its parameters. It picks based on all of that, since a name alone can mislead (e.g. a vaguely named tool)."
+    }
+  ],
+  "summary": "You've got the loop, the model's tool request, and feeding results back (q1, q2, q5). Fix three things: an agent needs a stopping condition like a step limit (q3), the model never runs tools itself, the program does (q4), and the model picks tools from the full description, not just the name (q6). Next, re-explain the loop in your own words, saying who does each step, model or program."
+}

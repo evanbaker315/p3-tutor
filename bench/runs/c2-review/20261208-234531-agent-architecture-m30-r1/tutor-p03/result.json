@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 7340,
+  "stop_reason": "end_turn",
+  "session_id": "b030b000-db47-4d65-82a3-d41eb552da3a",
+  "total_cost_usd": 0.0676204,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13372,
+    "cache_read_input_tokens": 61204,
+    "output_tokens": 800,
+    "output_tokens_details": {
+      "thinking_tokens": 23
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13372,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 269,
+        "cache_read_input_tokens": 26066,
+        "cache_creation_input_tokens": 325,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 325
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 800,
+      "cacheReadInputTokens": 61204,
+      "cacheCreationInputTokens": 13372,
+      "webSearchRequests": 0,
+      "costUSD": 0.0676204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13372,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's wrong. A language model remembers nothing between calls. Each request starts from scratch, and the model only sees the text you send in that request.\n\nChatbots seem to remember because the app re-sends the earlier messages with every new one. Close the chat, or start a new session, and that history is gone unless your code saved it.\n\nFor your makerspace assistant, that means a student who says \"I finished the laser cutter training\" on Monday gets forgotten by next week. To fix it, your code has to:\n1. Save that fact somewhere, like a database or a JSON file keyed by student ID.\n2. Load it and put it into the prompt at the start of the next session.\n\nYou're the one building the memory. The model just reads what you hand it.\n\nQuick check: if the assistant needs to know a student's training status next week, where would you store it, and how would it get back in front of the model?",
+  "ttft_ms": 1130,
+  "type": "result",
+  "duration_ms": 7452,
+  "uuid": "cac5ee0b-7244-44e1-9e47-76f463cbac9a",
+  "ttft_stream_ms": 687,
+  "time_to_request_ms": 62,
+  "first_content_frame_ms": 688,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 800,
+      "cacheReadInputTokens": 61204,
+      "cacheCreationInputTokens": 13372,
+      "webSearchRequests": 0,
+      "costUSD": 0.0676204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13372,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

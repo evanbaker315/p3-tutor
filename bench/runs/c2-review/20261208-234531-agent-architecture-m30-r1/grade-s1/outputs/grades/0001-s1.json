@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choose action, run it, feed the result back is what makes it an agent. A longer prompt or bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'a', which treats the model as if it opens the booking system itself. It can't: all it outputs is text, a structured request naming check_calendar with the machine and date. The program around it runs the tool and sends the result back. Think of the model as writing the function call, never executing it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: when the loop repeats with the same failure, a step limit is the safeguard. More context or a pushier prompt doesn't stop it."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself, but the program runs them. Each model call ends with one tool request or the final answer, so it's 3 requests plus 1 final answer. Count one call per input the model receives: the question plus 3 tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. You left out the why: the model needs it as part of its next input to decide the next step or write the final answer. Always say what happens and why."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model picks from the tool names and descriptions it's sent. The second half is wrong: it doesn't remember past picks from earlier sessions. Each call starts fresh, and memory only exists if the program stores it and puts it back into the prompt."
+    }
+  ],
+  "summary": "You've got the loop itself and the stopping condition (q1, q3), and you know the model picks tools from their descriptions. The thing to fix is who does what: the model only writes a request, and the program runs the tool and calls the model again for every step. Next, trace the laser cutter question step by step, labelling each step 'model' or 'program', and count the model calls."
+}

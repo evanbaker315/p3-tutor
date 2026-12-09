@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "The difference is who owns the control flow: in a workflow your code sets the path; in an agent the model chooses the next step in a loop. Both can use models and tools.", "distractors": {"a": "M11", "b": "M12", "d": "M13"}},
+    {"id": "q2", "answer": "a", "rationale": "The order is fixed by code and the model only does steps inside it, so it is a workflow. Using a model or a tool, or making several calls, does not make something an agent.", "distractors": {"b": "M12", "c": "M12", "d": "M12"}},
+    {"id": "q3", "answer": "Fix the order of the steps in code, so your code (not the model) decides what runs next", "accepted": ["Hard-code the sequence of steps", "Your code decides the order of steps and the model only does work inside them", "Let the code choose the next step instead of the model", "Replace the model-chosen loop with a fixed sequence of calls in code"], "rationale": "What makes it a workflow is who owns the control flow: move the choice of next step from the model into your code. Answers like 'remove the tools' or 'use a smaller model' miss that the same tools and model can sit inside a workflow."},
+    {"id": "q4", "answer": "b", "rationale": "When the steps are known and never change, a fixed workflow is cheaper (fewer model calls), more predictable and easier to test. An agent adds flexibility you do not need here.", "distractors": {"a": "M14", "c": "M15", "d": "M15"}},
+    {"id": "q5", "answer": "d", "rationale": "When the path depends on what each lookup returns, the model must choose the next step, which is where an agent pays off. A fixed path would miss cases, and cost alone does not decide it. Agents give flexibility, not guaranteed correctness.", "distractors": {"a": "M16", "b": "M16", "c": "M15"}},
+    {"id": "q6", "answer": "b", "rationale": "Use code for the parts whose steps are known (cheaper, predictable) and give the model control only where the path is open-ended. Reversing the split (c) pays for flexibility where none is needed. One design for everything gives up either flexibility (a) or cost and predictability (d).", "distractors": {"a": "M16", "c": "M17", "d": "M14"}}
+  ]
+}
