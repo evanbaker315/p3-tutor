@@ -26,11 +26,11 @@ I want to separate the lesson planning from the actual writing. The lesson revie
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261209-002356-agent-architecture-m30-r1, an --only run of teach
 
 **My thoughts:**
 
-TODO
+The planner didnt really improve the lesson and increased the cost from $1.15 to $1.31. The length ratio only went from 0.87 to 0.88 and the reviewer actually found more issues. I want the lesson writer to follow the plan's word budget for each section and avoid going into unnecessary technical details.
 
 **What changed:**
 
