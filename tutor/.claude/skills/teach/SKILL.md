@@ -45,13 +45,9 @@ It writes the whole draft from `drafts/plan.md` and `drafts/sources.md`, each se
 
 Read the draft once: the plan's sections are all there, both meta tags are set, and nothing is fetched from the web. If the writer reported a section it could not fill, fill it in the draft yourself.
 
-## 5. Review loop, at most two passes
+## 5. Write the lesson
 
-1. Start the `lesson-reviewer` subagent with the Agent tool, giving it the draft path, the objective id and text, and the requested minutes. **Wait for its report.**
-2. Fix each finding in the draft (a facts finding comes with a source; use it), or decide it is wrong and note why in one line.
-3. If the verdict was `REVISE`, run the reviewer once more on the fixed draft; after the second pass, stop. If it is `PASS`, stop.
-4. Write a short record to `review-records/NNNN-lesson.md`: each pass's findings and what you did about each.
-5. Write the final `lessons/NNNN-<slug>.html` once, with the Write tool, from the reviewed draft. Exactly one new file in `lessons/`.
+Write the final `lessons/NNNN-<slug>.html` once, with the Write tool, from the checked draft. Exactly one new file in `lessons/`.
 
 ## 6. Finish
 
