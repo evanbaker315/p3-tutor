@@ -40,7 +40,7 @@ The planner didnt really improve the lesson and increased the cost from $1.15 to
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261209-024154-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -50,25 +50,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -78,4 +78,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+Splitting the lesson helped with both length and fit to the learner. The length ratio went from 0.87 to 0.96 but the reviewer still found 11 issues on the first pass and 9 on the second. I think the planning and writing should stay separate but we should try removing the expensive review loop. The final version should focus on keeping the improvements without spending as much on each lesson.

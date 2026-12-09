@@ -17,11 +17,11 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261209-023042-agent-architecture-m30-r1, an --only run of grade-s1 with the guard and no grader
 
 **My thoughts:**
 
-TODO
+The guard worked but the misconception hit rate went from 100% to 0% because the grading process couldnt access the answer key. I want to add a separate grader subagent that can access the keys without giving the main conversation access to them.
 
 **What changed:**
 

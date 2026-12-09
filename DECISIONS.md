@@ -46,7 +46,7 @@ I think the quiz reviewer earned its cost. It went from 206.3k to 555.4k tokens 
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+I think splitting the lesson helped since my pedagogy rating went from 4 to 5 and the length ratio went from 0.87 to 0.96. Tokens decreased from 1.96M to 1.55M but the cost increased from $1.15 to $1.51 and it took 1.9 minutes longer. I would pay the extra cost for the better lesson but I want to see if removing the lesson reviewer can bring the cost back down.
 
 ---
 
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I want to remove the quiz reviewer for the ablation. I expect the quiz to be cheaper and faster but I also expect a higher chance of ambiguous questions or incorrect answer keys since agreement previously went from 83% to 100% after adding the reviewer.
 
 ---
 
