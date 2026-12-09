@@ -36,22 +36,14 @@ Start the `lesson-planner` subagent with the Agent tool, giving it the objective
 It finds and reads the sources and writes `drafts/sources.md` and `drafts/plan.md`: the target length (180 visible words per requested minute), the sections in order with each one's idea, example, practice question, facts and word budget.
 Read both files, and add the sources to `RESOURCES.md` (`references/RESOURCES-FORMAT.md`).
 
-## 3. Hold to the plan
+## 3. Write with the lesson-writer
 
-- Write the sections in the plan's order, each to its word budget; the budgets add up to the requested length.
-- State facts only as `drafts/sources.md` supports them, and cite them.
-- "Short and to the point" in `PREFERENCES.md` is about density, not total length. A section under budget gets another example or practice question, never padding.
+Start the `lesson-writer` subagent with the Agent tool, giving it the draft path `drafts/lesson-NNNN.html` (the next 4-digit number), the objective id and the requested minutes. **Wait for its report.**
+It writes the whole draft from `drafts/plan.md` and `drafts/sources.md`, each section to its word budget, self-contained, with both meta tags. Never put a draft in `lessons/`.
 
-## 4. Write the lesson
+## 4. Check the draft
 
-Write the lesson first as a draft, `drafts/lesson-NNNN.html` (create `drafts/` if needed), with the next 4-digit number, from the template. Never put a draft in `lessons/`.
-
-- Opening: the win in one sentence and why it matters for the mission. Warm-up recall on earlier material if the records show any.
-- One idea per section: plain explanation, a concrete example from the learner's world (programming, AI, their project), then a practice question with the answer revealed on demand (`<details>`).
-- Misconceptions: name each common wrong idea, why it is tempting, and an example that shows it is wrong. Never state a misconception as true.
-- A worked example step by step, then a similar task with the steps faded.
-- Summary (three to five lines), the primary source and two to four others, and a pointer to `/quiz` and `/tutor`.
-- Self-contained: inline CSS, figures as inline SVG, no remote scripts, stylesheets or fonts. Ordinary links to sources are fine; only link pages you actually fetched.
+Read the draft once: the plan's sections are all there, both meta tags are set, and nothing is fetched from the web. If the writer reported a section it could not fill, fill it in the draft yourself.
 
 ## 5. Review loop, at most two passes
 

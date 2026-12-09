@@ -34,9 +34,9 @@ The planner didnt really improve the lesson and increased the cost from $1.15 to
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-writer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts asked for a writer that follows the plan's word budget per section and leaves out unneeded technical detail, so a lesson-writer subagent now writes the draft from drafts/plan.md section by section to budget and inside the objective, and the teach skill only checks the draft before the review loop.
 
 ## Major review
 
