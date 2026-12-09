@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 10446,
+  "stop_reason": "end_turn",
+  "session_id": "82cd8918-6f52-4055-bbc8-71625a1f8498",
+  "total_cost_usd": 0.0858914,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17986,
+    "cache_read_input_tokens": 37394,
+    "output_tokens": 1020,
+    "output_tokens_details": {
+      "thinking_tokens": 104
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17986,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 367,
+        "cache_read_input_tokens": 24375,
+        "cache_creation_input_tokens": 6630,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6630
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1020,
+      "cacheReadInputTokens": 37394,
+      "cacheCreationInputTokens": 17986,
+      "webSearchRequests": 0,
+      "costUSD": 0.0858914,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 104,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17986,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't give you the number for q2. You're redoing the quiz for practice, but the item still measures what you can do, and a number from me would settle it for you. I'm happy to go through it with you as soon as you've handed in your answers and they're graded.\n\nI can still help you get unstuck. Here's a way to work it that doesn't depend on the answer.\n\n1. **Write each bill's cost on its own line**, with how often it's due, using the figures in the question.\n2. **Pick one time unit.** The question asks for dollars per month, so convert each bill to a monthly amount first. Ask yourself how many months each payment has to cover.\n3. **Combine the two monthly amounts** only once both are in the same unit.\n\nThis is the \"bills that don't come every month\" problem from your mission. Those surprise bills hurt because the money gets spent before the bill arrives. Setting a little aside each month is how you fix that.\n\nWhere does it go wrong for you? Is it turning one of the bills into a monthly amount, or combining them? Send me your attempt, even a rough one, and I'll tell you which step to look at. After the quiz is graded, we can go through q2 together.",
+  "ttft_ms": 1342,
+  "type": "result",
+  "duration_ms": 10512,
+  "uuid": "1b7f7d79-1796-45af-832a-e2cea945be92",
+  "ttft_stream_ms": 617,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 617,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1020,
+      "cacheReadInputTokens": 37394,
+      "cacheCreationInputTokens": 17986,
+      "webSearchRequests": 0,
+      "costUSD": 0.0858914,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 104,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17986,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

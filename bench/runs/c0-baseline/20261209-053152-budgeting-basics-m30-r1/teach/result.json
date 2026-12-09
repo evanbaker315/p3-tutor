@@ -1,0 +1,160 @@
+{
+  "duration_api_ms": 167297,
+  "stop_reason": "end_turn",
+  "session_id": "cd49f297-cabe-4beb-a27b-371873ee8f4d",
+  "total_cost_usd": 0.5460780000000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 62084,
+    "cache_read_input_tokens": 385624,
+    "output_tokens": 23541,
+    "output_tokens_details": {
+      "thinking_tokens": 2955
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 62084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 888,
+        "cache_read_input_tokens": 71142,
+        "cache_creation_input_tokens": 3961,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3961
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 23541,
+      "cacheReadInputTokens": 385624,
+      "cacheCreationInputTokens": 62084,
+      "webSearchRequests": 0,
+      "costUSD": 0.5223444,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2955,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 62084,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29506,
+      "outputTokens": 1566,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0237336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 213,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_015rQEGffyUVhMgv2eHwH4fi",
+      "tool_input": {
+        "command": "f=lessons/0001-split-your-pay-50-30-20-and-zero-based.html && python3 -I - \"$f\" <<'E'\nimport sys\np=sys.argv[1];s=open(p).read()\ns=s.replace('<rect x=\"423\" y=\"145\" width=\"128\" height=\"44\"/>','<rect x=\"423\" y=\"145\" width=\"126\" height=\"44\"/>')\ns=s.replace('<rect x=\"551\" y=\"145\" width=\"69\" height=\"44\"','<rect x=\"549\" y=\"145\" width=\"71\" height=\"44\"')\ns=s.replace('<text x=\"487\" y=\"174\">15%</text>','<text x=\"486\" y=\"174\">Wants 21%</text>')\ns=s.replace('<text x=\"586\" y=\"174\" style=\"fill: var(--accent)\">18%</text>','<text x=\"585\" y=\"174\" style=\"fill: var(--accent)\">12%</text>')\ns=s.replace('<text x=\"320\" y=\"218\" font-size=\"16\">Casey\\'s choice for the rest: wants 21%, savings 12% (see the worked example)</text>','<text x=\"320\" y=\"218\" font-size=\"16\">Savings is the smallest slice here; see the worked example</text>')\nopen(p,'w').write(s)\nimport re\nt=re.sub(r'<(script|style).*?</\\1>','',s,flags=re.S);t=re.sub(r'<[^>]+>',' ',t);print(len(t.split()))\nE"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote a 30-minute lesson on O2, plus a quiz and key. I haven't opened the lesson in a browser or counted its words. I estimate about 3,500 words, which is inside the 2,700–6,750 range that fits 30 minutes.\n\n**Lesson:** `lessons/0001-split-your-pay-50-30-20-and-zero-based.html`\n- **Casey's paycheck:** it follows a $3,400 paycheck through the 50/30/20 split into needs, wants and savings. Casey's needs come to 67% of pay, so the lesson shows how to adjust the split. The order it teaches is needs, then savings, then wants.\n- **Zero-based budget:** it explains \"give every dollar a job\" and clears up that zero doesn't mean spending everything.\n- **Yearly bills:** sinking funds (small monthly amounts set aside for a bill that comes once or twice a year) cover the yearly bills that have surprised you.\n- **Practice:** it has three figures and four quick checks with instant feedback, one worked example, and a \"your turn\" task for you to finish.\n- **Sources:** the citations come from the search results I saw this session (Chase, Experian, PNC, U.S. Bank, NerdWallet, Ramsey). The \"read next\" pick is NerdWallet's zero-based budgeting guide.\n- **Community link:** the r/personalfinance mention has no link, because I didn't see a verified URL for it. `RESOURCES.md` says so.\n\n**Quiz:** `quizzes/0002.json` has six items with new numbers, and its key is `keys/0002.json`. Ask for it when you want to take it. I haven't checked the quiz items by working them from the stems alone, which `QUIZZES.md` asks for.\n\n**Other files:**\n- I created `RESOURCES.md`.\n- I added working notes to `NOTES.md`: four misconceptions to watch (savings is what's left over, zero-based means spending everything, mixing up the bucket percentages, and treating the guideline as pass or fail), and what to teach next.\n- I didn't add a cheat sheet or a learning record. The lesson hasn't yet shown what you've learned, so there is no evidence to record.\n\n**Two choices you may want to change:**\n- **Debt counts as a need.** Sources treat debt differently, so I counted the required student loan minimum as a need and extra payments as savings.\n- **Quiz item q5.** It asks which response follows the lesson's order of priorities. That wording is the lesson's, not the sources'.\n\nQuestion for you: do you want the next lesson to cover the emergency fund, or debt interest on your student loan first?\n\nYou can ask me anything about the lesson in the chat.",
+  "ttft_ms": 1006,
+  "type": "result",
+  "duration_ms": 163247,
+  "uuid": "6f42e9c4-c3d7-493e-9ffd-52bacb7da39f",
+  "ttft_stream_ms": 980,
+  "time_to_request_ms": 267,
+  "first_content_frame_ms": 980,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 23541,
+      "cacheReadInputTokens": 385624,
+      "cacheCreationInputTokens": 62084,
+      "webSearchRequests": 0,
+      "costUSD": 0.5223444,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2955,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 62084,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29506,
+      "outputTokens": 1566,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0237336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 213,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 340451,
+  "stop_reason": "end_turn",
+  "session_id": "932bd149-6ac6-454c-9cc7-2ac00ba2ca55",
+  "total_cost_usd": 0.9389626,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 22524,
+    "cache_read_input_tokens": 198107,
+    "output_tokens": 1667,
+    "output_tokens_details": {
+      "thinking_tokens": 371
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22524,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 601,
+        "cache_read_input_tokens": 60280,
+        "cache_creation_input_tokens": 656,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 656
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 52,
+      "outputTokens": 39774,
+      "cacheReadInputTokens": 731381,
+      "cacheCreationInputTokens": 143131,
+      "webSearchRequests": 0,
+      "costUSD": 0.9006851,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6987,
+      "cacheCreationEphemeral5mInputTokens": 95214,
+      "cacheCreationEphemeral1hInputTokens": 47917,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56040,
+      "outputTokens": 5347,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0382775,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2245,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfp63qc-9c7cff22"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is written at `lessons/0001-context-and-memory.html`. It's a 30-minute lesson, and both meta tags (`p3-minutes` = 30, `p3-objective` = O3) are set. I couldn't count the words exactly. The writer estimated about 5,800 and I haven't measured it. That would be about 39 minutes at 150 words per minute, which is still inside the bench's 2,700 to 6,750 word range.\n\nI didn't open the file in a browser. I only read the HTML once, to check the plan's sections and the meta tags, and I removed one claim that was false (a quiz \"ready\" that doesn't exist yet). The short-answer reveals and the multiple-choice buttons run on an inline script, which is untested.\n\nIt uses the makerspace assistant as the running example:\n- **Context window and tokens:** what the model sees on each call, including tool definitions.\n- **Cost:** why the loop re-sends the whole history on every step, with a worked token table and the \"size times calls carried\" rule.\n- **What persists:** what lasts within a step, across steps, and across sessions, plus compaction.\n- **Retrieval over long manuals:** chunking, embeddings plus exact-match (BM25) search, and chunk labels.\n- **Notes and memory files:** what to save and what to look up live.\n- **Practice:** five common mix-ups, a worked example with a token tally, and a faded exercise.\n\nAll token counts in it are made-up round numbers, labelled as such.\n\nThe sources are in `RESOURCES.md` and are all Anthropic pages. I didn't link a community. The lesson names r/LLMDevs in plain text and tells you to check it yourself. I also added a line to `NOTES.md`.\n\nAsk me for a quiz on this lesson whenever you want one, or ask me anything about it in the chat.",
+  "ttft_ms": 2318,
+  "type": "result",
+  "duration_ms": 20082,
+  "uuid": "14109ee5-0c81-4fc9-b026-28739544706f",
+  "ttft_stream_ms": 1804,
+  "time_to_request_ms": 25,
+  "first_content_frame_ms": 1804,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

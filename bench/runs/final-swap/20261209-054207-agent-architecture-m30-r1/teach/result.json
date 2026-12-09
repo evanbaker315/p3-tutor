@@ -1,0 +1,136 @@
+{
+  "duration_api_ms": 343923,
+  "stop_reason": "end_turn",
+  "session_id": "3a523738-4809-44b3-b93e-0ea00aec68e4",
+  "total_cost_usd": 1.0152166999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 38906,
+    "cache_read_input_tokens": 206144,
+    "output_tokens": 19075,
+    "output_tokens_details": {
+      "thinking_tokens": 382
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38906,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 395,
+        "cache_read_input_tokens": 61942,
+        "cache_creation_input_tokens": 18041,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 18041
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 47753,
+      "cacheReadInputTokens": 568100,
+      "cacheCreationInputTokens": 134323,
+      "webSearchRequests": 0,
+      "costUSD": 0.9706854999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1983,
+      "cacheCreationEphemeral5mInputTokens": 67359,
+      "cacheCreationEphemeral1hInputTokens": 66964,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 118377,
+      "outputTokens": 5387,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0445312,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01TGBXuCcCMgDFsLRz4SUDDU",
+      "tool_input": {
+        "command": "mkdir -p lessons && cp drafts/lesson-0001.html lessons/0001-context-and-memory.html && sed -e 's/<script>.*<\\/script>//' -e '/<style>/,/<\\/style>/d' lessons/0001-context-and-memory.html | sed '/<script>/,/<\\/script>/d; s/<[^>]*>/ /g' | wc -w; ls lessons",
+        "description": "Copy checked draft to lessons and count words"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfpdlnn-5b25ebdc"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is written at `lessons/0001-context-and-memory.html`. I couldn't run a word count because the shell command needed approval. By the writer's estimate it is about 4,800 words, roughly 30 minutes at 150 words a minute.\n\nIt uses cooking, shopping and gardening comparisons, defines each term, and puts questions throughout:\n- **Context window:** what counts toward it, including tokens.\n- **Between steps:** the program resends the whole history every call, shown in a three-call figure.\n- **Context rot and trimming:** why more text is not better, and how to clear old results or summarize.\n- **Between sessions:** why a new session starts blank.\n- **Notes:** a small JSON note for a student's training status.\n- **Retrieval:** pulling only the right manual pages into the window.\n- **Practice:** five common mix-ups, a worked example, and a faded exercise on the makerspace assistant.\n\nI also created `RESOURCES.md` with the two sources the lesson cites, and added a line to `NOTES.md`. The lesson's \"Test it with others\" pointer is generic, because no community link was found.\n\nYou can ask me for a quiz on this lesson, or ask me anything about it.",
+  "ttft_ms": 2463,
+  "type": "result",
+  "duration_ms": 95727,
+  "uuid": "7eec72ca-bdf0-402b-813c-e5a71a1d4d29",
+  "ttft_stream_ms": 1913,
+  "time_to_request_ms": 14,
+  "first_content_frame_ms": 1913,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

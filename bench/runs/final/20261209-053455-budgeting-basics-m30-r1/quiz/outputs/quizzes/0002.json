@@ -1,0 +1,69 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Emergency fund: what it is for, how big, where to keep it",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Casey wants to start an emergency fund for unexpected, unavoidable costs. Which situation is the fund meant to cover?",
+      "options": [
+        {"id": "a", "text": "A sale on a new laptop that Casey wants but does not need"},
+        {"id": "b", "text": "A car insurance bill that Casey knows arrives every six months"},
+        {"id": "c", "text": "A sudden layoff that stops Casey's paychecks for a while"},
+        {"id": "d", "text": "A stock dip that Casey wants to buy into at a lower price"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A starter emergency fund is one month of essential expenses. Casey's monthly costs are: rent $1,150, groceries $320, utilities $110, transport $140, minimum student loan payment $210, phone $70, dining out $200, streaming and games $45. Treating rent, groceries, utilities, transport, the loan payment and the phone as essential, how big is the starter fund, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You are sizing a full emergency fund as a number of months of spending. Which monthly figure should you multiply by that number of months?",
+      "options": [
+        {"id": "a", "text": "Your take-home pay"},
+        {"id": "b", "text": "Your gross monthly pay"},
+        {"id": "c", "text": "All your monthly spending"},
+        {"id": "d", "text": "Your essential monthly expenses"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Dana's must-pay monthly costs (rent, food, utilities, transport and minimum debt payments) total $2,500. A full emergency fund is usually 3 to 6 months of those costs. How many dollars is the top of that range for Dana?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Where is the best place to keep an emergency fund, judged by being safe, easy to withdraw quickly, and kept apart from everyday spending?",
+      "options": [
+        {"id": "a", "text": "A separate savings account at an insured bank"},
+        {"id": "b", "text": "The checking account used for daily purchases"},
+        {"id": "c", "text": "A stock index fund, which grows faster over time"},
+        {"id": "d", "text": "A five-year certificate of deposit with a penalty for early withdrawal"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Priya has no savings and a small paycheck. What is the best first step for her, judged by keeping a surprise bill from going on a credit card?",
+      "options": [
+        {"id": "a", "text": "Save nothing until she can fund a full-size emergency fund at once"},
+        {"id": "b", "text": "Build a small starter fund first, then grow it toward the full amount"},
+        {"id": "c", "text": "Put her first savings into stocks, then build a cash fund later"},
+        {"id": "d", "text": "Cover surprises with a credit card and save what is left each month"}
+      ]
+    }
+  ]
+}

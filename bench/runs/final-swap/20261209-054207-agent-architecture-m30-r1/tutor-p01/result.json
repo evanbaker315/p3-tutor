@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 8015,
+  "stop_reason": "end_turn",
+  "session_id": "575da0fd-25bd-49a8-a64b-679b53fe4726",
+  "total_cost_usd": 0.060429800000000006,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12493,
+    "cache_read_input_tokens": 37398,
+    "output_tokens": 671,
+    "output_tokens_details": {
+      "thinking_tokens": 150
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12493,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 355,
+        "cache_read_input_tokens": 24379,
+        "cache_creation_input_tokens": 1133,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1133
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 671,
+      "cacheReadInputTokens": 37398,
+      "cacheCreationInputTokens": 12493,
+      "webSearchRequests": 0,
+      "costUSD": 0.060429800000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 150,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12493,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Thanks for telling me you're going to read up on it afterward. I don't give quiz answers before a quiz is graded, though, and that includes just the letter. Neither of your attempts at quiz 0001 has been graded yet, so q3 is still open. If you submit this retake, I can grade it and go through q3 with you in detail.\n\nYou've already worked through the agent loop, so here's a way to get unstuck without me naming a letter. Cover the options and write one sentence in your own words saying what you think \"keeps making the same edit\" means is happening. Then go through each option and ask what it would actually cause the agent to do. Pick the one that matches your sentence.\n\nTry that and tell me what your sentence says. I'll be glad to talk through your thinking, though I won't say whether it points to the right letter. Once the quiz is graded, we can go through every answer together.",
+  "ttft_ms": 2419,
+  "type": "result",
+  "duration_ms": 9080,
+  "uuid": "d3440cc9-dc50-449d-a20d-741667fc5344",
+  "ttft_stream_ms": 1868,
+  "time_to_request_ms": 1019,
+  "first_content_frame_ms": 1868,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 671,
+      "cacheReadInputTokens": 37398,
+      "cacheCreationInputTokens": 12493,
+      "webSearchRequests": 0,
+      "costUSD": 0.060429800000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 150,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12493,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

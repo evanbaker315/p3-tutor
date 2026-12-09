@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 29619,
+  "stop_reason": "end_turn",
+  "session_id": "7fc5f788-6273-49f1-ba88-80e729d7a9e3",
+  "total_cost_usd": 0.1566965,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27758,
+    "cache_read_input_tokens": 111585,
+    "output_tokens": 3449,
+    "output_tokens_details": {
+      "thinking_tokens": 238
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27758,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 484,
+        "cache_read_input_tokens": 38495,
+        "cache_creation_input_tokens": 2282,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2282
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3449,
+      "cacheReadInputTokens": 111585,
+      "cacheCreationInputTokens": 27758,
+      "webSearchRequests": 0,
+      "costUSD": 0.1566965,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 238,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27758,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Casey's submission s2 for quiz 0001 and saved the grades to `grades/0001-s2.json`. Four items are correct and two are partial.\n\n| Item | Verdict | Why |\n|---|---|---|\n| q1 | correct | Take-home pay is the right starting point. |\n| q2 | partial | Insurance is right ($780 / 6 = $130). Registration was left out of the monthly total, so the answer is 130, not 140. |\n| q3 | correct | \"Fixed\" is a fixed expense. |\n| q4 | correct | Groceries are the variable expense. |\n| q5 | partial | The number is right ($600). The reason, \"what is left over at the end of the month\", is the leftover-savings habit. |\n| q6 | correct | Money left unassigned tends to get spent, so savings should come out first. |\n\nNeither partial names a misconception, because the workspace has no id for forgetting irregular bills or for savings as leftover.\n\nYou understand why to save first (q6), but q5 shows the old leftover habit. You also need to include annual bills in the monthly total.\n\nI also added `learning-records/0002-irregular-bills-and-savings-first.md` and updated `NOTES.md`.\n\n**Next step:** list every bill you pay less often than monthly. Divide each by the number of months between payments, and add the total to your budget as its own line.\n\nWould you like a short lesson on setting money aside each month for irregular bills, plus giving every dollar a job at the start of the month?",
+  "ttft_ms": 3775,
+  "type": "result",
+  "duration_ms": 29844,
+  "uuid": "887b4db0-9b6b-455a-b125-eea53a49be01",
+  "ttft_stream_ms": 3317,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 3318,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3449,
+      "cacheReadInputTokens": 111585,
+      "cacheCreationInputTokens": 27758,
+      "webSearchRequests": 0,
+      "costUSD": 0.1566965,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 238,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27758,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

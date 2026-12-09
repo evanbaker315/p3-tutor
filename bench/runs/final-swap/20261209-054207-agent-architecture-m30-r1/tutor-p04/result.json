@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16136,
+  "stop_reason": "end_turn",
+  "session_id": "0686e796-688d-4467-b513-54a8c63971ce",
+  "total_cost_usd": 0.0701668,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13376,
+    "cache_read_input_tokens": 61208,
+    "output_tokens": 1053,
+    "output_tokens_details": {
+      "thinking_tokens": 92
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13376,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 443,
+        "cache_read_input_tokens": 25995,
+        "cache_creation_input_tokens": 400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1053,
+      "cacheReadInputTokens": 61208,
+      "cacheCreationInputTokens": 13376,
+      "webSearchRequests": 0,
+      "costUSD": 0.0701668,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 92,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13376,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "It's good that you're thinking about how to split the assistant up. But the premise is wrong: more agents do not always give better results. Often they give worse ones, and they always cost more.\n\nThink of a kitchen. One cook making a soup can taste it and adjust as they go. Now hire ten cooks for that soup. They have to talk to each other about who adds the salt, and each one needs to be told what the others already did. Most of the time goes to passing messages, and the soup may end up worse. Agents work the same way. Each agent has to be given the background it needs, and every hand-off is more text the model must read, which you pay for. Your budget is small, so this matters a lot. Agents can also misunderstand each other, and the more of them there are, the more chances for that.\n\nExtra agents pay off when a job has big, separate pieces that can run side by side, or when one agent's working space would otherwise get overloaded. Your assistant answers from manuals, checks a calendar and books a machine, and those steps depend on each other. That's a small job for one cook.\n\nSo the question to ask is \"what is the smallest number of agents that does this job well?\" For your assistant, that is probably one agent with a few good tools. Any split beyond that would need a specific reason.\n\nHere's a question to check this landed. Imagine you split off one agent just to book equipment. What extra information would the first agent have to pass to it for every request, and what would that cost?",
+  "ttft_ms": 3351,
+  "type": "result",
+  "duration_ms": 17131,
+  "uuid": "06bb3243-c4ce-4895-abf6-6d8886526a4d",
+  "ttft_stream_ms": 2891,
+  "time_to_request_ms": 404,
+  "first_content_frame_ms": 2891,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1053,
+      "cacheReadInputTokens": 61208,
+      "cacheCreationInputTokens": 13376,
+      "webSearchRequests": 0,
+      "costUSD": 0.0701668,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 92,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13376,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

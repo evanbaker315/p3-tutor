@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides what happens next?",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "Imagine the makerspace assistant is built like a recipe card. A script runs three steps in a fixed sequence for every question: (1) search the machine manuals, (2) ask a language model to write an answer from the passages found, (3) send the answer. Which description fits best?",
+     "options": [
+       {"id": "a", "text": "An agent, because a language model writes the answer text"},
+       {"id": "b", "text": "An agent, because it accepts a student's free-text question"},
+       {"id": "c", "text": "A workflow, because the code decides which step runs next"},
+       {"id": "d", "text": "An agent, because it retrieves information with a search tool"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O4",
+     "stem": "In the booking part of the assistant, three steps always happen in the same order: check the calendar, save the booking, send a confirmation. The one tricky part is reading a vague request like \"sometime next week, after my classes\" and turning it into a date and time, which needs judgment. If the goal is to keep the assistant simple and cheap, which design fits best?",
+     "options": [
+       {"id": "a", "text": "An agent for the whole booking, because one step needs judgment"},
+       {"id": "b", "text": "A fixed workflow, with one model call inside it to interpret the request"},
+       {"id": "c", "text": "A workflow in which the model also decides whether to skip the calendar check"},
+       {"id": "d", "text": "An agent for the whole booking, because agents handle vague text better"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "Your sponsor's model budget is small. Which rule best guides how much freedom to give the model in each part of the assistant, if the goal is the lowest cost that still does the job?",
+     "options": [
+       {"id": "a", "text": "Start with an agent everywhere, then remove freedom where it proves unnecessary"},
+       {"id": "b", "text": "Start with the simplest fixed workflow, and add agent freedom only where fixed steps fall short"},
+       {"id": "c", "text": "Use an agent for any part that calls a tool, and a workflow for the rest"},
+       {"id": "d", "text": "Use an agent for any part that uses a language model, and a workflow for the rest"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "Students also ask open questions such as \"My 3D print keeps warping, what should I check?\". Answering may need several manual searches, a follow-up question to the student, or a look at the calendar for another printer. Even within one question, which steps are needed, and how many, cannot be listed in advance. For this part, which design fits best?",
+     "options": [
+       {"id": "a", "text": "A fixed workflow that always searches once and then answers, for predictable behavior"},
+       {"id": "b", "text": "A fixed workflow with a hand-written branch for each kind of question"},
+       {"id": "c", "text": "A fixed workflow, because workflows are cheaper than agents in every case"},
+       {"id": "d", "text": "An agent, because each result can change what should be done next"}
+     ]},
+    {"id": "q5", "type": "short", "objective": "O4",
+     "stem": "A workflow's code already knows the next step, but an agent has to work it out on every turn, which is a main reason agents cost more per request. What does the agent do on every turn to work out the next step? Answer in a few words."},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "A team gives a language model three tools (search manuals, check calendar, book machine) and a goal. A short Python loop sends the conversation to the model, runs whichever tool the model asks for, adds the result, and repeats until the model says it is finished. The developer wrote the loop in Python. Who owns the control flow, and what is this?",
+     "options": [
+       {"id": "a", "text": "The model, so it is an agent, because its replies decide what runs and when the loop ends"},
+       {"id": "b", "text": "The developer's code, so it is a workflow, because a person wrote the loop"},
+       {"id": "c", "text": "The developer's code, so it is a workflow, because the tool list is fixed"},
+       {"id": "d", "text": "The tools, so it is an agent, because each tool decides what runs next"}
+     ]}
+  ]
+}

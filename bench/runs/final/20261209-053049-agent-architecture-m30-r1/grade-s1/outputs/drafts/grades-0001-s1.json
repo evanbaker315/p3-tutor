@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, the program runs it, the result goes back) is the structure that makes it an agent, not prompt length or model size."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'it read the calendar by opening the booking system on its own'. The model only outputs text: a structured request naming check_calendar plus the arguments (laser cutter, tomorrow's date). Your program parses that, runs the function, and feeds the result back. Think of the model as writing the function call, never executing it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. Same edit, same failure, so more steps or more context won't help. You need a stopping condition like a step limit that hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You said 1, with the model running the 3 tools itself. It doesn't: each model call ends with one tool request or the final answer, and your program runs the tool between calls. So it's 3 tool-request calls plus 1 final-answer call = 4. Count one call per input the model receives: the question plus 3 tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'Sends it back to the model' is the right what, but you left out the why. The model needs the result in its next input so it can decide its next step or write the final answer. Always give both parts: what happens, and what it enables."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First half is right: the model gets each tool's name and description and picks the one that fits. The second half is wrong: the model doesn't remember past sessions on its own. Each call starts fresh, so anything carried over has to be stored and put back into the prompt by your program. Drop that claim and your answer is complete."
+    }
+  ],
+  "summary": "You've got the loop itself and the stopping-condition idea. The recurring problem is M4: you think the model runs tools, when it only writes the request and your program runs them. That cost you q2 and q4. Next step: trace one run by hand, writing out who does what at each step (model output, program action, what goes back in), then redo q2 and q4.  Also note the memory claim in q6, which matters for the context and memory topic coming next."
+}

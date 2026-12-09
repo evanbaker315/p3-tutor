@@ -1,0 +1,23 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c",
+     "rationale": "The script fixes the sequence, so the code owns the control flow: a workflow, like a recipe card. Using a model, a tool or free-text input inside a step does not make something an agent.",
+     "distractors": {"a": "M10", "b": "M10", "d": "M10"}},
+    {"id": "q2", "answer": "b",
+     "rationale": "The steps are fixed, so a workflow fits; the one judgment step can be a single model call inside it. Start simple and add autonomy only where needed. Making the whole booking an agent pays for freedom the fixed steps do not need.",
+     "distractors": {"a": "M13", "d": "M13"}},
+    {"id": "q3", "answer": "b",
+     "rationale": "The guiding rule is to start with the simplest solution, a fixed workflow, and add agent freedom only where fixed steps fall short, since each step of freedom costs more model calls. Starting with agents everywhere spends the budget first; using a tool or a model does not by itself call for an agent.",
+     "distractors": {"a": "M13", "c": "M10", "d": "M10"}},
+    {"id": "q4", "answer": "d",
+     "rationale": "When the steps within one question cannot be listed in advance, letting each result shape the next step is what an agent is for. Fixed sequences or branches fix the paths beforehand, so they cannot adapt to what each result shows.",
+     "distractors": {"c": "M13"}},
+    {"id": "q5", "answer": "a model call to decide the next step",
+     "accepted": ["model call to decide the next step", "model calls to decide the next step", "makes a model call to choose the next step", "calls the model to decide what to do next", "model calls to pick the next action", "a model call to choose the next action", "deciding the next step with a model call", "it asks the model what to do next", "runs the model to decide the next step"],
+     "rationale": "Each agent turn is a model call that reads the growing conversation just to choose the next step; a workflow's code already knows it, so it skips those calls. A bare answer of 'tokens' or 'model calls' misses that the extra calls are for deciding the next step."},
+    {"id": "q6", "answer": "a",
+     "rationale": "Who wrote the loop does not matter; what matters is who decides each step. The loop only carries out what the model asks and stops when the model says so, so the model owns the control flow: an agent.",
+     "distractors": {"b": "M20"}}
+  ]
+}

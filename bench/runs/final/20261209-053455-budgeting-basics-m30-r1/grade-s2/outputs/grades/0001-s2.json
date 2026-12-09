@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, take-home pay is the only money you can actually spend, so the budget starts there."
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your 130 is right for insurance (780 / 6). But the reason is wrong: a yearly bill still has to be paid from somewhere, and that's exactly why it belongs in the monthly budget. Spread it out (120 / 12 = 10) and add it: 130 + 10 = 140."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, fixed expense."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, groceries swing week to week, the other three are the same every month."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "600 is the right number (3,200 - 1,700 - 900). The reason is the problem: calling it 'what's left at the end of the month' treats savings as the leftover, which is the habit your own q6 answer argues against. Treat the 600 as assigned on payday, before you spend on anything optional."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, leftover money tends to get spent, so you take savings out first. Note this conflicts with how you framed q5, so apply it there too."
+    }
+  ],
+  "summary": "You've got take-home pay, fixed vs variable, and the budget math down. Two things to fix: yearly and twice-yearly bills do belong in the monthly budget (divide by months and add them), and your q5 reasoning still treats savings as the leftover even though q6 shows you know better. Next step: redo q2 and q5, then list your own irregular bills with their monthly share and put a savings line in your budget before the variable spending."
+}

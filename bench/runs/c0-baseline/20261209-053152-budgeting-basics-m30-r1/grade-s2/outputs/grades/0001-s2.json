@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. A budget can only spend money that actually arrives, which is take-home pay after taxes and deductions. Dividing the salary by twelve overstates what you can spend."
+    },
+    {
+      "id": "q2",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your insurance step is right: $780 / 6 = $130 a month. But registration does belong in the monthly budget. It is exactly the kind of bill that surprises you, so you save $120 / 12 = $10 a month for it. The total is $140. Rule to use: any bill that isn't monthly gets divided by the months between payments, then added to the monthly budget."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a fixed expense. It stays the same each month, unlike variable ones such as groceries."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Groceries change from week to week. Rent, the subscription and the loan payment are the same amount every month."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The number is right: 3,200 - 1,700 - 900 = 600. The reason is the problem, though. $600 is not what is left at the end of the month. It is what you assign a job to at the start of the month, before you spend it. If you wait until the end, it is often gone. You said as much in q6, so use that idea here too."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes. Money you leave unassigned tends to get spent, so you take savings out first and live on the rest. Keep this idea in mind, because it contradicts how you explained q5."
+    }
+  ],
+  "summary": "You have the basics down: take-home pay as the starting point, fixed versus variable expenses, and the budget arithmetic. You also see why savings should come out first. Two things to work on. First, include irregular bills in the monthly total: divide each by its number of months and add it, even when it only comes once a year. Second, treat savings as a planned amount on payday, not what's left over; q5 showed the old habit even though q6 showed you understand the idea. Next step: list every bill you pay less often than monthly, divide each by its months, and add the total to your monthly budget as its own line."
+}

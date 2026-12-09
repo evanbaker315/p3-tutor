@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, it gets run, the result comes back) is the structure that makes it an agent, not a bigger prompt or model."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request (tool name plus arguments), and the program around it actually runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it'll get there eventually', which assumes a loop always converges. It won't: same edit, same failing test, so more steps just repeat the same failure forever and burn money. Every agent loop needs a stopping condition like a step limit that ends the run and reports back to a human."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is the right count, but your reason is off: the model doesn't run any tool itself. It only requests one, the program runs it, and the result goes back in. That's why it's 4 calls: one per input it gets (the question plus three tool results), with the last call producing the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the result goes back in as the model's next input so it can decide its next step. Just note it's the program doing this, not the model fetching it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it isn't the whole story, and a name alone can mislead (what would 'process_data' tell it?). The program also gives the model a description of each tool: what it does and what parameters it takes. The model picks the tool whose description fits the request."
+    }
+  ],
+  "summary": "You've got the loop and what the model outputs on a tool call (q1, q2, q5). Two things to fix: loops need a stopping condition like a step limit (q3), and the model never runs tools, it only requests them and picks them from their descriptions, not just names (q4, q6). Next step: write one tool definition in Python (name, description, parameters) and trace by hand who does what in a two-tool run."
+}

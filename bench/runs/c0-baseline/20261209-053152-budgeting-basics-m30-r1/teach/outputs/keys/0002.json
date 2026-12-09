@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Savings and extra debt payoff get 20% of take-home pay: $2,500 x 0.20 = $500. Picking d shows the idea that savings is whatever is left over.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 1200,
+      "tolerance": 1,
+      "rationale": "Wants get 30% of take-home pay: $4,000 x 0.30 = $1,200."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A zero-based budget assigns every dollar of income a job, savings included, so income minus all planned amounts is zero. Choosing a shows the idea that zero-based means spending everything.",
+      "distractors": {"a": "M2", "b": "M2", "d": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": 600,
+      "tolerance": 1,
+      "rationale": "$3,000 - $1,950 - $450 = $600 left with no job, so it goes to wants. Answering 1,050 subtracts only needs; answering 0 treats zero-based as spending nothing on wants."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The order is needs, then savings, then wants, so a smaller savings slice is kept and wants are trimmed. Option a drops savings first (M1), and b treats the guideline as pass or fail (M4).",
+      "distractors": {"a": "M1", "b": "M4", "d": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "a sinking fund",
+      "accepted": ["sinking fund", "sinking funds", "a sinking-fund", "sinking-fund"],
+      "rationale": "A sinking fund turns an irregular yearly or twice-yearly bill into a small monthly line, so the bill is already paid when it arrives."
+    }
+  ]
+}

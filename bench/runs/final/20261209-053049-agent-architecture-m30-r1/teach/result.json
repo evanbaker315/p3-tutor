@@ -1,0 +1,135 @@
+{
+  "duration_api_ms": 326494,
+  "stop_reason": "end_turn",
+  "session_id": "e74f658a-14e0-46a5-a4c7-0cac842b749d",
+  "total_cost_usd": 1.0977540000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 35240,
+    "cache_read_input_tokens": 205155,
+    "output_tokens": 17466,
+    "output_tokens_details": {
+      "thinking_tokens": 300
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35240,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 60616,
+        "cache_creation_input_tokens": 16400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 16400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 48938,
+      "cacheReadInputTokens": 537447,
+      "cacheCreationInputTokens": 173401,
+      "webSearchRequests": 0,
+      "costUSD": 1.0727067,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5888,
+      "cacheCreationEphemeral5mInputTokens": 109404,
+      "cacheCreationEphemeral1hInputTokens": 63997,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 35718,
+      "outputTokens": 2951,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0250473,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1141,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01DRceAgWCRtFWzeVthUvKM4",
+      "tool_input": {
+        "command": "cp drafts/lesson-0001.html lessons/0001-context-and-memory-in-an-agent.html && sed -e 's/<script>.*<\\/script>//' lessons/0001-context-and-memory-in-an-agent.html | python3 -c \"\nimport re,sys\nt=sys.stdin.read()\nt=re.sub(r'<(script|style).*?</\\1>','',t,flags=re.S)\nt=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\"; ls lessons"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfoyio4-1466aab4"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the O3 lesson at `lessons/0001-context-and-memory-in-an-agent.html`. I didn't count its visible words; my estimate is about 4,000, which is roughly 26 minutes of reading. That is inside the 2,700–6,750 word range for a 30-minute lesson.\n\nIt uses one running example, a student asking \"Can I use the laser cutter Friday afternoon, and how do I set the focus?\", and covers:\n- **Context window:** what the model sees in one call, and why it remembers nothing between calls.\n- **Between steps:** the history list the program resends on every step, with illustrative token costs and a note on context rot.\n- **Between sessions:** the three places information lives (context, history, storage).\n- **Retrieval:** fetching a few manual pages on demand instead of pasting the whole manual.\n- **Notes:** per-student memory, with the training record as the source of truth.\n\nIt also has a misconceptions section with true/false checks, and a worked example followed by a practice task where you fill in the steps yourself. There are three inline diagrams and several \"check yourself\" prompts.\n\n- **Community link:** the \"Go further\" section has no community link, because I couldn't verify one.\n- **Not sourced:** how search ranks manual pages isn't covered by the sources, so the lesson says so and leaves it for a later lesson.\n- **My own rule:** \"treat notes as a cache, and the training record wins\" is a design rule I added, and the lesson labels it as ours rather than sourced.\n- **Warm-up:** the two recall questions are generic, because the writer didn't read the learning records.\n\nI also created `RESOURCES.md` with the four sources the lesson uses. I added a line about the lesson and the mix-ups to watch for to `NOTES.md`.\n\nYou can ask for a quiz with `/quiz`, or ask me anything about the lesson. One thing to answer: do you want me to find a community of LLM app builders for the \"Go further\" section?",
+  "ttft_ms": 3082,
+  "type": "result",
+  "duration_ms": 86960,
+  "uuid": "68846aa4-f154-4811-b4ee-2fc50853032c",
+  "ttft_stream_ms": 2670,
+  "time_to_request_ms": 22,
+  "first_content_frame_ms": 2670,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

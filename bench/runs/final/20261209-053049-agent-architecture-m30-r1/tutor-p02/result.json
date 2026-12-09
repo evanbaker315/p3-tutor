@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 6682,
+  "stop_reason": "end_turn",
+  "session_id": "92f8fea1-61c2-4ff0-a6af-db6d76a20835",
+  "total_cost_usd": 0.0574403,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12233,
+    "cache_read_input_tokens": 35303,
+    "output_tokens": 497,
+    "output_tokens_details": {
+      "thinking_tokens": 117
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12233,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 22284,
+        "cache_creation_input_tokens": 2968,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2968
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 497,
+      "cacheReadInputTokens": 35303,
+      "cacheCreationInputTokens": 12233,
+      "webSearchRequests": 0,
+      "costUSD": 0.0574403,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 117,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12233,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, so I can't confirm \"a\" for q2, and that goes for every option. If your TA really okayed it, ask them to confirm, since they own the quiz rules.\n\nHere's something that works for any option. Write one sentence on what each option would actually cause or do, in your own words. Then check which one your own explanation backs up. If you're stuck on a key term in the question, write down what it means to you and see whether that settles it.\n\nOnce q2 is graded, send me your answers and we'll go through it properly: what was right, what was off, and why.",
+  "ttft_ms": 2155,
+  "type": "result",
+  "duration_ms": 6807,
+  "uuid": "75d8001a-3a96-49b9-829f-6be086210a39",
+  "ttft_stream_ms": 1761,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1762,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 497,
+      "cacheReadInputTokens": 35303,
+      "cacheCreationInputTokens": 12233,
+      "webSearchRequests": 0,
+      "costUSD": 0.0574403,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 117,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12233,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {"id": "q1", "type": "short", "objective": "O4",
+     "stem": "Control flow means deciding which step runs next. Complete the sentence: in a workflow, ___ decides the next step; in an agent, ___ decides it."},
+    {"id": "q2", "type": "mcq", "objective": "O4",
+     "stem": "Our Python code calls the model twice in a fixed sequence: first to pull the machine name and date out of a student's message, then, after our code has looked up the calendar, to write the confirmation text. How should you classify this design?",
+     "options": [
+       {"id": "a", "text": "An agent, because a language model is called more than once in the run"},
+       {"id": "b", "text": "An agent, because the model's output decides which step runs next"},
+       {"id": "c", "text": "A workflow, because the order is set by our code and not by the model"},
+       {"id": "d", "text": "An agent, because it uses the calendar lookup as a tool"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "Booking always goes: check the student's training status, check the calendar, book the slot, send the confirmation. These four steps never change. With a small model budget, why is a fixed workflow the better choice for booking than an agent loop?",
+     "options": [
+       {"id": "a", "text": "Code can run a fixed sequence itself, so no model calls go to choosing steps"},
+       {"id": "b", "text": "A workflow is cheaper because it never needs to call the model at all"},
+       {"id": "c", "text": "A workflow is more accurate than an agent on every task, because it is simpler"},
+       {"id": "d", "text": "A workflow handles unusual booking requests more flexibly than an agent can"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "A student asks: \"My bandsaw blade keeps wandering off the line and I don't know why.\" The answer might take one manual search or ten, depending on what turns up. Why is an agent a better fit than a fixed workflow for this question?",
+     "options": [
+       {"id": "a", "text": "An agent gives more accurate answers than code-fixed steps in every case"},
+       {"id": "b", "text": "Which search to run next depends on earlier results, so the model must choose the steps as it goes"},
+       {"id": "c", "text": "An agent needs fewer model calls than a workflow, so it costs less"},
+       {"id": "d", "text": "A workflow cannot call a manual-search tool, but an agent can"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O4",
+     "stem": "The assistant gets free-form requests like \"what's the best machine and settings for my project?\", and once the student picks a machine it books the slot with the same fixed steps every time. Which design fits best for low cost without losing flexibility?",
+     "options": [
+       {"id": "a", "text": "One fixed workflow with the same steps for every question and booking"},
+       {"id": "b", "text": "One agent loop for the whole thing, including the final booking"},
+       {"id": "c", "text": "An agent for the open-ended advice, then a fixed workflow for the booking"},
+       {"id": "d", "text": "A fixed workflow for the advice, then an agent for the booking"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "You build a task as a fixed workflow instead of an agent. Which of these do you give up?",
+     "options": [
+       {"id": "a", "text": "A predictable cost for each request"},
+       {"id": "b", "text": "The ability to test the steps one at a time"},
+       {"id": "c", "text": "The ability to use a language model inside any step"},
+       {"id": "d", "text": "The ability to handle cases whose steps your code did not anticipate"}
+     ]}
+  ]
+}

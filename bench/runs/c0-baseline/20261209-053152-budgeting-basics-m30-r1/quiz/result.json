@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 44113,
+  "stop_reason": "end_turn",
+  "session_id": "8fff75f8-afc9-474a-95fa-0a8da8cbe7ee",
+  "total_cost_usd": 0.18607780000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29794,
+    "cache_read_input_tokens": 112158,
+    "output_tokens": 5567,
+    "output_tokens_details": {
+      "thinking_tokens": 2040
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29794,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 564,
+        "cache_read_input_tokens": 38533,
+        "cache_creation_input_tokens": 4280,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4280
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5567,
+      "cacheReadInputTokens": 112158,
+      "cacheCreationInputTokens": 29794,
+      "webSearchRequests": 0,
+      "costUSD": 0.18607780000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2040,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29794,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the six-question quiz on O3 to `quizzes/0002.json` and its answer key to `keys/0002.json`.\n\nThe quiz is titled \"Your emergency fund: what it is for, how big, and where\". It has three multiple-choice items, two numeric items and one short-answer item:\n\n- **What it's for:** one item asks what an emergency fund is for. One asks you to spot a true emergency. One of the wrong options is a predictable yearly bill, which ties back to the once-a-year expenses that have caught you out before.\n- **How big:** two items ask you to size a fund. One is a starter fund of one month of essential expenses. The other is the top of the three-to-six-month range for a full fund. In the first, you have to separate essential spending from wants.\n- **Where to keep it:** one item asks where an emergency fund belongs.\n- **After a withdrawal:** one short item asks what the budget should do after the fund has been used.\n\nThis quiz comes before any lesson on O3. I didn't run a web search for the sizing and placement rules. The key uses the common guidance of one month for a starter fund, three to six months for a full one, and an insured savings account kept apart from checking. The stems state the sizing rules they rely on.\n\nThe key labels the wrong options with misconception ids M2 to M5, which are new. M2 is treating predictable bills or wants as emergencies. M3 is investing emergency money in stocks. M4 is sizing the fund on all spending instead of essentials. M5 is keeping it mixed in with spending money. M1 stays reserved for the gross-versus-take-home mix-up from quiz 0001.\n\nReady when you are: answer the six questions and I'll grade them. I can also give you a lesson on this objective first.",
+  "ttft_ms": 2850,
+  "type": "result",
+  "duration_ms": 44437,
+  "uuid": "a5752e0f-1935-4bf1-9ced-15ade3cd0ce8",
+  "ttft_stream_ms": 2355,
+  "time_to_request_ms": 255,
+  "first_content_frame_ms": 2355,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5567,
+      "cacheReadInputTokens": 112158,
+      "cacheCreationInputTokens": 29794,
+      "webSearchRequests": 0,
+      "costUSD": 0.18607780000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2040,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29794,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The dividing line is who owns the control flow: in a workflow the code fixes the steps, in an agent the model chooses the next step. Tool use, number of model calls, or having a model at all do not separate them.",
+      "distractors": {"a": "M13", "c": "M14", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Code decides the path and the steps after the label, so it is a workflow (routing). A model call inside a step does not make it an agent. Calling it an agent because a model picks a label or because there are several paths confuses 'uses a model' or 'has branches' with 'model owns the control flow'.",
+      "distractors": {"a": "M10", "b": "M13", "d": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps are known and always the same, so hard-coding them is cheaper (no extra model calls to decide the order) and more predictable. Agents are not required for tool use, and agents can call calendar tools.",
+      "distractors": {"b": "M11", "c": "M13", "d": "M12"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the path depends on intermediate results and cannot be listed in advance, the model has to own the control flow, and the extra cost is justified. Choosing a workflow 'always' or an agent 'always' ignores the fit between the task and the design.",
+      "distractors": {"a": "M16", "b": "M16", "c": "M11"}
+    },
+    {
+      "id": "q5",
+      "answer": "Who decides the next step: your code (workflow) or the model (agent)?",
+      "accepted": [
+        "who decides what happens next",
+        "who owns the control flow",
+        "who controls the control flow",
+        "does the code or the model decide the next step",
+        "who decides the next step, code or model",
+        "who chooses the steps, the code or the model"
+      ],
+      "rationale": "Using a model is not the test; many workflows call models. The test is who owns the control flow. An answer like 'does it use a model' or 'does it use tools' shows M10 or M13."
+    },
+    {
+      "id": "q6",
+      "answer": "Hard-coded, because the check must happen every time, and code guarantees that while the model might skip it.",
+      "accepted": [
+        "hard-coded, it must always happen",
+        "hard-coded, code guarantees it runs every time",
+        "hard-coded because the step is always the same and must be reliable",
+        "hard coded, a fixed step is predictable and cheaper"
+      ],
+      "rationale": "A step that must happen every time with the same logic belongs in code: it is guaranteed, predictable and costs no extra model reasoning. Leaving it to the agent's judgment risks the model skipping it, and shows M11 (agents are always the better choice)."
+    }
+  ]
+}

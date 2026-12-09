@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 332832,
+  "stop_reason": "end_turn",
+  "session_id": "5e8e9397-f8b8-4b92-8dda-32096d7406ff",
+  "total_cost_usd": 0.8846472000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24994,
+    "cache_read_input_tokens": 214732,
+    "output_tokens": 1961,
+    "output_tokens_details": {
+      "thinking_tokens": 413
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24994,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 579,
+        "cache_read_input_tokens": 65395,
+        "cache_creation_input_tokens": 1081,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1081
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 39230,
+      "cacheReadInputTokens": 552514,
+      "cacheCreationInputTokens": 123292,
+      "webSearchRequests": 0,
+      "costUSD": 0.8360589,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6605,
+      "cacheCreationEphemeral5mInputTokens": 69835,
+      "cacheCreationEphemeral1hInputTokens": 53457,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 142513,
+      "outputTokens": 8674,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.04858830000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5153,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfp471i-790f14a2"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is at `lessons/0001-50-30-20-and-zero-based-budget.html`. I haven't counted its words. By my estimate it's about 4,500 words (roughly 30 minutes), and the allowed range is 2,700–6,750. I didn't open it in a browser or run any checks on it.\n\nIt covers objective O2 in this order:\n- **50/30/20:** Splitting take-home pay, then sorting needs from wants with the \"real consequences\" test.\n- **When it doesn't fit:** Casey's invented bills put needs at 68% of take-home, so the lesson adjusts the split to about 69/15/16.\n- **Pay yourself first:** Savings becomes a scheduled transfer on payday instead of whatever is left over.\n- **Zero-based budgeting:** Income minus expenses must equal $0, which the lesson frames as an assertion in code. Zero doesn't mean an empty bank account.\n- **Sinking funds:** Yearly and twice-yearly bills become monthly lines. For example, $660 of car insurance every six months is $110 a month.\n- **Practice:** There are inline checks, a worked example on Casey's numbers, and a faded exercise with a second person, Dev.\n\nI added the three sources (Acorns, Banzai, YNAB) to `RESOURCES.md`. They're consumer-finance publishers, and I found no government or university source. I linked no community, because I found none I could vet.\n\nI also added a \"Lessons given\" line to `NOTES.md`. The `drafts/` folder still holds the planner's and writer's files.\n\nAsk me for `/quiz` when you want to check what stuck, or ask me anything about the lesson. One question for you: do you want the quiz to use your real monthly numbers or invented ones?",
+  "ttft_ms": 2779,
+  "type": "result",
+  "duration_ms": 23632,
+  "uuid": "a08f351f-1e6a-44d4-8109-7dd9d8b4ce8b",
+  "ttft_stream_ms": 2290,
+  "time_to_request_ms": 32,
+  "first_content_frame_ms": 2290,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

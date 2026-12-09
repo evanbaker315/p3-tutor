@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "An agent can call tools, while a workflow cannot call any tools"},
+        {"id": "b", "text": "In a workflow, your code fixes the order of steps; in an agent, the model decides the next step"},
+        {"id": "c", "text": "A workflow makes one model call per request, while an agent makes several"},
+        {"id": "d", "text": "A workflow is plain code with no model inside, while an agent is built around a model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the makerspace assistant, your Python code first asks the model to label each message as 'manual question' or 'booking request'. Your code then sends the message down one of two fixed paths, each with its own preset steps. Who owns the control flow, and what is this?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent, because a model call picks the path"},
+        {"id": "b", "text": "The model owns it, so this is an agent, because there is more than one possible path"},
+        {"id": "c", "text": "Your code owns it, so this is a workflow, even though a model call is used at one step"},
+        {"id": "d", "text": "Your code owns it, so this is a workflow, but only because it contains no model calls"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a machine always goes: check the calendar for the requested slot, write the booking if the slot is free, then send a confirmation. Which design is best for this part, judged on cost per request and predictability?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow: code runs the three steps in order, and the model is used only to read the request"},
+        {"id": "b", "text": "An agent with the three tools, choosing the order itself, because it will adapt to anything"},
+        {"id": "c", "text": "An agent, because any task that touches tools has to be run by an agent"},
+        {"id": "d", "text": "A fixed workflow, because an agent is unable to call a calendar tool"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student says 'the laser cutter leaves burnt edges'. Finding the cause may need several manual searches, follow-up questions to the student, and different pages depending on what each result shows. You cannot list the steps ahead of time. Which design fits this part best, given the extra cost an agent adds?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because our budget is small and agents should never be used"},
+        {"id": "b", "text": "A fixed workflow, because any task can be turned into a fixed list of steps"},
+        {"id": "c", "text": "An agent, because agents are always more accurate and should be used everywhere"},
+        {"id": "d", "text": "An agent, because each next step depends on what the last result showed, which code cannot spell out in advance"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says 'we call a language model, so our assistant is an agent'. In one sentence, what question tells you whether it is a workflow or an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Our rule is that the assistant must never write a booking without first checking the calendar for a conflict. Should that rule be hard-coded in a fixed workflow step, or left to the agent's judgment? Answer 'hard-coded' or 'agent's judgment', and give one short reason."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 18530,
+  "stop_reason": "end_turn",
+  "session_id": "dab9cd41-a5fe-4b87-8ba6-568227e75231",
+  "total_cost_usd": 0.11998359999999998,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23406,
+    "cache_read_input_tokens": 72976,
+    "output_tokens": 1905,
+    "output_tokens_details": {
+      "thinking_tokens": 408
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23406,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 600,
+        "cache_read_input_tokens": 35579,
+        "cache_creation_input_tokens": 846,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 846
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1905,
+      "cacheReadInputTokens": 72976,
+      "cacheCreationInputTokens": 23406,
+      "webSearchRequests": 0,
+      "costUSD": 0.11998359999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 408,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23406,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. Two things in that math are off, and both would push you toward an apartment that's too expensive.\n\n**1. The 50/30/20 rule applies to take-home pay, not salary.** $54,000 is before taxes. $54,000 ÷ 12 = $4,500 a month is your gross pay, but that isn't what lands in your account. Take-home is often around $3,400–$3,700 a month at this salary. The exact figure depends on your state and your deductions, so use the number on your paycheck. Say it's $3,500:\n\n- Needs (50%): **$1,750**\n- Wants (30%): $1,050\n- Savings and debt (20%): $700\n\n**2. \"Needs\" is more than rent.** It includes everything you must pay: rent, utilities, groceries, transportation, insurance, and your student loan minimum. Suppose those other needs add up to $600 a month. That leaves about **$1,150 for rent**.\n\nSo don't look at apartments around $2,250. Take your paycheck's monthly take-home, multiply by 0.5, subtract your non-rent needs, and that's your rent ceiling. With the example numbers, I'd search roughly **$1,000–$1,150**, and lower if you can. A cheaper place leaves more for the savings you want to start.\n\nAlso add the once-or-twice-a-year bills to your needs, such as renter's insurance or a car registration. Divide each yearly cost by 12 and include it in the monthly total.\n\nThe 50/30/20 rule is a rough guide, not a law. If your area's rents make 50% impossible, you can shrink the wants slice, but not the savings slice.\n\nQuick check: what is your actual monthly take-home, and what are your non-rent needs? Send me those and we'll work out your real rent ceiling. I can also write a short lesson on building this needs budget from your take-home pay.",
+  "ttft_ms": 1250,
+  "type": "result",
+  "duration_ms": 18638,
+  "uuid": "dc5534fc-18f8-4a13-808c-6b1701b733e1",
+  "ttft_stream_ms": 746,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 746,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1905,
+      "cacheReadInputTokens": 72976,
+      "cacheCreationInputTokens": 23406,
+      "webSearchRequests": 0,
+      "costUSD": 0.11998359999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 408,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23406,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

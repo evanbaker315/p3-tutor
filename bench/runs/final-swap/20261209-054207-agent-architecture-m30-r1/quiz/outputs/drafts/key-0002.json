@@ -1,0 +1,23 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c",
+     "rationale": "The script fixes the sequence, so the code owns the control flow: a workflow, like a recipe card. Using a model, a tool or free-text input inside a step does not make something an agent, and step count is not what separates them.",
+     "distractors": {"a": "M10", "b": "M11", "d": "M12"}},
+    {"id": "q2", "answer": "b",
+     "rationale": "The steps are fixed, so a workflow fits; the one judgment step can be a single model call inside it. Start simple and add autonomy only where needed. Making the whole thing an agent pays for freedom the fixed steps do not need; banning the model from a workflow is a misconception.",
+     "distractors": {"a": "M13", "c": "M14", "d": "M13"}},
+    {"id": "q3", "answer": "b",
+     "rationale": "When the steps are known and always the same, a fixed workflow is predictable and cheaper, since no model call is spent deciding what to do next.",
+     "distractors": {"a": "M15", "c": "M13", "d": "M16"}},
+    {"id": "q4", "answer": "d",
+     "rationale": "When the steps cannot be listed in advance, letting the next step depend on what each result shows is what an agent is for. A fixed sequence or hand-written branches cannot cover open questions.",
+     "distractors": {"a": "M17", "b": "M18", "c": "M19"}},
+    {"id": "q5", "answer": "a model call to decide the next step",
+     "accepted": ["model calls to decide the next step", "a model call", "model calls", "extra model calls", "tokens", "tokens spent deciding what to do next", "a model call to choose the next action", "a model call each turn to decide what to do next", "model calls deciding the next step"],
+     "rationale": "Each agent turn is a model call that reads the growing conversation just to choose the next step; a workflow's code already knows the next step, so it skips those calls. Answers about speed or accuracy do not address cost."},
+    {"id": "q6", "answer": "a",
+     "rationale": "Who wrote the loop does not matter; what matters is who decides each step. The loop only carries out what the model asks and stops when the model says so, so the model owns the control flow: an agent.",
+     "distractors": {"b": "M20", "c": "M21", "d": "M22"}}
+  ]
+}

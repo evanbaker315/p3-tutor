@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "code; the model",
+     "accepted": ["the code; the model", "your code; the model", "the developer's code; the model", "the program; the model", "the developer; the LLM", "code; the LLM", "our code; the model", "the code, the model", "code, the model", "the developer's code; the language model"],
+     "rationale": "A workflow follows a path the developer wrote in code; an agent lets the model pick its next action each turn. Answers about 'uses tools' or 'uses a model' show M12 or M11; swapping the two owners shows M14."},
+    {"id": "q2", "answer": "c",
+     "rationale": "Our code fixes the order, so it is a workflow even though the model is called inside steps and a lookup happens. Calling a model or a tool does not make something an agent.",
+     "distractors": {"a": "M11", "b": "M14", "d": "M12"}},
+    {"id": "q3", "answer": "a",
+     "rationale": "When the steps never change, code can run them directly, so no model call is spent on deciding what to do next. That gives fewer calls, predictable cost and easy testing.",
+     "distractors": {"b": "M15", "c": "M15", "d": "M14"}},
+    {"id": "q4", "answer": "b",
+     "rationale": "The path depends on intermediate results and cannot be written in advance, so the model has to own the control flow. Agents are not automatically more accurate or cheaper; they trade cost and predictability for flexibility.",
+     "distractors": {"a": "M13", "c": "M13", "d": "M12"}},
+    {"id": "q5", "answer": "c",
+     "rationale": "The advice part has unpredictable steps, so the model should own the control flow there; the booking steps never change, so code should own them. Mixing the two keeps flexibility where needed and cost low elsewhere. Option d reverses the split.",
+     "distractors": {"a": "M15", "b": "M13", "d": "M14"}},
+    {"id": "q6", "answer": "d",
+     "rationale": "A fixed workflow can only handle paths your code already contains; the price of fixed control flow is flexibility. Cost is more predictable, steps are easier to test, and a model can still be called inside a step."}
+  ]
+}

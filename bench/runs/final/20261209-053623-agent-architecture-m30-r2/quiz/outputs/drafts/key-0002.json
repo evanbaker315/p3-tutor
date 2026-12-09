@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The split is who owns the control flow: in a workflow the developer's code fixes the sequence; in an agent the model chooses each next step. Tool use, model size and memory do not define it.",
+      "distractors": {"a": "M12", "b": "M12", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code decides every step and its order; the model is only one step inside it, writing text. Using a model somewhere does not make a system an agent.",
+      "distractors": {"b": "M11", "c": "M11", "d": "M13"}
+    },
+    {
+      "id": "q3",
+      "answer": "which step or tool comes next",
+      "accepted": ["the next step", "which step comes next", "which step runs next", "the order of steps", "the sequence of steps", "which tool to call next", "the next tool", "the control flow", "what to do next", "when to stop and which step comes next"],
+      "rationale": "An agent's model decides at run time which step or tool comes next (and when to stop), where a workflow's author fixed that in advance. Answering 'the answer' or 'the text' confuses what the model writes with what it controls."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The reminder has known steps in a known order every time, so fixed code does it with almost no model use, at predictable cost. The other three have unknown or varying steps, where an agent's choosing pays off.",
+      "distractors": {"a": "M14", "c": "M14", "d": "M14"}
+    },
+    {
+      "id": "q5",
+      "answer": 8,
+      "tolerance": 0.05,
+      "rationale": "Extra calls = 6 - 2 = 4 per request; 4 x $0.004 = $0.016 per request; x 500 = $8 per month. A figure of 12 or 4 means the workflow's calls were not subtracted, or only the agent's cost was computed."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Use the cheaper, predictable workflow where steps are known (booking) and spend an agent's extra calls only where the steps cannot be fixed in advance (the burnt-cut question). Mixing both in one assistant is normal. Making everything an agent (a) or everything a workflow (b) ignores the trade-off.",
+      "distractors": {"a": "M15", "b": "M16", "c": "M14"}
+    }
+  ]
+}

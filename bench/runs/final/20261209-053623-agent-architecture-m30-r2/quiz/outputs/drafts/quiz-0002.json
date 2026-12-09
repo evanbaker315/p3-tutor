@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two systems both call a language model and both use tools. What separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow cannot use tools, while an agent can call tools it is given"},
+        {"id": "b", "text": "A workflow uses a smaller model, while an agent needs a larger model"},
+        {"id": "c", "text": "In a workflow, code written ahead of time sets the order of steps; in an agent, the model picks the next step"},
+        {"id": "d", "text": "A workflow answers from a single prompt, while an agent keeps memory between sessions"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A university makerspace assistant handles every booking request like this: its code first calls the calendar tool for the requested slot, then calls the booking tool if the slot is free, then asks the model once to write a confirmation message. Who owns the control flow here?",
+      "options": [
+        {"id": "a", "text": "The program's code, because the order of steps is fixed and the model only writes the message"},
+        {"id": "b", "text": "The model, because the system calls a language model during the request"},
+        {"id": "c", "text": "The model, because the booking tool is only called after the model approves it"},
+        {"id": "d", "text": "Neither, because the code and the model each control about half of the steps"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In a workflow, the developer fixes the sequence of steps in code ahead of time. In an agent, what does the model choose at run time instead of following that sequence? Answer in a few words."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A university makerspace assistant has a small model budget. Which of its jobs is the best candidate for a fixed workflow, judged by low cost per request and predictable behavior?",
+      "options": [
+        {"id": "a", "text": "Answering a free-form question about any of 40 machines, where it is unknown which manual page holds the answer"},
+        {"id": "b", "text": "Sending each student a reminder the evening before a booking: fetch tomorrow's bookings, fill in a message template, send it"},
+        {"id": "c", "text": "Helping a student work out why a machine failed, by asking follow-up questions and checking the manual for each answer"},
+        {"id": "d", "text": "Handling one message that asks to move a booking and also asks a safety question, in whatever order seems needed"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow answers a request with 2 model calls. An agent handling the same request averages 6 model calls, because it loops. Assume every model call costs $0.004 and the assistant gets 500 requests a month. How many more dollars per month does the agent cost than the workflow?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant gets two kinds of request. Kind 1: book a machine, which always takes the same steps (check calendar, book, confirm). Kind 2: \"my laser cut came out burnt, what do I change?\", where the needed manual lookups differ every time. Cost and reliability matter. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Make both kinds an agent, since an agent can also do the fixed booking steps"},
+        {"id": "b", "text": "Make both kinds a fixed workflow, since code is cheaper and more reliable than a model"},
+        {"id": "c", "text": "Make the burnt-cut question a fixed workflow and the booking an agent, since booking touches real calendars"},
+        {"id": "d", "text": "Make booking a fixed workflow and the burnt-cut question an agent, since only its steps cannot be known in advance"}
+      ]
+    }
+  ]
+}

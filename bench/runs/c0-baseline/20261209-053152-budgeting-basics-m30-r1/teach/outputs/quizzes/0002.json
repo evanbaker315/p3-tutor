@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Splitting your pay: 50/30/20 and zero-based budgets",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Dana takes home $2,500 a month and follows the 50/30/20 guideline exactly. How much goes to savings and extra debt payments each month?",
+      "options": [
+        {"id": "a", "text": "$750, the thirty percent share"},
+        {"id": "b", "text": "$500, the twenty percent share"},
+        {"id": "c", "text": "$1,250, the fifty percent share"},
+        {"id": "d", "text": "Whatever remains after all bills"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Mia takes home $4,000 a month. Under 50/30/20, how many dollars a month is the wants bucket?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which statement describes a zero-based budget?",
+      "options": [
+        {"id": "a", "text": "You spend every dollar you earn each month"},
+        {"id": "b", "text": "You keep your bank balance close to zero"},
+        {"id": "c", "text": "Income minus every planned amount equals zero"},
+        {"id": "d", "text": "You save only what is left at month end"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Lee takes home $3,000 a month. Planned needs are $1,950 and planned savings are $450. Lee wants a zero-based budget. How many dollars should be assigned to wants?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Sam's needs add up to 60% of take-home pay, so 50/30/20 cannot be met. Which response best follows the lesson's order of priorities?",
+      "options": [
+        {"id": "a", "text": "Cut savings to zero and keep every want"},
+        {"id": "b", "text": "Declare the guideline broken and stop budgeting"},
+        {"id": "c", "text": "Keep some savings and shrink wants to fit"},
+        {"id": "d", "text": "Move rent into wants so needs look smaller"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O2",
+      "stem": "What is the name for money set aside a little each month for a known bill that comes only once or twice a year?"
+    }
+  ]
+}

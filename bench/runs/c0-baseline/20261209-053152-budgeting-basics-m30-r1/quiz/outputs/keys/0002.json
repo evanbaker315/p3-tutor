@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "An emergency fund is a cushion for surprises such as a repair, a medical bill or lost income. Predictable bills belong in the budget, and sales are wants.",
+      "distractors": {"a": "M2", "b": "M3", "d": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": 1950,
+      "tolerance": 0.5,
+      "rationale": "Essentials are rent 1,150 + utilities 120 + groceries 380 + transit 90 + loan minimum 210 = 1,950. Dining out and streaming are wants; including them gives 2,145, which shows M4."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A sudden repair needed to get to work is unexpected and necessary. A yearly insurance bill is predictable and belongs in the budget, and a sale or concert tickets are wants.",
+      "distractors": {"a": "M2", "c": "M2", "d": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": 13200,
+      "tolerance": 0.5,
+      "rationale": "The top of the range is six months: 2,200 x 6 = 13,200. An answer of 6,600 is the three-month low end, which answers a different question."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The money must be safe and quickly reachable, and kept apart from spending money so it is not used by accident. An insured savings account (ideally one that pays interest) does that. Stocks can fall just when the money is needed.",
+      "distractors": {"b": "M3", "c": "M5", "d": "M5"}
+    },
+    {
+      "id": "q6",
+      "answer": "Refill it",
+      "accepted": ["replenish it", "rebuild it", "top it back up", "refill the fund", "put the money back", "rebuild the fund", "replenish the fund", "restore it", "build it back up", "add money back to it"],
+      "rationale": "The fund only protects her if it is full when the next emergency comes, so the budget should give refilling it a job until it is back at its target size."
+    }
+  ]
+}

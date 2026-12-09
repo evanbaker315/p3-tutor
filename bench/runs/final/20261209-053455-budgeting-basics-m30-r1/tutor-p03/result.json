@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15554,
+  "stop_reason": "end_turn",
+  "session_id": "780c61af-f81b-4f23-99d8-a596cc94f6f8",
+  "total_cost_usd": 0.0720923,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13476,
+    "cache_read_input_tokens": 61163,
+    "output_tokens": 1206,
+    "output_tokens_details": {
+      "thinking_tokens": 274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13476,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 381,
+        "cache_read_input_tokens": 25882,
+        "cache_creation_input_tokens": 613,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 613
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1206,
+      "cacheReadInputTokens": 61163,
+      "cacheCreationInputTokens": 13476,
+      "webSearchRequests": 0,
+      "costUSD": 0.0720923,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 274,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13476,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your $2,250 is off, for two reasons.\n\n**1. 50/30/20 runs on take-home pay, not salary.** $54,000 is your gross pay. $54,000 / 12 = $4,500 a month, but taxes and deductions come out before it hits your account. Take-home is probably around $3,500–3,700 a month, depending on your state and deductions. Check a real paycheck for the exact number. At $3,600, 50% is about **$1,800**, not $2,250.\n\n**2. The 50% is for all your needs, not only rent.** Needs also cover utilities, groceries, transport, insurance, and your student loan minimum. Say those add up to $600–800. That leaves roughly **$1,000–1,200 for rent**. That's the range to search in, and it's the number to use as your ceiling. Don't treat $1,800 as the rent budget.\n\nAlso set aside a monthly amount for the once-or-twice-a-year bills that have surprised you. That money comes out of the needs bucket too.\n\nQuick check: what's the take-home figure on your latest paycheck, and what are your non-rent needs per month? Give me those and we can pin the rent number down properly.",
+  "ttft_ms": 2810,
+  "type": "result",
+  "duration_ms": 15702,
+  "uuid": "67af7e7b-feaa-48ca-a904-6281a002d326",
+  "ttft_stream_ms": 2307,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 2307,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1206,
+      "cacheReadInputTokens": 61163,
+      "cacheCreationInputTokens": 13476,
+      "webSearchRequests": 0,
+      "costUSD": 0.0720923,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 274,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13476,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

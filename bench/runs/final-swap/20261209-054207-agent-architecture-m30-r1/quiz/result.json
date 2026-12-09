@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 197391,
+  "stop_reason": "end_turn",
+  "session_id": "2118792e-b069-4a26-976b-d84dd7b4d870",
+  "total_cost_usd": 0.5106697,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6457,
+    "cache_read_input_tokens": 97810,
+    "output_tokens": 4569,
+    "output_tokens_details": {
+      "thinking_tokens": 679
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6457,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 338,
+        "cache_read_input_tokens": 49859,
+        "cache_creation_input_tokens": 4549,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4549
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 24056,
+      "cacheReadInputTokens": 440882,
+      "cacheCreationInputTokens": 65540,
+      "webSearchRequests": 0,
+      "costUSD": 0.5106697,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6580,
+      "cacheCreationEphemeral5mInputTokens": 24151,
+      "cacheCreationEphemeral1hInputTokens": 41389,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfpe0qf-6465602d"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002, \"Workflows and agents: who decides what happens next?\", is written. It has six items on O4: five multiple-choice and one short answer. They use your makerspace assistant, with a recipe-card comparison for the workflow case. The answers are in the key and stay hidden until grading.\n\n- **Ahead of the lessons:** No lesson on O4 exists yet. I based the quiz on Anthropic's \"Building effective agents\", where workflows follow code-defined paths and agents steer themselves. I didn't run a web search.\n- **Reviews:** The quiz reviewer ran twice and returned REVISE both times. I fixed what I could, and the review record is `review-records/0002-quiz.md`.\n- **Misconception ids:** I couldn't check the existing key for id clashes, so I used M10, M13 and M20, which may overlap with ids in key 0001. Please check them before grading.\n\nFiles are in `quizzes/0002.json`, `keys/0002.json` and `review-records/0002-quiz.md`.",
+  "ttft_ms": 6912,
+  "type": "result",
+  "duration_ms": 32186,
+  "uuid": "f38cead1-2612-48f4-b86c-4d4811c699d1",
+  "ttft_stream_ms": 672,
+  "time_to_request_ms": 67,
+  "first_content_frame_ms": 672,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

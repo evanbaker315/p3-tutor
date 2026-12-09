@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the structure: pick an action, run it, feed the result back. A longer prompt or a bigger model doesn't change that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request with the tool name and arguments, and the program around it does the actual running."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it'll get there eventually'. It won't: the agent is stuck repeating the same edit and getting the same failure, so more steps just repeat that. You need a stopping condition in the program, like a step limit, that ends the loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is the right count, but your reason is wrong. The model doesn't run any tool itself: it only requests one, and the program runs it. It's 4 because the model is called once for the question and once after each of the 3 tool results, and the last call writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The result goes back in as the model's next input, so it can decide the next step or write the answer. The group chat comparison works."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not enough. The model gets a full description of each tool from the program: name, what it does, and its parameters, and it picks the one that fits the request. A name alone can mislead, like a tool called check_calendar that also books slots."
+    }
+  ],
+  "summary": "You've got the loop structure and what the model outputs when it picks a tool, and you explained the feedback step well. Two things are shaky: the model never runs tools (the program does), and it needs a stopping condition because an agent can loop forever. Next step: reread the part of the agent-loop lesson on who does what (model versus program), then redo q3 and q4 in your own words."
+}

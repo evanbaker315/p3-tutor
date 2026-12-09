@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 54850,
+  "stop_reason": "end_turn",
+  "session_id": "22c74986-c766-462b-a8e4-e92f29152da0",
+  "total_cost_usd": 0.23636330000000003,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 5135,
+    "cache_read_input_tokens": 140684,
+    "output_tokens": 2299,
+    "output_tokens_details": {
+      "thinking_tokens": 39
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5135,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 37721,
+        "cache_creation_input_tokens": 867,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 867
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 6320,
+      "cacheReadInputTokens": 302713,
+      "cacheCreationInputTokens": 41793,
+      "webSearchRequests": 0,
+      "costUSD": 0.23636330000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 254,
+      "cacheCreationEphemeral5mInputTokens": 16224,
+      "cacheCreationEphemeral1hInputTokens": 25569,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfp3xri-aa6106e8"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s2 for quiz 0001 and wrote `grades/0001-s2.json`: 3 correct, 2 partial, 1 wrong.\n\n- **q1 (correct):** You picked the loop as what makes a system an agent.\n- **q2 (correct):** You had it that the model only outputs a request naming the tool and its arguments.\n- **q3 (wrong, M6):** You picked \"no change, it'll get there eventually\". It won't, because a stuck agent just repeats the same failure. The program needs a step limit or similar stop that ends the loop and reports back.\n- **q4 (partial, M4):** 4 is the right count, but your reason was wrong. The model doesn't run tools. It requests one, and the program runs it.\n- **q5 (correct):** The result goes back in as the next input so the model can decide what to do next.\n- **q6 (partial, no misconception):** The name is only part of it. The model reads a full description of each tool (name, what it does, parameters) and picks from that.\n\nNext step: reread the part of the agent-loop lesson on who does what (model versus program). Then redo q3 and q4 in your own words.\n\nI added a line to `NOTES.md` for each of M4 and M6. I also wrote `learning-records/0003-model-requests-program-runs-tools.md` to record what's solid and what's still open.",
+  "ttft_ms": 2847,
+  "type": "result",
+  "duration_ms": 17803,
+  "uuid": "3723da03-947b-4a4d-a4da-b7cfb7b4931c",
+  "ttft_stream_ms": 2294,
+  "time_to_request_ms": 21,
+  "first_content_frame_ms": 2294,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

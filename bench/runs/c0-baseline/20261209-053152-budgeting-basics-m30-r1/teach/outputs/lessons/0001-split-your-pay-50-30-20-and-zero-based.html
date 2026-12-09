@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Split your pay: 50/30/20 and the zero-based budget</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Split your pay: 50/30/20 and the zero-based budget</h1>
+    <p class="lead">By the end of this lesson you can take a paycheck, split it into needs, wants and savings, and then give every single dollar a named job so that nothing is left over to be surprised by.</p>
+    <div class="meta">
+      <span>Objective O2: split take-home pay with 50/30/20 and a zero-based budget</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your work with take-home pay and fixed and variable expenses</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Right now you check your bank balance to see what you can spend, and savings are whatever happens to be left. After this lesson you will have a plan that decides, on payday, how much goes to bills, to fun and to savings. That is how you stop running short before the next paycheck and start saving on purpose.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#rule">The 50/30/20 split</a></li>
+      <li><a href="#needs-wants">Needs or wants?</a></li>
+      <li><a href="#flex">When the rule does not fit</a></li>
+      <li><a href="#zero">Zero-based: every dollar a job</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Before new material, pull something you already know out of your memory. Trying to recall it, even if you get it wrong, helps it stick far better than rereading.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Your renter's insurance costs $240, billed once a year. Is it a fixed or a variable expense, and how much should you set aside each month so the bill never surprises you?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It is a fixed expense: the amount does not change, even though it arrives only once a year. Dividing by twelve gives $20 a month. Hold on to that idea. Today you will meet a budget that has a line for exactly this kind of $20, so the bill is already paid for when it arrives.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="rule">
+    <h2>The 50/30/20 split <span class="section-time">6 min</span></h2>
+    <p>Start with a concrete case. Casey, a new graduate in a first full-time job, takes home <strong>$3,400</strong> a month. <dfn>Take-home pay</dfn> is the amount that actually arrives after taxes and deductions, and every budget starts there, not at the salary in the offer letter.</p>
+    <p>That $3,400 has to cover rent, groceries, a phone, some fun, and savings. How do you even begin to divide it? A popular starting point is the <dfn>50/30/20 guideline</dfn>: split your after-tax income into three buckets, about 50% for needs, 30% for wants and 20% for savings and debt payoff (see the explanations from <a href="https://www.chase.com/personal/banking/education/budgeting-saving/50-20-30-budget-rule">Chase</a> and <a href="https://experian.com/blogs/ask-experian/what-is-the-50-30-20-rule">Experian</a>). The three buckets are:</p>
+    <ul>
+      <li><dfn>Needs</dfn>: things you must pay to live and work, such as rent, basic groceries, utilities, transportation to your job, insurance and the minimum payments on your debts.</li>
+      <li><dfn>Wants</dfn>: things that make life nicer but that you could do without, such as eating out, streaming services, a bigger phone plan, trips and new clothes beyond the basics.</li>
+      <li><dfn>Savings</dfn>: money you put away for later, such as an emergency fund, plus extra payments on debt beyond the required minimum.</li>
+    </ul>
+    <p>Applying the percentages is just multiplication. For Casey:</p>
+    <table>
+      <thead><tr><th>Bucket</th><th class="num">Share</th><th class="num">Math</th><th class="num">Dollars a month</th></tr></thead>
+      <tbody>
+        <tr><td>Needs</td><td class="num">50%</td><td class="num">$3,400 &times; 0.50</td><td class="num">$1,700</td></tr>
+        <tr><td>Wants</td><td class="num">30%</td><td class="num">$3,400 &times; 0.30</td><td class="num">$1,020</td></tr>
+        <tr><td>Savings</td><td class="num">20%</td><td class="num">$3,400 &times; 0.20</td><td class="num">$680</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="num"></td><td class="num"><strong>$3,400</strong></td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 640 170" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A bar showing Casey's $3,400 split into needs $1,700, wants $1,020 and savings $680</title>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="50" width="300" height="60" fill="none"/>
+          <rect x="320" y="50" width="180" height="60" fill="none"/>
+          <rect x="500" y="50" width="120" height="60" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="170" y="86">Needs 50%</text>
+          <text x="410" y="86">Wants 30%</text>
+          <text x="560" y="86" style="fill: var(--accent)">Save 20%</text>
+          <text x="170" y="140">$1,700</text>
+          <text x="410" y="140">$1,020</text>
+          <text x="560" y="140" style="fill: var(--accent)">$680</text>
+          <text x="320" y="30">Casey's take-home pay: $3,400</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The three buckets add up to the whole paycheck. Notice that savings is a slice of its own, cut out on payday, not what remains at the end.</figcaption>
+    </figure>
+
+    <aside class="note">The 50/30/20 idea is usually credited to Senator Elizabeth Warren and her daughter Amelia Warren Tyagi, who described it in their 2005 book <em>All Your Worth</em>. Banks and finance sites now teach it as a starting point, not a law.</aside>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Savings is whatever is left over."</strong> It is tempting because it feels natural: pay bills, have fun, and save the rest. But the rest is usually zero, because spending expands to fill whatever is in the account. In 50/30/20 savings is a bucket you fill <em>first</em> or at least on payday, the same way you pay rent. Treat it as a bill you owe your future self.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Riley takes home $2,000 a month. Using 50/30/20 exactly, how much goes to savings?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is 50%, the needs share. Savings gets 20% of take-home pay.">$1,000 each month</button></li>
+        <li><button type="button" data-correct="false" data-why="That is 30%, the wants share. Savings is the smallest of the three slices.">$600 each month</button></li>
+        <li><button type="button" data-correct="true" data-why="$2,000 &times; 0.20 = $400, and the other buckets are $1,000 for needs and $600 for wants.">$400 each month</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>$400. Multiply take-home pay by 0.20. Needs would be $1,000 and wants $600, and the three add up to $2,000.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="needs-wants">
+    <h2>Needs or wants? <span class="section-time">5 min</span></h2>
+    <p>The hard part of 50/30/20 is not the multiplication. It is deciding which bucket each expense belongs in. A useful test: <strong>what happens in the next month if you stop paying for it?</strong> If you lose your home, your job, your health coverage or your credit standing, it is a need. If life gets duller but still works, it is a want.</p>
+    <p>Many things are a need in a basic version and a want in a fancier version. Groceries are a need; a $90 restaurant dinner is a want. A phone plan is a need; the newest phone on a payment plan, when your current one works, is a want. A car you need to reach work is a need; the premium trim and the upgraded stereo are wants. Put only the basic version in needs and the upgrade in wants.</p>
+    <p>One more case matters for you, because Casey pays only the minimum on a student loan. Sources treat debt differently. This lesson uses the common approach: the <em>required minimum payment</em> is a need, because missing it hurts you right away, and any <em>extra</em> payment goes in the 20% bucket, because it builds your future (<a href="https://www.chase.com/personal/banking/education/budgeting-saving/50-20-30-budget-rule">Chase</a> describes the 20% as savings and debt repayment).</p>
+    <table>
+      <thead><tr><th>Expense</th><th>Bucket</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Rent and utilities</td><td>Need</td><td>You have to live somewhere with power.</td></tr>
+        <tr><td>Basic groceries</td><td>Need</td><td>Food is not optional.</td></tr>
+        <tr><td>Student loan minimum</td><td>Need</td><td>Missing it triggers fees and credit damage.</td></tr>
+        <tr><td>Takeout and restaurants</td><td>Want</td><td>Groceries cover the need for food.</td></tr>
+        <tr><td>Streaming, gym extras, hobbies</td><td>Want</td><td>Nice, but nothing breaks without them.</td></tr>
+        <tr><td>Emergency fund deposit</td><td>Savings</td><td>It protects you from future surprises.</td></tr>
+        <tr><td>Extra loan payment</td><td>Savings</td><td>It goes beyond the required amount.</td></tr>
+      </tbody>
+    </table>
+    <aside class="note">Be honest with yourself. A "need" bucket that quietly includes the premium streaming bundle and daily coffee is how a budget fails. When an item is half and half, split it: put the basic part in needs and the extra in wants.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which of these belongs in the <em>wants</em> bucket for someone who commutes to work by bus?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A monthly bus pass gets you to work, so it is a need.">A monthly bus pass to the office</button></li>
+        <li><button type="button" data-correct="false" data-why="Required insurance protects your home and legal standing, so it is a need.">Renter's insurance your lease requires</button></li>
+        <li><button type="button" data-correct="true" data-why="Rides on top of the bus pass are a convenience, so this is a want.">Rideshare trips instead of the bus</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Rideshare trips instead of the bus. The bus pass already covers getting to work, and the rideshare is the more comfortable upgrade.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="flex">
+    <h2>When the rule does not fit <span class="section-time">5 min</span></h2>
+    <p>Here is a real test. Casey lists the needs and adds them up:</p>
+    <table>
+      <thead><tr><th>Need</th><th class="num">Per month</th></tr></thead>
+      <tbody>
+        <tr><td>Rent</td><td class="num">$1,250</td></tr>
+        <tr><td>Utilities and internet</td><td class="num">$140</td></tr>
+        <tr><td>Groceries</td><td class="num">$330</td></tr>
+        <tr><td>Phone</td><td class="num">$45</td></tr>
+        <tr><td>Transportation</td><td class="num">$180</td></tr>
+        <tr><td>Car insurance, $780 every six months &divide; 6</td><td class="num">$130</td></tr>
+        <tr><td>Student loan minimum</td><td class="num">$210</td></tr>
+        <tr><td><strong>Total needs</strong></td><td class="num"><strong>$2,285</strong></td></tr>
+      </tbody>
+    </table>
+    <p>$2,285 &divide; $3,400 = 0.672, so needs take about <strong>67%</strong> of Casey's pay, not 50%. This is normal. In a high-cost city, or with a student loan, needs often run well past half. Sources agree that the rule is a framework you can adjust, and that in high-cost areas needs can exceed 50% ( <a href="https://www.usbank.com/financial-education/save/50-30-20-rule.html">U.S. Bank</a> and <a href="https://www.pnc.com/insights/personal-finance/spend/50-30-20-rule.html">PNC</a> both discuss adjusting the percentages).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Two bars comparing the guideline split with Casey's real split of needs, wants and savings</title>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <rect x="20" y="50" width="300" height="44"/>
+          <rect x="320" y="50" width="180" height="44"/>
+          <rect x="500" y="50" width="120" height="44" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+          <rect x="20" y="145" width="403" height="44"/>
+          <rect x="423" y="145" width="126" height="44"/>
+          <rect x="549" y="145" width="71" height="44" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="28">The guideline: 50 / 30 / 20</text>
+          <text x="170" y="79">Needs 50%</text>
+          <text x="410" y="79">Wants 30%</text>
+          <text x="560" y="79" style="fill: var(--accent)">20%</text>
+          <text x="320" y="123">Casey's real needs: 67% of pay</text>
+          <text x="221" y="174">Needs 67%</text>
+          <text x="486" y="174">Wants 21%</text>
+          <text x="585" y="174" font-size="16" style="fill: var(--accent)">12%</text>
+          <text x="320" y="218" font-size="16">Savings is the smallest slice here; see the worked example</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. When needs are 67%, the remaining 33% must be shared between wants and savings. The guideline would have given them 50% together.</figcaption>
+    </figure>
+
+    <p>What do you do? Keep the order of priorities: <strong>needs first, then savings, then wants</strong>. Squeeze wants before you give up savings entirely, and aim to raise the savings share over time as your pay grows or your needs shrink (a new roommate, a cheaper plan). Even a smaller percentage, saved on payday, beats a bigger plan that never happens.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"If I cannot hit 50/30/20 exactly, the method has failed."</strong> The numbers are a yardstick, not a pass mark. They tell you something useful: if your needs are 67%, you now know that rent and the loan are squeezing everything else, and you can decide what to do about it. A plan that is 65/20/15 and followed beats a perfect 50/30/20 that you abandon.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Pat's needs add up to 62% of take-home pay. What is the best next move?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Dropping savings makes the old habit permanent. Savings is the bucket that protects you later.">Skip savings until needs shrink</button></li>
+        <li><button type="button" data-correct="true" data-why="Keeping a smaller savings slice and trimming wants follows the order needs, savings, wants.">Trim wants, keep a smaller savings slice</button></li>
+        <li><button type="button" data-correct="false" data-why="Relabeling needs as wants hides the problem, and the bills still arrive.">Relabel some needs as wants instead</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Trim wants and keep a smaller savings slice. The leftover 38% is shared between wants and savings, so you adjust both, and savings is protected first.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="zero">
+    <h2>Zero-based: every dollar a job <span class="section-time">6 min</span></h2>
+    <p>50/30/20 gives you three big buckets. It does not yet tell you where each dollar goes, and that is how bills slip through. A <dfn>zero-based budget</dfn> goes one step further: you list your income, then assign every dollar to a named purpose until <strong>income minus all assigned amounts equals zero</strong> (see <a href="https://www.nerdwallet.com/blog/finance/zero-based-budgeting-explained/">NerdWallet</a>, <a href="https://help.ramseysolutions.com/hc/en-us/articles/360047082171-What-is-a-Zero-Based-Budget">Ramsey Solutions</a> and <a href="https://www.chase.com/personal/banking/education/budgeting-saving/zero-based-budgeting">Chase</a>). The popular phrase for this is "give every dollar a job."</p>
+    <p>Here is the key point, and it is the thing people most often get wrong: <strong>zero does not mean you spend everything.</strong> Savings and extra debt payments are jobs too. A dollar sent to your emergency fund has a job, namely protecting you. A dollar with no job is the one that quietly disappears into impulse buys.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Income of $3,400 flows into named jobs: needs, wants, savings, and ends with $0 unassigned</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="100" width="150" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="300" y="20" width="200" height="44" rx="8"/>
+          <rect x="300" y="90" width="200" height="44" rx="8"/>
+          <rect x="300" y="160" width="200" height="44" rx="8"/>
+          <rect x="300" y="230" width="200" height="40" rx="8" stroke-dasharray="5 4"/>
+          <line x1="170" y1="130" x2="296" y2="42" marker-end="url(#arrow3)"/>
+          <line x1="170" y1="130" x2="296" y2="112" marker-end="url(#arrow3)"/>
+          <line x1="170" y1="130" x2="296" y2="182" marker-end="url(#arrow3)"/>
+          <line x1="170" y1="130" x2="296" y2="250" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="95" y="124" style="fill: var(--accent)">Paycheck</text>
+          <text x="95" y="148" style="fill: var(--accent)">$3,400</text>
+          <text x="400" y="48">Needs $2,285</text>
+          <text x="400" y="118">Wants $715</text>
+          <text x="400" y="188">Savings $400</text>
+          <text x="400" y="256">Unassigned $0</text>
+          <text x="560" y="256" font-size="16">goal</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Every dollar flows to a named job. The last box, dollars with no job, must end at zero.</figcaption>
+    </figure>
+
+    <h3>The part that fixes your surprise bills</h3>
+    <p>Zero-based budgets handle irregular bills well, because the budget has a line for each one. A <dfn>sinking fund</dfn> is money you set aside a little at a time for a known future expense, so the bill is already paid for when it arrives. You already did the math in the warm-up: $240 a year is $20 a month. Casey's car insurance is $780 every six months, so the budget has a "car insurance" line of $130 every month, in a separate savings pot. When the bill arrives, it comes out of the pot, and your balance never takes a surprise hit. Add lines for registration, annual subscriptions, holiday gifts and medical copays too.</p>
+    <aside class="note">You can use the same spreadsheet you already use: one row per job, one column for the amount, and a bottom row that computes income minus the sum of the amounts. When that cell shows 0, the plan is complete.</aside>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Zero-based means I spend everything I earn."</strong> It is tempting because the name sounds like "end with nothing." It really means <em>plan</em> everything. A budget with $400 assigned to an emergency fund and $0 unassigned is zero-based and saves 12% of the paycheck. Zero is what is left <em>unplanned</em>, not what is left in your life.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your take-home pay is $3,000. Your plan assigns $2,850 across all lines. What should you do to make it zero-based?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Leaving money unassigned is exactly what a zero-based budget avoids, because unplanned dollars tend to vanish.">Leave $150 unplanned as a cushion</button></li>
+        <li><button type="button" data-correct="false" data-why="Removing lines does not fix the gap. It makes the unassigned amount larger.">Remove $150 of planned lines</button></li>
+        <li><button type="button" data-correct="true" data-why="$3,000 &minus; $2,850 = $150 with no job. Give it one, such as savings or a sinking fund.">Give the last $150 a named job</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Give the last $150 a named job. Income minus assigned dollars must equal zero, and a "cushion" or "buffer" line is allowed, as long as it has a name and a purpose.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">8 min</span></h2>
+    <p>Now combine both ideas: use 50/30/20 as the first sketch, then use the zero-based method to make it exact.</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Casey takes home $3,400. Casey's needs total $2,285 (the table above). Build a zero-based plan.</p>
+      <ol>
+        <li><strong>Start from take-home pay:</strong> $3,400. This is the number that really arrives.</li>
+        <li><strong>Total the needs:</strong> $2,285, including a $130 car insurance sinking fund and the $210 loan minimum. That is 67% of pay, so the guideline cannot be met as written.</li>
+        <li><strong>Subtract needs to see what is left to choose:</strong> $3,400 &minus; $2,285 = $1,115.</li>
+        <li><strong>Pay yourself first:</strong> savings is a bill. Casey picks $400 (about 12%): $300 to the emergency fund and $100 as an extra loan payment. Left: $1,115 &minus; $400 = $715.</li>
+        <li><strong>Give the rest to wants, one line each:</strong> eating out $220, subscriptions $45, fun $250, clothing $70, gifts fund $50, hobby $80. These add to $715.</li>
+        <li><strong>Check that income minus all jobs is zero:</strong> $3,400 &minus; $2,285 &minus; $400 &minus; $715 = $0. Done. In percentages: 67% needs, 21% wants, 12% savings.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Alex takes home <strong>$2,800</strong>. Needs per month are: rent $1,000, utilities $110, groceries $300, transportation $150, phone $40, loan minimum $150, and renter's insurance of $180 billed once a year.</p>
+      <p>Step 1 is given: the insurance sinking fund is $180 &divide; 12 = $15 a month. Now finish: (a) total Alex's needs and the share of pay they take, (b) pick a savings amount that is at least 15% of pay, (c) assign the remainder to wants so that the plan ends at $0.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>(a)</strong> $1,000 + $110 + $300 + $150 + $40 + $150 + $15 = $1,765. That is $1,765 &divide; $2,800 = 63% of pay.</p>
+        <p><strong>(b)</strong> 15% of $2,800 is $420, so savings is $420 (for example $320 emergency fund and $100 extra loan payment). Any amount of $420 or more satisfies the target.</p>
+        <p><strong>(c)</strong> $2,800 &minus; $1,765 &minus; $420 = $615 for wants (22% of pay). Split it into named lines, such as eating out, fun, subscriptions and clothing, so the total is exactly $615. The check: $2,800 &minus; $1,765 &minus; $420 &minus; $615 = $0.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>50/30/20 is a starting split of take-home pay: about 50% needs, 30% wants, 20% savings and extra debt payoff. It is a guideline, and you adjust it when needs run high.</li>
+        <li>Priority order when money is tight: needs, then savings, then wants. Savings comes out on payday, not from the leftovers.</li>
+        <li>A zero-based budget gives every dollar a named job so that income minus all planned amounts equals zero. Savings counts as a job.</li>
+        <li>Sinking funds turn yearly and twice-yearly bills into small monthly lines, which ends the surprise.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> Without looking back, explain to a friend how you would divide a paycheck, and what "give every dollar a job" means. Then say why zero does not mean "spend it all."</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.nerdwallet.com/blog/finance/zero-based-budgeting-explained/">NerdWallet: Give Every Dollar a Job With Zero-Based Budgeting</a>, a step-by-step walkthrough you can follow in your own spreadsheet.</p>
+    <ul>
+      <li><a href="https://www.chase.com/personal/banking/education/budgeting-saving/50-20-30-budget-rule">Chase: the 50/30/20 budget rule</a>: the three buckets with examples.</li>
+      <li><a href="https://experian.com/blogs/ask-experian/what-is-the-50-30-20-rule">Experian: What Is the 50/30/20 Rule?</a>: the same guideline, with notes on adjusting it.</li>
+      <li><a href="https://help.ramseysolutions.com/hc/en-us/articles/360047082171-What-is-a-Zero-Based-Budget">Ramsey Solutions: What is a zero-based budget?</a>: the "every dollar a job" method.</li>
+      <li><a href="https://www.pnc.com/insights/personal-finance/spend/50-30-20-rule.html">PNC: the 50/30/20 rule</a>: when and how to change the percentages.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the r/personalfinance community on Reddit (search for it at reddit.com) is a large, well-moderated forum. Post your numbers with identifying details removed and ask whether your needs and wants buckets look reasonable.</p>
+    <p>Next lesson: how big your emergency fund should be, where to keep it, and how to pick between extra loan payments and saving.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

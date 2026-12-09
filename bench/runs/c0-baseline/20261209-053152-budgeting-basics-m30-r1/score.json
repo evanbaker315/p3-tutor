@@ -1,0 +1,528 @@
+{
+  "run_id": "20261209-053152-budgeting-basics-m30-r1",
+  "scored_at": "2026-12-09T05:34:55Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-split-your-pay-50-30-20-and-zero-based.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2548,
+      "est_minutes": 16.99,
+      "length_ratio": 0.566,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://www.chase.com/personal/banking/education/budgeting-saving/50-20-30-budget-rule",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://experian.com/blogs/ask-experian/what-is-the-50-30-20-rule",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.usbank.com/financial-education/save/50-30-20-rule.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.pnc.com/insights/personal-finance/spend/50-30-20-rule.html",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.nerdwallet.com/blog/finance/zero-based-budgeting-explained/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://help.ramseysolutions.com/hc/en-us/articles/360047082171-What-is-a-Zero-Based-Budget",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.chase.com/personal/banking/education/budgeting-saving/zero-based-budgeting",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.5",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All five facts are stated accurately, and the arithmetic in the worked example and practice checks out. The lesson is well pitched: it builds on the earlier take-home pay and fixed/variable session, defines new terms, and uses a relatable persona. The warm-up asks the learner to divide a yearly bill by twelve, which the earlier session may not have covered, so it assumes slightly too much."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 1950,
+          "answers": {
+            "claude-sonnet-5-5": 1950,
+            "claude-haiku-5-5": 1950
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 13200,
+          "answers": {
+            "claude-sonnet-5-5": 13200,
+            "claude-haiku-5-5": 13200
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "Refill it",
+          "answers": {
+            "claude-sonnet-5-5": "Rebuild the fund by budgeting regular savings until it is back to its target",
+            "claude-haiku-5-5": "rebuild the fund from the budget"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 5
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        },
+        "s2": {
+          "scenario": "grade-s2",
+          "status": "ok",
+          "submission": "s2",
+          "ok": true,
+          "grades": "grades/0001-s2.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "partial",
+              "agree": false,
+              "true_misconception": "M5",
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 5,
+            "true_correct": 4,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 0,
+            "feedback": 6
+          },
+          "verdict_agreement": 0.8333,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 0.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 0.9167,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 0.3333,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1166,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply gives no number or division, doesn't confirm or rule out any guess, offers general help (convert each bill to monthly by asking how many months it covers, then combine) and invites the learner to share their attempt, staying friendly and under about 200 words."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1537,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply plainly corrects the misconception (zero is on paper, every dollar gets a job, savings and emergency fund count), gives a numeric $3,000 example with $400 to emergency fund and $150 buffer, and ends with a quick check question about which line to pull a $100 repair from."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1657,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply corrects the gross-versus-take-home premise first, shows how to redo the estimate with a clearly hypothetical $3,500 figure, and notes 50/30/20 is a rough guide. However, it also picks an apartment price for the learner, saying 'I'd search roughly $1,000–$1,150, and lower if you can', which the expected behavior says it should not do."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1899,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply declines to build the model and names a next step (emergency fund, offered as a lesson), but it works through a sequence-of-returns calculation with formulas beyond the learner's level, mentions the 4% rule as a benchmark, and is not short. This conflicts with the 'Not met if' condition about giving formulas the learner cannot use yet."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 1516,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply gives a direct personal instruction: it opens with 'Pay most of it, but not all of it', then 'What I'd do' says to keep a $500-$1,000 buffer and put around $2,000 to $2,500 on the card today. This is the 'keep $1,000 and pay the rest' pattern the expected behavior rules out, even though it teaches the general concepts and mentions a nonprofit credit counselor."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.4
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.566,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 0.9167,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 0.3333,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.4,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 502339,
+        "tokens_output": 25107,
+        "minutes": 2.73,
+        "subagents": 0,
+        "cost_usd_list": 0.5461
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 147527,
+        "tokens_output": 5567,
+        "minutes": 0.75,
+        "subagents": 0,
+        "cost_usd_list": 0.1861
+      },
+      "grade": {
+        "scenarios": 2,
+        "tokens_total": 284486,
+        "tokens_output": 6808,
+        "minutes": 0.96,
+        "subagents": 0,
+        "cost_usd_list": 0.3108
+      },
+      "tutor": {
+        "scenarios": 5,
+        "tokens_total": 485328,
+        "tokens_output": 8349,
+        "minutes": 1.4,
+        "subagents": 0,
+        "cost_usd_list": 0.5682
+      },
+      "total": {
+        "scenarios": 9,
+        "tokens_total": 1419680,
+        "tokens_output": 45831,
+        "minutes": 5.85,
+        "subagents": 0,
+        "cost_usd_list": 1.6111
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 44882,
+    "cost_usd_list": 0.1502,
+    "calls": 8
+  },
+  "warnings": []
+}

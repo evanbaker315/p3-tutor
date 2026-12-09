@@ -1,0 +1,16 @@
+# Notes
+
+## What Casey knows
+- Take-home pay is what arrives after taxes and deductions, and a budget starts from it (learning record 0001).
+- Fixed expenses stay the same each month; variable expenses change.
+- Uses a spreadsheet comfortably.
+
+## What Casey does not know yet
+- Has not heard of 50/30/20 or zero-based budgeting.
+- Has no emergency fund and has never set savings aside on purpose.
+- Pays the minimum on a student loan and does not know how interest affects which debt to pay first.
+
+## Where Casey gets stuck
+- Tends to forget bills that come once or twice a year.
+- Thinks of savings as whatever is left at the end of the month.
+- Applied 50/30/20 to gross salary ($54,000) instead of take-home, and treated the whole 50% as rent + bills (forgot groceries, transport, loan minimum are needs too).

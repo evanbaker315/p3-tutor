@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "An emergency fund covers unexpected, necessary costs such as a layoff, medical bill or urgent repair. A wanted purchase, an investing opportunity or a known recurring bill is not an emergency; those belong in the budget or another savings line.", "distractors": {"a": "M10", "b": "M11", "d": "M12"}},
+    {"id": "q2", "answer": 2000, "tolerance": 0, "rationale": "Essentials: 1150 + 320 + 110 + 140 + 210 + 70 = 2000. Dining out and streaming are wants and are left out. An answer of 2245 counts the wants (M13)."},
+    {"id": "q3", "answer": "d", "rationale": "The fund must cover what you have to keep paying if income stops, so it is sized from essential expenses. Wants can be cut in an emergency, and income is not the cost being replaced.", "distractors": {"a": "M14", "b": "M19", "c": "M13"}},
+    {"id": "q4", "answer": 15000, "tolerance": 0, "rationale": "6 x 2500 = 15000. An answer of 7500 reads the bottom of the range."},
+    {"id": "q5", "answer": "a", "rationale": "A separate savings account at an insured bank is safe, quick to withdraw from, and out of the way of daily spending. Checking invites spending the fund (M15), stocks can drop right when you need the money (M12), and a long CD penalizes early withdrawal (M16).", "distractors": {"b": "M15", "c": "M12", "d": "M16"}},
+    {"id": "q6", "answer": "b", "rationale": "A small starter fund is reachable quickly and covers small surprises, so they do not become debt; it then grows toward the full amount. Waiting for a full-size fund means no buffer for a long time (M17), and relying on a credit card turns surprises into debt (M18).", "distractors": {"a": "M17", "c": "M12", "d": "M18"}}
+  ]
+}

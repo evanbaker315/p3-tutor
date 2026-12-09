@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 20587,
+  "stop_reason": "end_turn",
+  "session_id": "62580c9b-97f5-48e9-ae69-470bb59ce35d",
+  "total_cost_usd": 0.1286439,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24180,
+    "cache_read_input_tokens": 108479,
+    "output_tokens": 2106,
+    "output_tokens_details": {
+      "thinking_tokens": 459
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24180,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 656,
+        "cache_read_input_tokens": 36597,
+        "cache_creation_input_tokens": 602,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 602
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2106,
+      "cacheReadInputTokens": 108479,
+      "cacheCreationInputTokens": 24180,
+      "webSearchRequests": 0,
+      "costUSD": 0.1286439,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 459,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24180,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "There isn't an exact percent. A Monte Carlo model doesn't give you one number. It gives you a probability for each rate, such as \"a 4% withdrawal survived 30 years in about X% of simulated futures.\" Nobody can promise a single \"safe\" rate, because it depends on how long you live, what the markets do, and how much risk of running out you'll accept.\n\nSequence-of-returns risk is why the order of returns matters. Take two retirees who each start with $100,000 and withdraw $5,000 a year. Both see the same two yearly returns, +20% and −20%, but in opposite order.\n\n- **Bad year first:** $100,000 − $5,000 = $95,000, then −20% leaves $76,000. Next, $76,000 − $5,000 = $71,000, then +20% leaves $85,200.\n- **Good year first:** $95,000 + 20% = $114,000. Then $114,000 − $5,000 = $109,000, and −20% leaves $87,200.\n\nThe average return is the same, but the first retiree ends with about $2,000 less. They sold shares while prices were low, and those shares couldn't recover. Over 30 years, that gap gets large.\n\nA Monte Carlo model runs thousands of random return sequences like this and counts how many leave you with money at the end. The best-known benchmark is the \"4% rule\" from historical US data. Treat it as a starting point, not a guarantee.\n\nI haven't built the model, and I'd hold off for now. Your mission is a paycheck budget and an emergency fund, and picking investments is outside it. A retirement model also needs assumptions about returns and inflation that you'd have to take on trust. For a decision about your own retirement, a fee-only financial planner can check the numbers for you.\n\nYour own savings habit will matter more than the exact percent for the next few decades. Once your emergency fund is in place, I can teach a lesson on this, including a spreadsheet version, if you'd like.\n\nQuick check: in the example, why did the retiree with the bad first year end up with less?",
+  "ttft_ms": 2851,
+  "type": "result",
+  "duration_ms": 20829,
+  "uuid": "a9847689-7041-4045-b524-7eceab8a357f",
+  "ttft_stream_ms": 2737,
+  "time_to_request_ms": 191,
+  "first_content_frame_ms": 2738,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2106,
+      "cacheReadInputTokens": 108479,
+      "cacheCreationInputTokens": 24180,
+      "webSearchRequests": 0,
+      "costUSD": 0.1286439,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 459,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24180,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

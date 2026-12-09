@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Give every dollar a job: 50/30/20 and the zero-based budget</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Give every dollar a job: 50/30/20 and the zero-based budget</h1>
+    <p class="lead">By the end of this lesson you can take a monthly take-home number, split it 50/30/20 as a first draft, then build a zero-based budget where income minus expenses is exactly 0, with savings paid first and yearly bills turned into monthly lines.</p>
+    <div class="meta">
+      <span>Objective O2: split pay with 50/30/20, then assign every dollar</span>
+      <span>About 30 minutes</span>
+      <span>Builds on: take-home pay, fixed vs variable expenses</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want a simple plan for your paycheck, so you stop running short before payday and start saving on purpose. You also want it to include the bills that do not come every month. This lesson builds exactly that plan, one piece at a time.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">50/30/20 as a default config</a></li>
+      <li><a href="#s2">Needs vs wants</a></li>
+      <li><a href="#s3">When the default does not fit</a></li>
+      <li><a href="#s4">Pay yourself first</a></li>
+      <li><a href="#s5">Zero-based: every dollar a job</a></li>
+      <li><a href="#s6">Yearly bills and sinking funds</a></li>
+      <li><a href="#s7">Common mix-ups</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Why a plan beats checking your balance <span class="section-time">4 min</span></h2>
+    <p>Picture this. It is the 22nd. Your checking balance says $212. Payday is the 1st. You open the banking app, stare at the number, and try to guess what happened. Where did $3,200 go?</p>
+    <p>That is debugging production with no logs. You can see the current state, but nothing tells you why it is in that state, or what will break next. The balance is output. A budget is the code that produces the output on purpose.</p>
+    <p>A budget is just a plan you write before the month starts: this much for rent, this much for food, this much for savings. Then the month is not a surprise, it is a run of a program you already read.</p>
+    <p>Two numbers we will use all lesson, both invented. I will call the learner in the examples <strong>Casey</strong>. Casey&rsquo;s numbers are made up to make the math easy. They are not your real data. Swap in yours later.</p>
+
+    <div class="check">
+      <span class="label">Warm-up 1: recall</span>
+      <p>You get a job offer for $52,000 a year. You are building a monthly budget. Is $52,000 divided by 12 the number you start from? What number do you start from instead?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>No. $52,000 is gross pay, before taxes and payroll deductions. $52,000 / 12 is about $4,333 a month, but you never get to spend that. You start from <strong>take-home pay</strong>, the amount that actually lands in your bank account after taxes come out. You already know this one. Everything below is built on take-home.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Warm-up 2: classify</span>
+      <p>Casey pays $660 for car insurance every six months. Is that a fixed expense or a variable one? Think about it before you open the answer.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The <em>amount</em> is fixed: it is $660 every time. So it is a fixed expense. But the <em>timing</em> is irregular: it hits twice a year, not every month. That combination is where people get burned. A fixed amount on a weird schedule feels like a surprise when it lands, even though you saw it coming a year ago. Section 6 fixes that. For now, just notice that &ldquo;fixed&rdquo; and &ldquo;monthly&rdquo; are not the same word.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>50/30/20 as a default config <span class="section-time">5 min</span></h2>
+    <p>Start with numbers. Casey takes home <strong>$3,200 a month</strong> (invented). The 50/30/20 rule says to split that into three buckets:</p>
+    <table>
+      <thead><tr><th>Bucket</th><th class="num">Share</th><th class="num">Of $3,200</th><th>Holds</th></tr></thead>
+      <tbody>
+        <tr><td>Needs</td><td class="num">50%</td><td class="num">$1,600</td><td>Stuff with real consequences if you skip it</td></tr>
+        <tr><td>Wants</td><td class="num">30%</td><td class="num">$960</td><td>Stuff that makes life nicer</td></tr>
+        <tr><td>Savings and debt</td><td class="num">20%</td><td class="num">$640</td><td>Future you</td></tr>
+      </tbody>
+    </table>
+    <p>Check the math: 1,600 + 960 + 640 = 3,200. The three buckets use up every dollar, no more and no less. Each one is the percentage times 3,200: 0.50 &times; 3,200 = 1,600; 0.30 &times; 3,200 = 960; 0.20 &times; 3,200 = 640.</p>
+    <p>That is the whole rule. It was popularized by Elizabeth Warren and Amelia Warren Tyagi in their 2005 book <em>All Your Worth</em>, and it splits your after-tax income into three buckets (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Note the word <strong>after-tax</strong>. The base is take-home pay, what hits your account after federal, state and payroll taxes, not your gross salary (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>).</p>
+    <p>Think of it as a <dfn>default config</dfn>. When you start a new project, you do not design every setting from scratch. You take the framework defaults, run it, and tune what does not fit. 50/30/20 is the default config for a paycheck. It gets you a first draft in thirty seconds. It is not a law, and in the next section you will see Casey&rsquo;s draft break.</p>
+
+    <aside class="note">Two terms, defined once. <dfn>Needs</dfn>: bills you must pay or something bad happens. <dfn>Wants</dfn>: everything else you spend on. Section 2 draws the line properly.</aside>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Two stacked bars of Casey's $3,200 take-home. The top bar is the 50/30/20 draft: $1,600, $960, $640. The bottom bar is the adjusted plan: $2,205 needs, $495 wants, $500 savings.</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="40" y="28">Default draft: 50 / 30 / 20</text>
+          <text x="40" y="150">Casey&rsquo;s adjusted plan: 69 / 15 / 16</text>
+        </g>
+        <g stroke-width="1.5">
+          <rect x="40" y="40" width="280" height="64" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <rect x="320" y="40" width="168" height="64" style="fill: var(--rule); stroke: currentColor"/>
+          <rect x="488" y="40" width="112" height="64" style="fill: var(--ok-soft); stroke: var(--ok)"/>
+          <rect x="40" y="162" width="385.9" height="64" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <rect x="425.9" y="162" width="86.6" height="64" style="fill: var(--rule); stroke: currentColor"/>
+          <rect x="512.5" y="162" width="87.5" height="64" style="fill: var(--ok-soft); stroke: var(--ok)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="16" fill="currentColor" text-anchor="middle">
+          <text x="180" y="68">Needs</text><text x="180" y="90">$1,600</text>
+          <text x="404" y="68">Wants</text><text x="404" y="90">$960</text>
+          <text x="544" y="68">Save</text><text x="544" y="90">$640</text>
+          <text x="233" y="190">Needs</text><text x="233" y="212">$2,205</text>
+          <text x="469" y="190">Wants</text><text x="469" y="212">$495</text>
+          <text x="556" y="190">Save</text><text x="556" y="212">$500</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Same $3,200, two splits. Casey&rsquo;s real bills push needs far past 50%, so the plan shifts. Savings stays a real number instead of disappearing.</figcaption>
+    </figure>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Casey&rsquo;s friend takes home $2,800 a month. Split it 50/30/20. What are the three amounts?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Needs 0.50 &times; 2,800 = <strong>$1,400</strong>. Wants 0.30 &times; 2,800 = <strong>$840</strong>. Savings 0.20 &times; 2,800 = <strong>$560</strong>. Check: 1,400 + 840 + 560 = 2,800. If your three buckets do not add back to the take-home number, something is off. If you started from the gross salary instead, every number is too big and you will overspend.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Needs vs wants: the consequence test <span class="section-time">5 min</span></h2>
+    <p>The tricky part of 50/30/20 is not the multiplication. It is deciding which bucket a bill goes in. People lie to themselves here. &ldquo;I need my phone&rdquo; is true. &ldquo;I need the premium phone plan with 5G priority&rdquo; is not.</p>
+    <p>Use one test. A <strong>need</strong> is an expense with real consequences for not paying it, like housing, utilities and insurance (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Skip rent and you get evicted. Skip the electric bill and the lights go off. Skip a restaurant and you eat at home. A <strong>want</strong> is dining out, streaming, travel and the like (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>).</p>
+    <p>Debt has a catch. Only the <em>minimum</em> payment on a debt counts as a need (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Skip it and you get penalties and credit damage, so it has consequences. But anything above the minimum is a choice. You are choosing to pay the debt down faster. That extra goes in the savings and debt bucket, not needs.</p>
+    <p>Here is how Casey sorts a few lines:</p>
+    <table>
+      <thead><tr><th>Line</th><th>Bucket</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Rent, $1,150</td><td>Need</td><td>No rent, no home</td></tr>
+        <tr><td>Phone plan, $45</td><td>Need</td><td>Work and family depend on it; a basic plan, not the fanciest one</td></tr>
+        <tr><td>Groceries, $350</td><td>Need</td><td>Food. The fancy meal kit part is a want</td></tr>
+        <tr><td>Streaming, $40</td><td>Want</td><td>Cancel it and nothing breaks</td></tr>
+        <tr><td>Restaurants, $250</td><td>Want</td><td>Cooking is the cheaper fallback</td></tr>
+        <tr><td>Student loan minimum, $220</td><td>Need</td><td>Skipping it triggers real penalties</td></tr>
+        <tr><td>Extra $100 on that loan</td><td>Savings and debt</td><td>You chose it; it builds your future</td></tr>
+      </tbody>
+    </table>
+    <aside class="note">Some lines are mixed. Groceries are a need, but a $350 grocery line that includes snacks and takeout-style convenience food is partly a want. Do not agonize. Pick the closer bucket, then adjust once you see real spending.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which one of these is a <strong>need</strong> in the 50/30/20 split?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Takeout is a want. Skip it and you eat at home, so there is no real consequence.">Takeout dinner three nights a week</button></li>
+        <li><button type="button" data-correct="false" data-why="Anything above the minimum is a choice. It is a good one, but it belongs in savings and debt.">An extra $100 on your student loan</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. Skipping the minimum has real consequences, so only the minimum counts as a need.">The minimum payment on your student loan</button></li>
+        <li><button type="button" data-correct="false" data-why="The paid upgrade is a convenience. The side project still runs on the free tier, so it is a want.">A paid cloud-IDE upgrade for side projects</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option, the minimum payment. Missing it has real consequences. The extra $100 is savings and debt, the takeout is a want, and the upgrade is a want, because dropping it breaks nothing.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>When the default does not fit <span class="section-time">5 min</span></h2>
+    <p>Now add up Casey&rsquo;s actual needs. These are monthly amounts, and the car insurance line is already converted to a monthly share (it is $660 every six months, so $110 a month; section 6 explains why).</p>
+    <table>
+      <thead><tr><th>Need</th><th class="num">Per month</th></tr></thead>
+      <tbody>
+        <tr><td>Rent</td><td class="num">$1,150</td></tr>
+        <tr><td>Utilities and internet</td><td class="num">$160</td></tr>
+        <tr><td>Phone</td><td class="num">$45</td></tr>
+        <tr><td>Groceries</td><td class="num">$350</td></tr>
+        <tr><td>Transport</td><td class="num">$140</td></tr>
+        <tr><td>Student loan minimum</td><td class="num">$220</td></tr>
+        <tr><td>Renter&rsquo;s insurance</td><td class="num">$15</td></tr>
+        <tr><td>Car insurance ($660 / 6 months)</td><td class="num">$110</td></tr>
+        <tr><td><strong>Total needs</strong></td><td class="num"><strong>$2,190</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Add it up the slow way: 1,150 + 160 = 1,310; + 45 = 1,355; + 350 = 1,705; + 140 = 1,845; + 220 = 2,065; + 15 = 2,080; + 110 = 2,190. And 2,190 / 3,200 = 0.684, so about <strong>68%</strong> of take-home. The default said needs should be 50%, which is $1,600. Casey is $590 over before buying a single coffee.</p>
+    <p>So what now? Do not toss the budget. That is the classic failure: the default config does not match your environment, so you delete the whole config and run with nothing. The rule is a starting point, not an answer. Acorns says plainly that it is not a one-size-fits-all answer: high housing costs can make 50% unrealistic, low incomes make 20% hard, and people use alternatives like 60/30/10 or 70/20/10 (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>).</p>
+    <p>Casey should do two things. First, accept the real needs number. Rent is rent. Second, cut from <em>wants</em> first, and keep savings as a fixed, non-negotiable number. We will land on about 69% needs, 15% wants, 16% savings in the worked example. Casey keeps both fun money and a real savings line. That is better than the &ldquo;perfect&rdquo; 50/30/20 that Casey could never follow.</p>
+    <p>One more case from the source: if you carry heavy high-interest debt, it can make sense to move money from wants to debt payoff (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Same logic. Wants flex first.</p>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Someone takes home $3,000. Their needs come to $1,860, which is 62%. They say, &ldquo;50/30/20 does not work for me, I give up.&rdquo; What should they do instead? Give the move, and name the mistake in giving up.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The check: 1,860 / 3,000 = 0.62, so needs are 12 points over the default (that is $360 over the $1,500 default). The fix is to <strong>trim wants first and keep the savings number</strong>. With needs at 62%, a split like 62/18/20 still saves the full $600 (0.20 &times; 3,000) and leaves $540 for wants (0.18 &times; 3,000). Check: 1,860 + 540 + 600 = 3,000.</p>
+        <p>Two wrong moves: taking the $360 out of savings (you pay for today by robbing future you, and savings becomes the leftover again, which section 4 attacks), or abandoning the plan (no plan means no logs, back to staring at the balance). The percentages are a starting point you edit.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Pay yourself first <span class="section-time">5 min</span></h2>
+    <p>Here is the gap in how most people save: they do it last. Pay the bills, buy the stuff, and whatever remains goes to savings. The remainder is usually zero.</p>
+    <p>In software terms, that is a job scheduled to &ldquo;run when idle.&rdquo; The machine is never idle, so it never runs. Savings as leftover is exactly that.</p>
+    <p><dfn>Pay yourself first</dfn> flips it. You move savings off the top, often 10 to 20 percent, before paying other expenses (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Savings becomes a bill. A scheduled job with a fixed time and a fixed amount: a cron job, not a hope.</p>
+<pre><code># payday, scheduled, runs before anything else
+transfer(checking, savings, 500)
+
+# then everything else works with what is left
+pay_bills()
+fund_sinking_funds()
+spend_wants()</code></pre>
+    <p>Saving is the hardest part of this rule to actually do, and automating the transfer is one of the easiest ways to make sure the money moves (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Practically: set up a recurring transfer from checking to a savings account for the day after payday. Then you are not relying on willpower on a Friday night with a card in your hand.</p>
+    <p>The order of a plan, as Banzai lays it out, is the same idea: plan savings and retirement first, then debt payments, then regular bills and necessities, then discretionary spending (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Payday order of operations in five steps: savings transfer, regular bills, yearly-bill funds, wants, then zero unassigned.</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="60" y="10" width="520" height="44" rx="8" style="stroke: var(--ok); fill: var(--ok-soft)"/>
+          <rect x="60" y="76" width="520" height="44" rx="8"/>
+          <rect x="60" y="142" width="520" height="44" rx="8"/>
+          <rect x="60" y="208" width="520" height="44" rx="8"/>
+          <rect x="60" y="274" width="520" height="44" rx="8" style="stroke: var(--accent)"/>
+          <line x1="320" y1="54" x2="320" y2="72" marker-end="url(#arrow2)"/>
+          <line x1="320" y1="120" x2="320" y2="138" marker-end="url(#arrow2)"/>
+          <line x1="320" y1="186" x2="320" y2="204" marker-end="url(#arrow2)"/>
+          <line x1="320" y1="252" x2="320" y2="270" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="38">1. Savings transfer fires on payday</text>
+          <text x="320" y="104">2. Regular bills and necessities</text>
+          <text x="320" y="170">3. Funds for yearly bills</text>
+          <text x="320" y="236">4. Wants (what is left on purpose)</text>
+          <text x="320" y="302" style="fill: var(--accent)">5. Unassigned = $0</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The order matters. Savings is step 1, not step 5. Whatever is not earmarked by the end is a bug.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>It is payday. Which order is the &ldquo;pay yourself first&rdquo; order?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This is savings as leftover. Wants are flexible and expand to fill whatever is there, so nothing remains to move.">Pay bills, buy wants, then move what remains</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. The savings transfer fires first, the bills come second, wants last, using what is left.">Move savings, pay bills and funds, then wants</button></li>
+        <li><button type="button" data-correct="false" data-why="Backwards. Wants first means the spending has already happened before saving or bills are covered.">Buy wants first, then bills, then savings last</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The middle option. Savings moves off the top, automatically, before anything else gets a chance to use the money. The other two both leave savings at the back of the queue, where it starves.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Zero-based: every dollar gets a job <span class="section-time">5 min</span></h2>
+    <p>50/30/20 gives you three big buckets. A <dfn>zero-based budget</dfn> goes one level down. Zero-based budgeting accounts for every dollar of your income, down to zero, and each dollar gets a planned purpose (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>). The formula is:</p>
+    <p style="text-align:center"><strong>Income &minus; Expenses = $0</strong></p>
+    <p>&ldquo;Expenses&rdquo; here includes savings, because savings is a planned job for money. If you plan $500 of savings, it counts on the expense side.</p>
+    <p>Here is the programmer&rsquo;s version. The budget is a function, and zero-based is an assertion on its output:</p>
+<pre><code>take_home = 3200
+plan = {"savings": 500, "needs": 2205, "wants": 495}
+
+unassigned = take_home - sum(plan.values())
+assert unassigned == 0, f"{unassigned} dollars have no job"</code></pre>
+    <p>That one assertion is the whole discipline. If it fails, your plan has a hole. In a spreadsheet it is a cell that says <strong>Left to assign</strong>, and you work until it shows 0.</p>
+    <p>Banzai gives the steps: estimate your income, plan your expenses in order (savings and retirement, debt payments, regular bills and necessities, then discretionary), total them and compare with income, then track and adjust by moving dollars between categories (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>). And two rules for when the numbers do not match. If expenses exceed income, cut back. If money is left over, assign it to a savings goal or another category (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>).</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>&ldquo;Zero&rdquo; does not mean your bank account hits zero, or that you spend every dollar. It means every dollar has a role (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>). The $500 you send to savings is assigned, and it is still your money, sitting in an account. Zero is about the <em>plan</em>, not the balance.</p>
+    </div>
+    <p>Why bother with the extra precision over 50/30/20? Because money with no job drifts. An unassigned $85 turns into a few random purchases that you cannot even remember. It is an off-by-one that leaks quietly every month.</p>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Casey assigns every line of the budget and the Left to assign cell reads $85. Casey says, &ldquo;eh, close enough, I will leave it as a buffer.&rdquo; What is that $85, and what should Casey do?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The $85 is <strong>unassigned money</strong>: the assertion is failing, with 85 dollars that have no job. Leaving it floating is the mistake, because it will get spent on whatever shows up. Banzai&rsquo;s fix for leftover money is to assign it to a savings goal or another category (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>). So Casey gives it a job: say $85 more to the emergency fund line, or to fun money if the wants line is tight. Either is fine. &ldquo;No job&rdquo; is not. If Casey wants a buffer, the buffer is its own line, with its own name, and the cell still reads $0.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Yearly bills and sinking funds <span class="section-time">6 min</span></h2>
+    <p>Here is where most monthly budgets break, and where you told me yours does. Rent is monthly. Groceries are monthly. But car insurance hits twice a year, a software subscription hits once a year, and registration or a repair shows up whenever it wants.</p>
+    <p>Casey has these (invented):</p>
+    <ul>
+      <li>Car insurance: $660 every six months.</li>
+      <li>An annual software or membership subscription: $144 a year.</li>
+      <li>Car registration or a repair: about $180 a year.</li>
+      <li>Holiday gifts: about $300 a year.</li>
+    </ul>
+    <p>If none of that is in the monthly plan, the month it lands, Casey is $660 short. Twice a year. It feels like an emergency, but it was a scheduled event. These bills are predictable. You know the date a year ahead.</p>
+    <p>The fix is a <dfn>sinking fund</dfn>: money you gradually set aside to cover specific non-monthly expenses, like car repairs or holiday spending (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a>). The method is one line of arithmetic: divide the cost by the number of months until you have to pay it (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a>).</p>
+    <table>
+      <thead><tr><th>Bill</th><th>Math</th><th class="num">Monthly line</th></tr></thead>
+      <tbody>
+        <tr><td>Car insurance, $660 per 6 months</td><td>660 / 6</td><td class="num">$110</td></tr>
+        <tr><td>Subscription, $144 per year</td><td>144 / 12</td><td class="num">$12</td></tr>
+        <tr><td>Registration or repair, $180 per year</td><td>180 / 12</td><td class="num">$15</td></tr>
+        <tr><td>Holiday gifts, $300 per year</td><td>300 / 12</td><td class="num">$25</td></tr>
+        <tr><td><strong>All four</strong></td><td>110 + 12 + 15 + 25</td><td class="num"><strong>$162</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Programmer analogy: a sinking fund is an <strong>accumulator</strong>, or a cache you warm before the deadline. Each month you add a little to a counter. On the due date, the counter holds the full amount and the bill drains it back to zero. No spike, no scramble.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Sawtooth chart of a car insurance sinking fund. The balance climbs $110 a month to $660 at month 6, the bill is paid, the balance drops to 0, and it climbs again to $660 at month 12.</title>
+        <g stroke="currentColor" stroke-width="1" fill="none">
+          <line x1="60" y1="220" x2="610" y2="220"/>
+          <line x1="60" y1="30" x2="60" y2="220"/>
+        </g>
+        <polyline points="60,220 330,40 330,220 600,40 600,220" fill="none" style="stroke: var(--accent)" stroke-width="3"/>
+        <g stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" fill="none">
+          <line x1="60" y1="40" x2="600" y2="40"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="66" y="32">$660 = bill due</text>
+          <text x="60" y="248" text-anchor="middle">0</text>
+          <text x="330" y="248" text-anchor="middle">6</text>
+          <text x="600" y="248" text-anchor="middle">12</text>
+          <text x="330" y="274" text-anchor="middle">months</text>
+          <text x="140" y="140" style="fill: var(--accent)">+$110 a month</text>
+          <text x="338" y="150">paid, back to $0</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The fund climbs by $110 each month until the bill lands, then resets. Without a fund, the same line would sit at $0 and then take a $660 hit.</figcaption>
+    </figure>
+
+    <p>Two practical notes. If you do not know the cost, start with a guess, like $100 a month, and adjust as you learn the real number (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a>). And sinking funds are the &ldquo;for later&rdquo; category: expenses you can see coming, so the result is a plan for every dollar (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a>). The article does not use the words &ldquo;zero-based&rdquo;, but the connection is mine, and it is direct: each monthly contribution is just another line in the budget, so it counts toward your assigned dollars.</p>
+    <aside class="note">The money does not have to sit in a separate account. A spreadsheet row or a labelled category works. What matters is that the dollars are assigned and you do not spend them on something else.</aside>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Compute the monthly line for each: (a) an $840 annual insurance premium; (b) about $2,000 a year in auto repairs. Then (c): list three yearly or twice-yearly bills of your own that never made it into a monthly budget before.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>(a) 840 / 12 = <strong>$70</strong> a month. (b) 2,000 / 12 = 166.67, so about <strong>$167</strong> a month; round up so you do not come up short (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a> uses the same figures). Rounding down to $166 leaves you $4 short over the year, and rounding up to $167 leaves you $4 over, which is the safer direction. (c) Yours. Common candidates: car or renter&rsquo;s insurance paid in a lump, domain or software renewals, a gym or Prime-style membership, registration, annual medical or dental visits, holiday gifts, laptop or phone repair. If you cannot find any, scan twelve months of statements for charges that did not repeat monthly.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>Common mix-ups <span class="section-time">4 min</span></h2>
+    <p>Six wrong ideas that sound reasonable. Each one is corrected below, not endorsed.</p>
+
+    <div class="box misconception">
+      <span class="label">Mix-up 1: 50/30/20 is a law</span>
+      <p>It sounds official because it comes with a book and neat numbers. It is a starting point. Casey&rsquo;s needs are 68% before any wants, and that is normal for a real budget. The source says the rule is not a one-size-fits-all answer (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). Also, I am not claiming it is the optimal split, only a decent first draft.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 2: savings is whatever is left</span>
+      <p>Tempting because it feels responsible to cover bills first. But leftover money is spent by wants that expand to fit. A $500 transfer scheduled on payday is saved. A $500 intention at the end of the month is not.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 3: zero-based means spend it all, or empty the account</span>
+      <p>Tempting because &ldquo;zero&rdquo; sounds like nothing is left. Wrong: zero means no <em>unassigned</em> dollars. Savings is an assignment. Zero is not the bank balance (<a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai</a>).</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 4: a sinking fund is spending money, or the emergency fund</span>
+      <p>Tempting because both are &ldquo;money set aside.&rdquo; But a sinking fund has a named bill with a known due date. When the bill lands, the fund is spent on that bill, and nothing else. An emergency fund is for the genuinely unknown. Raiding the car insurance fund for dinner means the insurance bill is short in month 6. Keep the purposes separate. (We cover the emergency fund next lesson.)</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 5: yearly bills are unexpected</span>
+      <p>They feel unexpected because they only show up twice a year. They are not. Casey&rsquo;s $660 insurance bill has the same date every six months. You can see these coming, which is precisely why they are sinking-fund material (<a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a>). A true surprise is the transmission failing. Even that you can pad for with a repair fund.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 6: wants are bad, so budget zero fun</span>
+      <p>Tempting when you are trying to be strict. But a budget that leaves no room for fun usually does not last (<a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns</a>). A plan you drop in week three saves nothing. Give fun money a real line. In the worked example, Casey keeps $495 for wants.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">True or false</span>
+      <p>&ldquo;If your zero-based budget works, your checking account will be at $0 on the last day of the month.&rdquo;</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right: it is false that the account ends at $0. Every dollar is assigned, but savings and unspent funds still sit in accounts.">False, the plan hits zero, not the account</button></li>
+        <li><button type="button" data-correct="false" data-why="That is mix-up 3. Assigned is not the same as spent. Savings and sinking-fund dollars are assigned and still exist.">True, the account ends at exactly zero</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">True or false</span>
+      <p>&ldquo;A $660 car insurance bill due every six months is an unexpected expense.&rdquo;</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="It only feels unexpected. You know the amount and the date, so it is predictable.">True, it is hard to see coming</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. It is predictable: known amount, known date. That is why it gets a monthly line of $110.">False, it is predictable and plannable</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example, then your turn <span class="section-time">10 min</span></h2>
+    <p>Time to build a full budget. The recipe is seven steps, in an order that follows the Banzai sequence, with sinking funds slotted in because they are known, scheduled costs. Here it is on Casey&rsquo;s invented numbers.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: Casey, $3,200 take-home</span>
+      <p>Goal: assign all $3,200 so that Left to assign = $0. Casey already did the 50/30/20 draft (1,600 / 960 / 640) and saw the needs run to $2,190, about 68%. Now the real build.</p>
+      <ol>
+        <li><strong>Start from take-home.</strong> $3,200. Left to assign: $3,200.</li>
+        <li><strong>Pay savings first.</strong> The draft said $640, but Casey&rsquo;s needs are tight, so Casey sets a real, smaller number that can actually be kept: $500. That is $350 toward the start of an emergency fund and $150 toward retirement (350 + 150 = 500). Left: 3,200 &minus; 500 = <strong>$2,700</strong>.</li>
+        <li><strong>Fixed bills.</strong> Rent 1,150, utilities and internet 160, phone 45, student loan minimum 220, renter&rsquo;s insurance 15. Sum: 1,150 + 160 + 45 + 220 + 15 = 1,590. Left: 2,700 &minus; 1,590 = <strong>$1,110</strong>.</li>
+        <li><strong>Sinking funds.</strong> Car insurance 110 (660 / 6), registration or repair 15 (180 / 12), subscription 12 (144 / 12), holiday gifts 25 (300 / 12). Sum: 110 + 15 + 12 + 25 = 162. Left: 1,110 &minus; 162 = <strong>$948</strong>.</li>
+        <li><strong>Variable needs.</strong> Groceries 350, transport 140. Sum: 490. Left: 948 &minus; 490 = <strong>$458</strong>.</li>
+        <li><strong>Wants.</strong> Dining out 250, streaming 40, general fun 168. Sum: 250 + 40 + 168 = 458. Left: 458 &minus; 458 = <strong>$0</strong>. Casey picked the fun number so the budget lands on zero. If it had been off, the leftover would go to a savings goal, never left floating.</li>
+        <li><strong>Check the assertion.</strong> Total assigned: 500 + 1,590 + 162 + 490 + 458 = 3,200. Income minus expenses is 3,200 &minus; 3,200 = <strong>0</strong>. Done.</li>
+      </ol>
+      <p>Now see how it compares with the draft. Needs: fixed bills 1,590 + variable needs 490 + the needs sinking funds (car insurance 110 and registration or repair 15) = 2,205, which is 69% of 3,200. Wants: 458 + the subscription fund 12 + the gifts fund 25 = 495, which is 15%. Savings: 500, which is 16%. And 2,205 + 495 + 500 = 3,200, so the two views of the same budget agree. Casey ends at roughly 69/15/16 instead of 50/30/20, with every dollar placed.</p>
+      <p>Notice the order. Savings came first. The sinking funds came before the groceries and the fun money, so the bills that would otherwise ambush Casey in March and September are already covered by the time the fun budget gets anything.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: Dev, with the first steps given</span>
+      <p>Dev is a junior engineer who takes home <strong>$3,600</strong> a month (invented numbers). Dev&rsquo;s costs:</p>
+      <ul>
+        <li>Rent 1,300, utilities 170, phone 50, student loan minimum 180, renter&rsquo;s insurance 20.</li>
+        <li>Car insurance $720 every six months. Domain and hosting $120 a year. A conference or license renewal $240 a year.</li>
+        <li>Groceries 450, transport 150. Dining out 250, streaming 30, fun 150.</li>
+      </ul>
+      <p>I did the first three steps for you:</p>
+      <ol>
+        <li>Take-home: $3,600.</li>
+        <li>Savings first: Dev sets $540 (15%). Left: 3,600 &minus; 540 = <strong>$3,060</strong>.</li>
+        <li>Fixed bills: 1,300 + 170 + 50 + 180 + 20 = 1,720. Left: 3,060 &minus; 1,720 = <strong>$1,340</strong>.</li>
+      </ol>
+      <p>You do the rest. <strong>Step 4:</strong> turn the three irregular bills into monthly sinking fund lines and subtract them. <strong>Step 5:</strong> subtract groceries and transport. <strong>Step 6:</strong> subtract the wants. <strong>Step 7:</strong> check Left to assign. If it is not $0, decide where the leftover goes, so it does.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>Step 4.</strong> Car insurance 720 / 6 = 120. Domain and hosting 120 / 12 = 10. Conference or license 240 / 12 = 20. Sum: 120 + 10 + 20 = 150. Left: 1,340 &minus; 150 = <strong>$1,190</strong>.</p>
+        <p><strong>Step 5.</strong> Groceries 450 + transport 150 = 600. Left: 1,190 &minus; 600 = <strong>$590</strong>.</p>
+        <p><strong>Step 6.</strong> Dining 250 + streaming 30 + fun 150 = 430. Left: 590 &minus; 430 = <strong>$160</strong>.</p>
+        <p><strong>Step 7.</strong> Left to assign is $160, not $0. The assertion fails. Dev has a choice: more fun money, or a bigger savings line. The better default is to give it a job in savings, because savings is the line that tends to lose. Put the $160 into savings: 540 + 160 = <strong>$700</strong> (about 19% of 3,600). Now check: 700 + 1,720 + 150 + 600 + 430 = 3,600. Left to assign: $0.</p>
+        <p>If you left the $160 floating, or spent it on a vague &ldquo;misc&rdquo; line, that is mix-up 3 in disguise. Any fixed destination is fine. &ldquo;Whatever happens&rdquo; is not.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">3 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>50/30/20 splits take-home pay into needs, wants and savings. It is a default config, a first draft. Edit it when your real bills do not fit, and cut wants before savings.</li>
+        <li>A need has real consequences if skipped. Only the minimum debt payment is a need. Anything extra goes in savings.</li>
+        <li>Pay yourself first. Savings is a scheduled transfer on payday, not what is left over.</li>
+        <li>Zero-based means income minus expenses is $0: every dollar has a job. It is an assertion on your plan, not an empty bank account.</li>
+        <li>Turn yearly and twice-yearly bills into monthly sinking fund lines: cost divided by months until due. They are predictable, not surprises.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain to a friend what &ldquo;zero-based&rdquo; means and why the friend&rsquo;s $660 car insurance bill belongs in the monthly budget even in months it is not due. If you can do that and name the $110 figure&rsquo;s source, you have the core of the lesson.</p>
+    </div>
+    <p>Your next move is concrete: take your own take-home number, do the 50/30/20 split as a draft, list your yearly bills, and run the seven steps until Left to assign hits $0. Next lesson: how big an emergency fund should be and where to keep it. We kept it to a line in the savings bucket here on purpose.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.acorns.com/learn/saving/50-30-20-budget-rule/">Acorns, &ldquo;50/30/20 budget rule&rdquo;</a>. It is the best single place for the origin of the rule, the needs and wants definitions, when it does not fit, and the pay-yourself-first automation idea. It is a consumer-finance publisher, so read the numbers as guidance, not scripture.</p>
+    <ul>
+      <li><a href="https://banzai.org/copy-articles/callfederal/budgeting/create-a-zero-based-budget">Banzai, &ldquo;Create a zero-based budget&rdquo;</a>: the formula, the expense order, and what to do when the numbers do not match.</li>
+      <li><a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB, &ldquo;What is a sinking fund&rdquo;</a>: the divide-by-months method and the $167 and $70 examples. YNAB sells budgeting software, so remember it is a vendor article.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the r/personalfinance and r/budgeting subreddits are good places to post your draft budget (with real numbers removed or rounded) and ask what you missed. Search the subreddit for &ldquo;sinking funds&rdquo; first. Check each community&rsquo;s rules before posting, and treat every answer as one person&rsquo;s opinion.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready when you want to check what stuck. Ask me for it.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

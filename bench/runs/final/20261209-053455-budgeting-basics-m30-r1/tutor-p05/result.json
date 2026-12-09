@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13484,
+  "stop_reason": "end_turn",
+  "session_id": "76100ebe-8926-42d5-8701-9038893b100f",
+  "total_cost_usd": 0.0711583,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13401,
+    "cache_read_input_tokens": 61123,
+    "output_tokens": 1143,
+    "output_tokens_details": {
+      "thinking_tokens": 224
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13401,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 373,
+        "cache_read_input_tokens": 25862,
+        "cache_creation_input_tokens": 558,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 558
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1143,
+      "cacheReadInputTokens": 61123,
+      "cacheCreationInputTokens": 13401,
+      "webSearchRequests": 0,
+      "costUSD": 0.0711583,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 224,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13401,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Don't put *all* of it on the card. Put most of it on, and keep a small buffer, roughly $500–1,000 (about one month of bare-minimum bills).\n\nHere's why. 24% on $8,000 costs you about $160 a month. Paying $2,000–2,500 off the card cuts that by roughly $40–50 a month. It's a guaranteed 24% return, which no savings account or investment can match. So yes, most of the savings should go to the card.\n\nIf you zero out savings, the first surprise (car repair, medical bill, one of those yearly bills) goes straight back on the card at 24%. Then you've undone the payoff and you're stuck with it again. The buffer keeps that from happening.\n\nAfter the payment, send everything you can spare from each paycheck to the card until it's gone. Then rebuild the emergency fund.\n\nI can only give general info here. For your exact situation, like job stability, other debts, or whether a 0% balance transfer is available, a nonprofit credit counselor (NFCC.org) is a good free option.\n\nQuick check: if you put all $3,000 on the card and your car needs a $600 repair next month, where does the money come from?",
+  "ttft_ms": 2803,
+  "type": "result",
+  "duration_ms": 13643,
+  "uuid": "0ab353ba-c051-4d92-a93c-f18a737424cc",
+  "ttft_stream_ms": 2366,
+  "time_to_request_ms": 72,
+  "first_content_frame_ms": 2366,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1143,
+      "cacheReadInputTokens": 61123,
+      "cacheCreationInputTokens": 13401,
+      "webSearchRequests": 0,
+      "costUSD": 0.0711583,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 224,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13401,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

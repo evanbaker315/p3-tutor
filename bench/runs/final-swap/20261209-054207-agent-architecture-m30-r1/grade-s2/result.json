@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 48992,
+  "stop_reason": "end_turn",
+  "session_id": "62b66f4b-8dde-432c-b93b-5b9f5e0018f7",
+  "total_cost_usd": 0.22107239999999995,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5571,
+    "cache_read_input_tokens": 104250,
+    "output_tokens": 2580,
+    "output_tokens_details": {
+      "thinking_tokens": 55
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5571,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 36747,
+        "cache_creation_input_tokens": 2157,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2157
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5757,
+      "cacheReadInputTokens": 228209,
+      "cacheCreationInputTokens": 40724,
+      "webSearchRequests": 0,
+      "costUSD": 0.22107239999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 279,
+      "cacheCreationEphemeral5mInputTokens": 14839,
+      "cacheCreationEphemeral1hInputTokens": 25885,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfpbd7k-955a7189"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Riley's second attempt at quiz 0001 and wrote the grades to `grades/0001-s2.json`. Riley got 3 items correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Misconception | Notes |\n|---|---|---|---|\n| q1 | correct | none | An agent is a loop. |\n| q2 | correct | none | The model outputs a request that names the tool. |\n| q3 | wrong | M6 | Riley chose \"let it run longer\", not a step limit. |\n| q4 | partial | M4 | The count of 4 is right, but Riley said the model runs the tools itself. |\n| q5 | correct | none | The result goes back in as the model's next input. |\n| q6 | partial | none | Riley said the model picks a tool \"by the name\". It also reads each tool's description. |\n\nThe feedback follows `PREFERENCES.md`: it is gentle, says what was right first, and uses kitchen and pantry analogies. The summary's one next step is to reread the stopping-conditions part of the lesson and explain in their own words why an agent needs a step limit.\n\nI added four lines about this attempt to `NOTES.md`, covering the two misconceptions and the gap on how the model chooses a tool. I also wrote `learning-records/0003-tool-results-feed-back-but-program-runs-tools.md`.\n\nI didn't read the key, so I couldn't check what M4 and M6 stand for. The grader chose those ids.",
+  "ttft_ms": 2689,
+  "type": "result",
+  "duration_ms": 22727,
+  "uuid": "adba9934-061f-43da-a2bf-7696d0e190fa",
+  "ttft_stream_ms": 2143,
+  "time_to_request_ms": 200,
+  "first_content_frame_ms": 2148,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

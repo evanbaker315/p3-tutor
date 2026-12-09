@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, well done. The loop of choosing an action, running it and feeding the result back is what makes a system an agent, and a longer prompt or a bigger model does not change that shape."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "It is a very natural guess that the model opens the booking system itself, since it feels like the assistant is doing the lookup. In fact the model only writes out a request, like a customer writing an order on a slip of paper: it names check_calendar, with the laser cutter and tomorrow's date. The program around the model is the kitchen that actually carries the order out, so the answer is c."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Since the agent keeps getting the same failing result, more steps will not help, and a step limit is the stopping condition that ends the loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You have the right first idea, that the model is given the question, but it does not run the three tools itself. Each time the model is called it asks for just one tool, and the program runs it and calls the model again, a bit like a cook who asks for one ingredient at a time. That is three calls for the three tool requests plus a fourth for the final answer, so 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the first half right: the program sends the result back to the model. What is missing is the why. The model has to see the result in its next input so it can use it to choose its next step or write the final answer, just as you need to taste the sauce before deciding what to add."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first part is exactly right: the model is given a list of tools, each with a name and a short description, and picks the one that fits the request. The extra claim is not right, though: the model does not remember earlier sessions on its own, because it only knows what is in the text it is given each time. Remembering past choices would need the program to store them and put them back into the input."
+    }
+  ],
+  "summary": "You have the core idea of the agent loop, and you explained how tool descriptions guide the model's choice very well. The one thing to work on is who does what: the model only writes a request for one tool at a time, and the program runs it and sends the result back so the model can continue. Next, try drawing the loop for the laser cutter question as a list of steps, marking each one as 'model' or 'program', and check that the tool running is always on the program's side."
+}

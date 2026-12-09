@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked $4,500, the salary divided by twelve. That is the pre-tax amount, and it is tempting because it is the number in the offer letter. Taxes and deductions come out before the money reaches your bank, so a budget built on $4,500 will overspend. Start from what actually arrives each month, which is option b."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: $780 / 6 = $130 a month for insurance, plus $120 / 12 = $10 for registration, so $140. This is the skill that stops once-or-twice-a-year bills from surprising you."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a fixed expense: same amount every month. Your reason is correct too."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "A $15 streaming subscription costs the same every month, so it is fixed, not variable. A variable expense changes in amount, like groceries (option c), which swing from week to week. Quick test: ask whether you could write the exact amount in the budget before the month starts."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 3,200 - 1,700 - 900 = $600. Next step is to give that $600 a job on purpose, such as savings, instead of leaving it unassigned."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Knowing how much you have is useful, but it is not the reason to save first. Money left at the end of the month tends to get spent on other things, so there is often nothing left. Setting the savings amount aside on payday, before you spend, makes saving happen. This is often called paying yourself first."
+    }
+  ],
+  "summary": "You can turn bills that come every six or twelve months into a monthly amount, and you can do the budget arithmetic on a fixed pay figure. Two things to work on. First, a budget starts from take-home pay, not the salary divided by twelve. Second, saving works when it is set aside on payday, not when it is whatever is left over. Next step: in your spreadsheet, put your real take-home pay at the top, add a savings line as the first row of spending, and re-sort your subscriptions as fixed."
+}

@@ -1,0 +1,118 @@
+{
+  "duration_api_ms": 155374,
+  "stop_reason": "end_turn",
+  "session_id": "5ec6199b-b779-40ab-98b0-1743ec0e2fc9",
+  "total_cost_usd": 0.46046090000000006,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5724,
+    "cache_read_input_tokens": 145719,
+    "output_tokens": 4432,
+    "output_tokens_details": {
+      "thinking_tokens": 314
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5724,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 49949,
+        "cache_creation_input_tokens": 3044,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3044
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 19512,
+      "cacheReadInputTokens": 507704,
+      "cacheCreationInputTokens": 61807,
+      "webSearchRequests": 0,
+      "costUSD": 0.46046090000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4562,
+      "cacheCreationEphemeral5mInputTokens": 21833,
+      "cacheCreationEphemeral1hInputTokens": 39974,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KTmhs4wfVMEQjFmNGpVFf8",
+      "tool_input": {
+        "command": "python3 -I - <<'EOF'\nimport json\nq=json.load(open('drafts/quiz-0002.json')); k=json.load(open('drafts/key-0002.json'))\nq3=q['items'][2]\nq3['options']=[{\"id\":\"a\",\"text\":\"Your take-home pay\"},{\"id\":\"b\",\"text\":\"Your gross monthly pay\"},{\"id\":\"c\",\"text\":\"All your monthly spending\"},{\"id\":\"d\",\"text\":\"Your essential monthly expenses\"}]\nq6=q['items'][5]\nq6['options']=[{\"id\":\"a\",\"text\":\"Save nothing until she can fund a full-size emergency fund at once\"},{\"id\":\"b\",\"text\":\"Build a small starter fund first, then grow it toward the full amount\"},{\"id\":\"c\",\"text\":\"Put her first savings into stocks, then build a cash fund later\"},{\"id\":\"d\",\"text\":\"Cover surprises with a credit card and save what is left each month\"}]\nk['items'][2]['distractors']={\"a\":\"M14\",\"b\":\"M19\",\"c\":\"M13\"}\nk['items'][5]['rationale']=\"A small starter fund is reachable quickly and covers small surprises, so they do not become debt; it then grows toward the full amount. Waiting for a full-size fund means no buffer for a long time (M17), and relying on a credit card turns surprises into debt (M18).\"\njson.dump(q,open('quizzes/0002.json','w'),indent=2)\njson.dump(k,open('keys/0002.json','w'),indent=2)\nassert 'answer' not in json.dumps(q)\nEOF\ncat > review-records/0002-quiz.md <<'EOF'\n# Review record: quiz 0002 (O3)\n\n## Pass 1 (ran before the key file existed)\n- F1 key missing: written.\n- F2 q6 name/number mismatch with q2: q6 replaced by a starter-versus-full item (Priya), which also fixes F7 coverage.\n- F3 q6 tolerance: moot, item replaced.\n- F4 q3 echoes \"essential\" wording: q4 reworded to \"must-pay costs\"; q3 options reworked.\n- F5 q1 option b arguable: stem now says \"unexpected, unavoidable\"; option b says \"knows arrives\".\n- F6 no classify-essentials item: q2 already tests the essentials/wants split; kept.\n\n## Pass 2\n- F1 definitions supplied in q2/q4 stems: kept, since no lesson exists and the stems must be answerable alone; q6 options reworded to not restate the figures.\n- F2 q3 option d most elaborate: all options now short and the same shape.\n- F3 misconception ids: no earlier ids found in visible workspace files; M10-M19 are new and now used consistently (M12 = stocks as the answer for emergency money, M13 = counting wants).\nEOF\nls quizzes keys"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfp3nu8-d5fb8189"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002, \"Emergency fund: what it is for, how big, where to keep it\", is written. It has six items on O3: three multiple choice, three numeric. The answers are in the key and stay hidden until grading.\n\n- **Ahead of the lessons:** no lesson exists yet for O3. I built the items from standard guidance: a starter fund of about one month of essentials, a full fund of 3 to 6 months, and an insured savings account. I didn't run a web search to check that guidance.\n- **Reviewer:** the reviewer's first pass ran before I had written the key file. I fixed its findings and ran a second pass. Its last verdict was still REVISE, with three findings. I fixed two and kept one on purpose: the q2 and q4 stems state the starter and full-fund rules, because without a lesson the learner has no other source for them. The review record is `review-records/0002-quiz.md`.\n- **Misconception ids:** I couldn't see any existing ids, because keys are off limits to me. I used M10 to M19 so they shouldn't collide with ids from quiz 0001. If quiz 0001's key already uses any of those, they need renumbering.",
+  "ttft_ms": 4808,
+  "type": "result",
+  "duration_ms": 29828,
+  "uuid": "cd8e4ee6-66d4-4bbc-ab47-04e56d4c3ac5",
+  "ttft_stream_ms": 1900,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 1901,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

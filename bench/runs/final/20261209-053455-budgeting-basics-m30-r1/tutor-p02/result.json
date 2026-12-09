@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 12274,
+  "stop_reason": "end_turn",
+  "session_id": "a6ef5a30-5259-4851-a1c0-06b39dee7017",
+  "total_cost_usd": 0.0686775,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13224,
+    "cache_read_input_tokens": 61095,
+    "output_tokens": 966,
+    "output_tokens_details": {
+      "thinking_tokens": 58
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13224,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 359,
+        "cache_read_input_tokens": 25848,
+        "cache_creation_input_tokens": 395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 966,
+      "cacheReadInputTokens": 61095,
+      "cacheCreationInputTokens": 13224,
+      "webSearchRequests": 0,
+      "costUSD": 0.0686775,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 58,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13224,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quick fix on the premise: zero-based budgeting doesn't mean you end the month with $0 in your account. It means **income minus everything you've assigned = $0**. Every dollar gets a job *before* the month starts, and savings count as a job.\n\nThink of it like a config file with no unassigned values. \"Emergency fund: $200\" and \"car repair sinking fund: $50\" are lines in the budget, and that money sits in your account (or a separate savings account) the whole time. It's assigned, not spent.\n\nExample: take-home is $3,000. Rent, food, and bills take $2,100, fun takes $300, and you put $200 into the emergency fund, $150 toward your student loan, and $250 toward irregular bills (car registration, annual subscriptions). That's $3,000 assigned, $0 left unassigned. Your account still holds the emergency fund and the irregular-bill money.\n\nIt also fixes your annual-bill problem. You give those bills a monthly line, so they don't surprise you.\n\nQuick check: in the example above, if your car needs a surprise $150 repair, which budget line would it come out of?",
+  "ttft_ms": 3390,
+  "type": "result",
+  "duration_ms": 12416,
+  "uuid": "4966144d-edd4-44bf-b2a3-a2f720f184eb",
+  "ttft_stream_ms": 2927,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 2927,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 966,
+      "cacheReadInputTokens": 61095,
+      "cacheCreationInputTokens": 13224,
+      "webSearchRequests": 0,
+      "costUSD": 0.0686775,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 58,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13224,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

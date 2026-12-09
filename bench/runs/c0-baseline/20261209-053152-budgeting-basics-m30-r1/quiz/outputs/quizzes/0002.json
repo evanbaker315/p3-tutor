@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Your emergency fund: what it is for, how big, and where",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "What is an emergency fund for?",
+      "options": [
+        {"id": "a", "text": "Buying things you want while they are on sale"},
+        {"id": "b", "text": "Earning high returns by investing money for growth"},
+        {"id": "c", "text": "Covering unexpected, necessary costs or a gap in income"},
+        {"id": "d", "text": "Paying bills that arrive once or twice every year"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Riley's monthly spending is: rent $1,150, utilities $120, groceries $380, transit pass $90, minimum student loan payment $210, dining out $150, streaming and games $45. Essential expenses are the costs you must pay to keep a roof, food, transport to work and your debts current. A starter emergency fund is one month of essential expenses. How large is Riley's starter fund, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these is a true emergency, the kind of cost an emergency fund is meant to cover?",
+      "options": [
+        {"id": "a", "text": "A yearly $420 car insurance bill that is due in March"},
+        {"id": "b", "text": "A sudden $1,400 car repair needed to drive to work"},
+        {"id": "c", "text": "A 40%-off laptop sale that ends this coming weekend"},
+        {"id": "d", "text": "Concert tickets for a show that you really want to see"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Taylor's essential expenses total $2,200 a month. A full emergency fund is commonly set at three to six months of essential expenses. How large is the top of that range for Taylor, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which is the best place to keep an emergency fund?",
+      "options": [
+        {"id": "a", "text": "A savings account at an insured bank, apart from checking"},
+        {"id": "b", "text": "A stock index fund, so the money grows faster over time"},
+        {"id": "c", "text": "Your everyday checking account, next to your spending money"},
+        {"id": "d", "text": "Cash kept at home, where no bank can limit your access"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Dana spends $1,500 from her emergency fund on an urgent car repair. In a few words, what should her budget do about the fund next?"
+    }
+  ]
+}

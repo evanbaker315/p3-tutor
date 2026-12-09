@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 47142,
+  "stop_reason": "end_turn",
+  "session_id": "41ed814b-9c5e-4c07-baf6-906b4935b71c",
+  "total_cost_usd": 0.2008687,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3876,
+    "cache_read_input_tokens": 100155,
+    "output_tokens": 2163,
+    "output_tokens_details": {
+      "thinking_tokens": 171
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3876,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 34393,
+        "cache_creation_input_tokens": 1909,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1909
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5184,
+      "cacheReadInputTokens": 205827,
+      "cacheCreationInputTokens": 37391,
+      "webSearchRequests": 0,
+      "costUSD": 0.2008687,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 362,
+      "cacheCreationEphemeral5mInputTokens": 14108,
+      "cacheCreationEphemeral1hInputTokens": 23283,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfp1zkx-911039d1"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Casey's submission s2 on quiz 0001: 4 correct, 2 partial, 0 wrong. The grades are in `grades/0001-s2.json`.\n\n- **q1, q3, q4 (correct):** Casey picked take-home pay as the starting income, named the fixed expense, and picked groceries as the variable one.\n- **q6 (correct):** Casey said to take savings out first, because leftover money tends to get spent.\n- **q2 (partial):** Casey answered 130, which covers only the insurance. The reasoning was that a yearly bill doesn't go in a monthly budget. It does: registration adds 10 a month, so the total is 140.\n- **q5 (partial):** The number 600 is right. Casey called it \"what is left over at the end of the month\", which treats savings as the leftover. That conflicts with Casey's own answer to q6.\n\nNo item names a misconception id. The two habits above are already in `NOTES.md` without ids, and I didn't invent any.\n\nI added a line to `NOTES.md` on both habits. I also wrote learning record `0002-irregular-bills-and-pay-yourself-first.md`.\n\n**Next step in the summary to Casey:** redo q2 and q5, then list their own irregular bills with each one's monthly share, and put a savings line in their budget before variable spending.",
+  "ttft_ms": 2788,
+  "type": "result",
+  "duration_ms": 19806,
+  "uuid": "ec75738e-4532-4d2f-a072-a911b84114de",
+  "ttft_stream_ms": 2117,
+  "time_to_request_ms": 14,
+  "first_content_frame_ms": 2117,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

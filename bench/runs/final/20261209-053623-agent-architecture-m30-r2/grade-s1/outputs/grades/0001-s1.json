@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes. The loop is the structural difference: a bigger prompt or model still gives you one call, and the loop is what lets it act and see what happened."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the calendar entries, read by opening the booking system', which has the model doing the work itself. The model only outputs text: a structured request naming check_calendar with the machine and date as arguments (option c). Your program sees that request, runs the real function, and hands the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. Same edit and same failure means more steps add nothing, so the fix is a stopping condition in the program, not more context or a sterner prompt."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You said 1, because you think the model runs the 3 tools itself. It doesn't: each call ends with one tool request or the final answer, and the program runs the tools between calls. So it's 3 tool-request calls plus 1 final-answer call, which is 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The 'what' is right: the result goes back to the model. You left out the 'why'. It goes back as part of the next input, and the model is called again, so it can use the result to pick its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is correct: the model gets each tool's name and description and picks the best fit. The memory claim is wrong. A model doesn't remember anything between sessions by default, so it can't recall earlier tool choices. Any memory has to be built into the program and fed back in as text."
+    }
+  ],
+  "summary": "You've got the loop itself (q1, q3) and you know the model picks tools from their descriptions. The main thing to fix is who does what: the model only outputs a tool request as text, and your program runs the tool and sends the result back. That slip cost you q2 and q4. Next step: trace the laser cutter example on paper, marking each step as 'model output' or 'program action', and count the model calls."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked $54,000 / 12 = $4,500. That's gross pay, before taxes and deductions, so it's more than what lands in your account. A budget can only spend money that arrives, so use the take-home amount (b)."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: $780 / 6 = $130, plus $120 / 12 = $10, so $140 a month."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, a fixed expense."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "A $15 streaming subscription costs the same every month, so it's fixed. Variable means the amount changes, like groceries (c). Test for each option: does the amount change month to month? If not, it's fixed."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 3,200 - 1,700 - 900 = 600."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Knowing how much you have is true of any budget, but it doesn't answer the question. The point is that leftover money tends to get spent, so saving only happens if you move it out first on payday. Fix: say that leftovers get spent, so you save first."
+    }
+  ],
+  "summary": "Your arithmetic and fixed-expense basics are solid (q2, q3, q5). Two gaps: gross vs take-home pay in q1, and why savings go first, since you still treat savings as whatever is left. Next step: for your own budget, write the savings line first on payday, then fill in the rest from what remains."
+}

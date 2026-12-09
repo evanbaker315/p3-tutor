@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, well done. The loop is what makes it an agent: the model picks an action, the program carries it out, and the result comes back for the next step, a bit like a cook who tastes, adjusts and tastes again."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes out a request naming the tool and what to give it, like a customer handing a written order to the kitchen. The program around the model is what actually does the work."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "It is natural to hope that more time will fix things, but this agent was doing the same edit and getting the same failure 40 times, so more steps would only repeat the mistake, like stirring a burnt sauce for longer. What helps is a stopping rule such as a step limit, which ends the loop and tells a person what happened so they can step in."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, and your list of the three tool requests plus a final answer is exactly the way to count it. One part of your reason is off, though: the model does not run the tools itself. Each time it is called it only asks for one tool, and the program around it runs the tool and calls the model again, so it is more like a chef writing orders for the kitchen than cooking every dish alone."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, you have both halves: the result goes back in as the model's next input, and that is so the model can decide what to do next. Your group chat comparison fits nicely."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are on the right track, because the name really is one clue the model sees, and check_calendar is a helpful name. But the program also gives the model a short description of what each tool does and what information it needs, like the label and instructions on a jar in a pantry. The model picks the tool whose whole description fits the request, which matters because a name alone can be misleading."
+    }
+  ],
+  "summary": "You have the big picture of the agent loop well in hand: what makes an agent, what the model outputs when it wants a tool, and why results go back in. Two things to tighten: the model never runs tools itself (the program does), and it chooses tools from their full descriptions, not just their names. Next step: reread the part of the agent-loop lesson on stopping conditions, then explain in your own words why an agent needs a step limit."
+}
