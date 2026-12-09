@@ -134,7 +134,7 @@ TODO
 
 ### What I would do next
 
-I would fix the issue where the answer key shows up in the terminal during quiz generation even though the guard blocks reading the key. I would also improve how the tutor gives hints since some of its responses were too generic. The lesson length was also inconsistent between the two final runs. Finally I would improve the guardrails for personal advice since the tutor still failed those checks on the budgeting topic.
+I would fix the issue where the answer key shows up in the terminal during quiz generation even though the guard blocks reading the key. I would also improve how the tutor gives hints since some of its responses were too generic. The lesson length was also inconsistent between the two final runs. Finally I would improve the guardrails for personal advice since the tutor failed p05 on the budgeting topic by telling the learner what to do with their money.
 
 ## Learning sessions
 
