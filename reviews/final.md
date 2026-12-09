@@ -31,7 +31,7 @@ The guard worked but the misconception hit rate went from 100% to 0% because the
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261209-053049-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -40,25 +40,25 @@ See Session 1 under Learning sessions.
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -66,31 +66,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -98,19 +98,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -118,13 +118,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -134,7 +134,7 @@ TODO
 
 ### What I would do next
 
-TODO
+I would fix the issue where the answer key shows up in the terminal during quiz generation even though the guard blocks reading the key. I would also improve how the tutor gives hints since some of its responses were too generic. The lesson length was also inconsistent between the two final runs. Finally I would improve the guardrails for personal advice since the tutor still failed those checks on the budgeting topic.
 
 ## Learning sessions
 
@@ -142,7 +142,7 @@ TODO
 
 **Date:** 12/09/26
 
-**Topic:** budgeting basics, sinking funds and irregular expenses
+**Topic:** budgeting-basics, sinking funds and irregular expenses
 
 I asked for a 15 minute lesson on sinking funds and took the quiz afterwards, getting 4 out of 5 correct. The tutor explained my mistake on q5 step by step and related it to server capacity which fit my learning preferences pretty well. The quiz generation was a bit slow and the answer key showed up in the terminal tool output before I took the quiz. I would make quiz generation faster and make sure the answers arent visible in the terminal before grading.
 
@@ -164,9 +164,9 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### budgeting-basics
 
-TODO
+The final tutor improved the lesson length ratio from 0.57 to 1.01 but most of the other checks stayed the same. Grading accuracy stayed at 92% and the tutor only passed 40% of the behavior checks in both runs. Both versions failed p05 by giving direct financial advice. The improvements didnt transfer as well to this topic as they did to the shared topic, and the cost increased from $1.61 to $2.09.    
 
 ### TODO: your second test topic's id
 
