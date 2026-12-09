@@ -20,9 +20,9 @@ I want to separate the lesson planning from the actual writing. The lesson revie
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-planner.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts asked to separate planning from writing so sources, structure and word counts are settled before writing starts, so a lesson-planner subagent now reads the sources and writes drafts/plan.md with a word budget per section, and the teach skill writes from that plan.
 
 ### Round 2
 

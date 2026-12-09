@@ -30,20 +30,17 @@ Use Read, Glob, Grep, WebSearch, WebFetch and Write. No step needs the shell.
 
 The objective and its id, the requested minutes (default 15 if none), where the learner starts, and the one thing they can do by the end.
 
-## 2. Find the knowledge
+## 2. Plan with the lesson-planner
 
-Search for high-trust sources on exactly this objective, read the best two or three, and pick one as the primary source.
-Teach facts from sources, not from memory, and cite them. Add them to `RESOURCES.md` (`references/RESOURCES-FORMAT.md`).
+Start the `lesson-planner` subagent with the Agent tool, giving it the objective id and text and the requested minutes. **Wait for its report.**
+It finds and reads the sources and writes `drafts/sources.md` and `drafts/plan.md`: the target length (180 visible words per requested minute), the sections in order with each one's idea, example, practice question, facts and word budget.
+Read both files, and add the sources to `RESOURCES.md` (`references/RESOURCES-FORMAT.md`).
 
-## 3. Plan the length (this is where lessons fail)
+## 3. Hold to the plan
 
-The requested minutes are the time the learner set aside; the lesson must fill them.
-Lessons written without a plan come out about a third short, so plan **above** the floor:
-
-- Target **180 visible words per requested minute**: 1,800 for 10 minutes, **5,400 for 30**, 10,800 for 60. Never go under 120 per minute or over 220.
-- Before writing, write down a section plan with a word budget per section that adds up to the target. For 30 minutes, for example: opening and warm-up 400; five or six concept sections of about 700 each (explanation, a concrete example, a practice question with its answer on demand); misconceptions 500; worked example plus a faded practice task 800; summary and go-further 300.
-- "Short and to the point" in `PREFERENCES.md` is about density, not total length. Hit the length with more worked examples, more practice and more realistic cases, never with padding, repetition or filler intros.
-- When you write each section, check it against its budget before moving on. A section well under budget gets another example or practice question, not longer sentences.
+- Write the sections in the plan's order, each to its word budget; the budgets add up to the requested length.
+- State facts only as `drafts/sources.md` supports them, and cite them.
+- "Short and to the point" in `PREFERENCES.md` is about density, not total length. A section under budget gets another example or practice question, never padding.
 
 ## 4. Write the lesson
 
