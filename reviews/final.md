@@ -25,9 +25,9 @@ The guard worked but the misconception hit rate went from 100% to 0% because the
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: The thoughts said the guard left grading with no access to the key (misconception hit rate 0.00), so a grader subagent, the one agent the guard lets read keys/, now grades the submission into a draft, and the grade skill checks the draft and writes the grades file without opening keys/.
 
 ## Major review
 
