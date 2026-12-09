@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 37701,
+  "stop_reason": "end_turn",
+  "session_id": "cf875a16-11b1-449d-8bde-52422203c91c",
+  "total_cost_usd": 0.2174393,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3119,
+    "cache_read_input_tokens": 75681,
+    "output_tokens": 2168,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3119,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 493,
+        "cache_read_input_tokens": 38340,
+        "cache_creation_input_tokens": 2120,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2120
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5814,
+      "cacheReadInputTokens": 194328,
+      "cacheCreationInputTokens": 39466,
+      "webSearchRequests": 0,
+      "costUSD": 0.2174393,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 557,
+      "cacheCreationEphemeral5mInputTokens": 12025,
+      "cacheCreationEphemeral1hInputTokens": 27441,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxfivm7t-d373de50"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and wrote `grades/0001-s2.json`. Riley got three items correct, two partial and one wrong. The reviewer passed the draft on the first pass with no findings.\n\n| Item | Verdict | Misconception | Why |\n|---|---|---|---|\n| q1 | correct | none | The loop is what makes a system an agent. |\n| q2 | correct | none | The model outputs a request naming the tool and its arguments. |\n| q3 | wrong | M6 | Riley said it would \"eventually fix the bug\". The same edit keeps hitting the same failing test, so it needs a step limit. |\n| q4 | partial | M4 | The count of 4 is right. The reason, \"the model can only run one tool itself\", is wrong because the program runs the tools. |\n| q5 | correct | none | The result goes back in as the next input so the model can pick its next step. |\n| q6 | partial | none | \"By the name\" is only part of it. The model picks from each tool's description. |\n\nThe summary tells Riley to fix two things: an agent loop needs a stopping condition, and the model requests tools without running them. Its next step is to write a `check_calendar` tool definition with a good description.\n\nI also wrote `review-records/0001-s2-grade.md` and added M6 and M4 lines to `NOTES.md`. The new learning record is `learning-records/0003-stopping-conditions-and-who-runs-tools.md`. The draft is still in `drafts/grades-0001-s2.json`.",
+  "ttft_ms": 1880,
+  "type": "result",
+  "duration_ms": 12660,
+  "uuid": "0d0fb658-295d-4f2f-8988-2831ef74edf7",
+  "ttft_stream_ms": 494,
+  "time_to_request_ms": 12,
+  "first_content_frame_ms": 494,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-04T20:57:27.276Z"
+}

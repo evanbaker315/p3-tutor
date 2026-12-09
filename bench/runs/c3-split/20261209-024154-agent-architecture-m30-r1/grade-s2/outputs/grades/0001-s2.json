@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "Right: the loop of action, run, result back is what makes it an agent. A longer prompt or a bigger model only changes what a single call can do."},
+    {"id": "q2", "verdict": "correct", "misconception": null, "feedback": "Right: the model only outputs a structured request (tool name plus arguments). The program around it does the actual running."},
+    {"id": "q3", "verdict": "wrong", "misconception": "M6", "feedback": "You picked 'no change, it'll fix it eventually'. It won't: the same edit gets the same failing test, so more steps just repeat the failure. Every loop needs a stopping condition, like a step limit that stops and reports back to a human."},
+    {"id": "q4", "verdict": "partial", "misconception": "M4", "feedback": "4 is right, and the count is right: 3 tool requests plus 1 final answer. But 'the model runs one tool itself' is wrong: the model only requests a tool, and the program runs it. The count works because each result goes back in as a new input, so the model is called again."},
+    {"id": "q5", "verdict": "correct", "misconception": null, "feedback": "Right: the result goes back into the model's next input, and the model uses it to decide its next step. The group chat comparison fits."},
+    {"id": "q6", "verdict": "partial", "misconception": null, "feedback": "The name is part of it, but not enough: a name alone can mislead (what does 'search_manuals' actually search?). The model is given a description of each tool, with name, what it does and its parameters, and picks the one that fits. Mention the description next time."}
+  ],
+  "summary": "You've got the loop, what the model outputs for a tool call, and why results go back in. Fix two things: an agent loop needs a stopping condition like a step limit, and the model never runs tools itself, it only requests them. Next, write a small tool definition for check_calendar with a good description and see how the description drives which tool gets picked."
+}

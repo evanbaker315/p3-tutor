@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A workflow is a system where code fixes the path; an agent is one where the model directs its own steps and tool use. Here the program sets the order, so it is a workflow. Using a model, a tool, or several model calls does not make something an agent; who decides the next step does.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "the model",
+      "accepted": ["model", "the model owns it", "the LLM", "the model decides", "it is an agent and the model owns the control flow", "agent"],
+      "rationale": "When the model chooses each next tool and when to stop, the model owns the control flow, which is what makes it an agent. Answering the code shows the loop is being mistaken for a workflow (M7 in reverse: judging by the parts rather than by who decides)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "When the steps are known and always the same, code can enforce them: the calendar check cannot be skipped and no model call is spent deciding what comes next. Option a is not the reason (M10: judging by build effort, not reliability or cost). Option c is false; agents can be instructed but the order is not guaranteed (M11). Option d reverses it: adapting to unusual requests is what agents do, workflows are for predictable ones (M12).",
+      "distractors": {"a": "M10", "c": "M11", "d": "M12"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the number and order of lookups depends on what each result shows, the model has to decide the next step, so an agent fits. Fixed searches (a, b) either stop too early or waste calls, and a table (c) cannot diagnose a new failure. Choosing a, b or c shows M12 (a fixed design handles open-ended work).",
+      "distractors": {"a": "M12", "b": "M12", "c": "M12"}
+    },
+    {
+      "id": "q5",
+      "answer": "the model decides how many steps (loops) to take",
+      "accepted": ["the number of steps is not fixed", "variable number of model calls", "it loops an unknown number of times", "the model decides how many calls to make", "the number of loops varies", "open-ended number of model calls"],
+      "rationale": "The model chooses how many tool calls and model calls to make, and each loop re-reads a growing context, so cost varies per request. A workflow has a fixed number of calls."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "The model only picks a branch among paths the code wrote, so the code owns the control flow: this is the routing workflow pattern. Calling it an agent because the model makes a decision (b, c) shows M7. Option d invents a condition unrelated to who owns control flow (M13).",
+      "distractors": {"b": "M7", "c": "M7", "d": "M13"}
+    }
+  ]
+}

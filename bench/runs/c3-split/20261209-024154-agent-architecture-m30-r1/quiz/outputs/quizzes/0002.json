@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant's Python code handles every question in the order it is written: call the model to classify the question, search the manual index with that classification, then call the model again to write the answer from the search results. What is this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a language model to make decisions"},
+        {"id": "b", "text": "A workflow, because it uses a search tool during the request"},
+        {"id": "c", "text": "A workflow, because the order of steps is decided in advance by the program"},
+        {"id": "d", "text": "An agent, because it makes more than one model call per request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant has a calendar tool and a manual-search tool. For each student message, which tool is called next, and when the assistant stops, is chosen by the language model from what the last tool returned. In this design, who owns the control flow: the model or the code?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking always needs the same three steps: check the calendar, book the slot, send a confirmation. Which reason best supports building booking as a fixed workflow, judged by reliability and cost per request?",
+      "options": [
+        {"id": "a", "text": "Workflows are always quicker for a team to build than agents"},
+        {"id": "b", "text": "Code enforces the order, so no step is skipped and no model call is wasted"},
+        {"id": "c", "text": "Agents are unable to follow any fixed order of steps, however instructed"},
+        {"id": "d", "text": "A workflow adapts its steps when a student's request is unusual"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"my print keeps failing, what is wrong?\" Answering may take one manual lookup or several, depending on what each lookup returns, and nobody can say in advance. Which design fits this question best, judged by getting a good answer?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow with exactly one manual search, then one model call to answer"},
+        {"id": "b", "text": "A fixed workflow of three manual searches, then one model call to answer"},
+        {"id": "c", "text": "A fixed workflow that searches once and retries the same search once if nothing is found"},
+        {"id": "d", "text": "An agent that decides after each search whether to search again or answer"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Does an agent's number of model calls per request stay fixed or vary from request to request? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a design, the model reads each message and outputs either \"manual question\" or \"booking\". The code then runs a prewritten manual-question path or a prewritten booking path. Who owns the control flow, and what is the system?",
+      "options": [
+        {"id": "a", "text": "The code, so it is a workflow"},
+        {"id": "b", "text": "The model, so it is an agent, because the model chooses the path"},
+        {"id": "c", "text": "Neither, because the system is just one prompt to one model"},
+        {"id": "d", "text": "Both equally, because control flow is split between model and code"}
+      ]
+    }
+  ]
+}

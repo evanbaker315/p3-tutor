@@ -1,0 +1,65 @@
+# Plan: O3 Context and memory in an agent (30 min)
+
+Objective O3: Explain context and memory in an agent: the context window, what is kept between steps and between sessions, and retrieval and notes as memory.
+Previous lessons in `lessons/`: none yet (folder empty). Build on learning records 0001 (model = text in, text out; knows only training + input) and 0002 (agent loop; each step a separate model call, the program runs tools). Quiz 0001 is not graded yet, so the warm-up is a recall, not a remediation.
+
+## The one thing the learner can do
+Given the makerspace assistant, decide for each piece of information whether it belongs in (a) the context window for this step, (b) retrieved from the manual on demand, or (c) saved as a note/record between sessions, and justify the choice with token cost and context rot. Concretely: sketch a context layout for one request ("Can I use the laser cutter Friday? What settings for 3 mm acrylic?") and a per-student memory design.
+Mission tie: success criterion 3 ("decide what the assistant keeps in its context, what it saves between sessions, and how it finds the right page in a long manual") and the small budget constraint. Review-defence angle: Riley must give a reason at the design review.
+
+## Target
+180 words x 30 min = 5400 visible words (allowed 2700-6750). Budgets below sum to 5400.
+Style (PREFERENCES.md): simple English, casual, example first then theory, step by step for hard parts, short, blunt feedback, no textbook voice. Examples from programming and the makerspace assistant. Riley knows Python: use short Python snippets (a messages list, a dict for student record), not API-call code they have never done. FORMATS.md still governs the file; the writer must read it.
+
+## Core ideas
+1. The context window is everything the model sees in one call (system prompt, tool definitions, whole message history, tool results, and its own output). It is working memory; training is not in it.
+2. The model is stateless. Each step in the loop is a new call; the program resends the history. "Memory between steps" is just the program's messages list.
+3. Tokens: the unit the window and the bill are counted in. Input is resent each step, so a long tool result is paid again on every later step in that request.
+4. Bigger is not better: context rot, attention budget; keep the smallest set of high-signal tokens.
+5. Between sessions nothing survives unless the program saves it. Two kinds of saved things: facts the app owns (booking record, training status: ordinary database) and notes the model writes/reads (memory tool pattern).
+6. Retrieval: do not stuff the manual in; keep a light index (file names, section titles, search tool), fetch the few relevant chunks just in time; hybrid is common. Cost: slower, more steps.
+7. Keeping a long run under control: clear old tool results, compaction (summarise), notes survive summaries. Sub-agents get one sentence only (later objective).
+
+## Misconceptions to address (Riley-specific first)
+- "The model remembers me / remembers earlier steps by itself." (from record 0001/0002: the program runs tools and each step is a separate call; they have used chatbots that seem to remember.)
+- "A bigger window means I can paste all the manuals; it is free and perfect." (they have only heard the words; cost and context rot)
+- "Context window = what the model knows / its training data." (confuses with record 0001)
+- "Memory means the model stores things inside itself." Actually the model only requests file ops; the application stores them (source 3).
+- "Retrieval and memory are the same thing." Retrieval = look up shared documents (manuals) ; memory = what this agent/student wrote down earlier. Same mechanism (tool call), different content and owner.
+- "Let the model decide to remember the training status." Risky: facts that gate safety (trained on the laser cutter?) should come from a database the app writes, not a model's free notes. Judgment point, label as the tutor's design opinion, not a source claim.
+
+## Sections
+
+| # | Section | One idea | Concrete example (learner's world) | Practice question | Facts / source | Words |
+|---|---|---|---|---|---|---|
+| 0 | Opening + warm-up | The win in one sentence; why it matters for the design review and budget; two recall questions | Trace "Is the laser cutter free Friday?" from lesson on the loop | Q1: in the loop, who runs the tool, model or program? Q2: why can a chatbot state an outdated fact? (records 0002, 0001; answers on demand) | Records 0001, 0002 | 280 |
+| 1 | The window is everything the model sees | Context window = all text in one call, including its own output; working memory, not training | A request laid out as a stack: system prompt, tool definitions (calendar, manual search, booking), student question, tool results. Python: `messages = [...]` list | Multiple choice (equal-length options): which of these is NOT in the window on step 3 (e.g. the text of a manual page that was never retrieved)? | S2: definition, "working memory", everything counts incl. tool definitions and output | 550 |
+| 2 | Steps are separate calls; "memory between steps" is your list | Model is stateless; the program appends and resends the whole history each step | Python loop sketch: `messages.append(result)`; step 1 asks calendar, step 2 books; show that step 2 input contains step 1 output. Link back to lesson 0002 | Predict: if the code forgets to append the calendar result, what does the model see on the next call? (short answer, answer revealed) | S2: each turn's input is all previous history + new message; output becomes next input; previous turns preserved | 520 |
+| 3 | Tokens and cost: you pay again each step | Window and bill are counted in tokens; growth is cumulative across steps | Figure (inline SVG): bar chart of input size over 4 steps of one request, with a 10-page manual excerpt pasted at step 2 so every later step carries it. Use "illustrative" token counts (e.g. 800 base, +6,000 excerpt) and compute total input tokens over the request; no prices | Compute: base 1,000 tokens, step 2 adds 5,000-token tool result, request has 4 steps: total input tokens billed? (1,000 + 6,000 + 6,000 + 6,000 = 19,000 if the result is kept; answer shows the arithmetic; the writer should recheck) | S2: everything counts; `usage` field; token counting API; caching changes price not window. Gap: no rule of thumb; say tokens are roughly word pieces and tell Riley to measure with the counting API instead of guessing | 560 |
+| 4 | Bigger window is not a better window | Context rot; attention budget; curate | Compare two designs for the manual question: paste the whole 200-page laser cutter manual vs. 3 relevant paragraphs. Which is cheaper, and which is more likely to find the 3 mm acrylic settings? | Choose: sponsor offers a bigger window; what do you say at review? (multiple choice, equal-length options, correct not first) | S1: attention budget, recall decreases, smallest high-signal set; S2: "more context isn't automatically better", limits up to 1M depending on model | 450 |
+| 5 | Between sessions: nothing survives unless saved | The window is gone at session end; two kinds of saved state: records the app owns vs notes the model writes | Student visits Monday (does laser cutter safety training), returns Thursday. What does the assistant know Thursday? Table: item / where stored / who writes it (training status: DB row written by the app after staff sign-off; "prefers mornings": note; booking: calendar system) | Sort 5 items into window / retrieved / saved record / saved note (matching, answers on demand) | S3: memory persists across conversations in files; application runs storage; "ASSUME INTERRUPTION". Design opinion (flag as such): safety-gating facts live in a database | 520 |
+| 6 | Retrieval: find the right page just in time | Don't preload the manual; keep an index and fetch chunks with a tool; hybrid | The manual search tool: `search_manual("laser cutter acrylic 3 mm power speed")` returns 3 chunks of ~300 tokens with page numbers; model may refine the query in a second step (loop again). Preload-only: system prompt carries a one-line index of machines. Trade-off: extra step and latency | Given three questions (booking time, a specific setting, a general safety rule), which should be preloaded, which retrieved? Short answer then reveal | S1: pre-loading vs just-in-time, light identifiers, "runtime exploration is slower", hybrid; S3: just-in-time retrieval in memory | 650 |
+| 7 | Notes as memory | Memory is a tool: the model requests file ops, your code runs them against storage you control | Per-student `/memories/<student_id>.md` or dict-backed store; session start: view; session end: update. Python: handler function mapping `view/create/str_replace` to a dict, with path check. Show one tool_use / tool_result pair (short JSON). Ties to loop lesson: it is just another tool | Spot the bug: handler lets `path` be `../other_student.md`. What happens, how to fix (validate path under per-student root). Answer on demand | S3: client-side, view/create/str_replace/etc, path traversal, size caps, expiry, sensitive data | 650 |
+| 8 | Keeping a long request under budget | Three levers: clear old tool results, compact (summarise), write to notes before dropping; sub-agents named only | A 10-step booking conversation where step 2's manual excerpt is no longer needed after the answer; clear it. When history is summarised, anything not in notes may be lost | One-line question: what do you save to notes before compaction, and why? | S1: compaction, clearing tool results; S2: tool result clearing, server-side compaction; S3: "memory preserves the information that must survive summarization" | 380 |
+| 9 | Misconceptions | Six wrong ideas, each tempting and refuted with an example (warning colour). Keep each ~70 words | See list above; use the stale-chatbot experience from NOTES.md and the Thursday visit | A quick true/false per item, answers inline | S1-S3 as above | 450 |
+| 10 | Worked example then faded task | Design the context for one request end to end | Worked: "Book me the 3D printer for Saturday; am I trained on it?" Steps: 1 list what is in the window at step 1; 2 what is retrieved; 3 what is read from the student record; 4 token tally by step; 5 what is written at session end. Then faded: same for "What laser settings for 3 mm acrylic, and book Friday 2 pm?" with steps 1-2 given and 3-5 blank; solution on demand | The faded task is the practice | All sources | 640 |
+| 11 | Summary, own-words prompt, go further, close | 3-5 line summary; prompt "Explain to a teammate why we do not paste the manuals"; primary source = S1; other sources S2, S3; community (e.g. a developer forum/subreddit for LLM app builders; the writer must find and verify a real URL via search before linking, else name the community without a link); reminder to ask questions; quiz ready | | Own-words prompt | Sources | 270 |
+| | **Total** | | | | | **5,400** (280+550+520+560+450+520+650+650+380+450+640+270 = 5,920; see note) |
+
+Note on the arithmetic: the table above sums to 5,920, which is over target. Apply these cuts so the writer lands on 5,400: section 1 to 480, section 2 to 440, section 3 to 520, section 4 to 400, section 5 to 480, section 6 to 600, section 7 to 600, section 8 to 330, section 9 to 400, section 10 to 600, section 0 to 260, section 11 to 290. Final budget: 260+480+440+520+400+480+600+600+330+400+600+290 = 5,400.
+
+## Final word budgets (use these)
+0 Opening/warm-up 260 | 1 Window 480 | 2 Steps are calls 440 | 3 Tokens/cost 520 | 4 Bigger not better 400 | 5 Between sessions 480 | 6 Retrieval 600 | 7 Notes as memory 600 | 8 Long-run levers 330 | 9 Misconceptions 400 | 10 Worked + faded 600 | 11 Summary/go further/close 290. Total 5,400.
+
+## Figures (2-3, counted in the words above only as captions)
+1. Stack diagram of one call's context (system, tools, history, tool results, output) with a token bar.
+2. Bar chart: input tokens per step, with and without clearing the pasted excerpt.
+3. Three-lane diagram: window (this call) / retrieved (manual, on demand) / saved (database + notes), with arrows at session start and end.
+
+## Cautions for the writer
+- Quiz items are separate: do not reuse the practice numbers or scenarios verbatim in the quiz; the lesson must not reveal any quiz answer. (Quiz 0001 is about the loop; the new quiz will cover this lesson.)
+- Cite sources inline right after claims; link only the three URLs in `drafts/sources.md`. Do not cite the 39%/29% figures.
+- Do not invent prices, model names or token rules of thumb. Illustrative numbers labelled as such.
+- Multiple-choice options equal length; correct option position varied (not always first or last).
+- Out of scope: embeddings math and vector database internals (just say "search finds relevant chunks"; the how of search ranking is a later topic), fine-tuning, hosting. Multi-agent and workflow-vs-agent are later objectives.
+- Create `cheatsheets/` page optional: "Where does it live? window / retrieved / saved" table is the cheat-sheet candidate.

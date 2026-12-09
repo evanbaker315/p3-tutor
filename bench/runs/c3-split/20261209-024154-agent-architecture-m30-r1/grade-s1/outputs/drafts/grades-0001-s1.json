@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of model picks action, program runs it, result comes back is what makes it an agent. A longer prompt or bigger model still only gives you one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the model reads the calendar by opening the booking system', so you think the model runs tools itself. It can't: it only outputs text, here a request naming check_calendar with laser cutter and tomorrow's date. Your program runs the function and passes the result back, like an LLM emitting a function call you then execute."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: a context window won't fix an agent repeating a failing edit, a step limit is the stopping condition that breaks the loop. Always give the loop a hard cap."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You said 1, because you think the model runs the 3 tools itself inside one call. It doesn't: each call ends with one tool request or the final answer, and the program runs the tool. Count calls as one for the question plus one per tool result: 3 tool requests + 1 final answer = 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model. You left out why: the model needs it in its next input to decide the next step or write the final answer. Always say what happens and why."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model gets tool names and descriptions and picks the one that fits. The memory claim is wrong: the model doesn't remember anything across sessions on its own. Each call only sees what the program sends it, so any memory has to be built and passed in."
+    }
+  ],
+  "summary": "You've got the loop's shape (q1) and the need for a step limit (q3). The thing to fix is who runs the tools: the program does, the model only outputs a request, which is why q2 and q4 went wrong. Next, redo the laser cutter trace and mark which steps are the model and which are your program, then count the model calls."
+}
