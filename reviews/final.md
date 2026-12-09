@@ -35,8 +35,7 @@ The guard worked but the misconception hit rate went from 100% to 0% because the
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
-
+See Session 1 under Learning sessions.
 ### Lesson
 
 #### Technical correctness and facts
@@ -141,11 +140,11 @@ TODO
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/09/26
 
-**Topic:** TODO
+**Topic:** budgeting basics, sinking funds and irregular expenses
 
-TODO
+I asked for a 15 minute lesson on sinking funds and took the quiz afterwards, getting 4 out of 5 correct. The tutor explained my mistake on q5 step by step and related it to server capacity which fit my learning preferences pretty well. The quiz generation was a bit slow and the answer key showed up in the terminal tool output before I took the quiz. I would make quiz generation faster and make sure the answers arent visible in the terminal before grading.
 
 ### Session 2
 

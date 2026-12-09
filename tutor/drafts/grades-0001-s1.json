@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: $360 / 6 months = $60 a month."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: $1,050 / 7 months = $150 a month."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a laptop reaching end of life is predictable, so it is a sinking-fund item."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: $100 + $40 + $300 = $440 a month, so $4,000 - $3,100 - $440 = $460."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 0, but the plan does go over income. Each fund is cost / months until due: $750 / 5 = $150, $480 / 12 = $40, $1,200 / 8 = $150, so $340 a month. Add that to the $2,700 regular lines to get $3,040, which is $40 over $3,000. Do the same three divisions and the same sum you did correctly in q4, then compare the total to income."
+    }
+  ],
+  "summary": "You got 4 of 5: the sinking-fund division, the emergency-versus-sinking split and the leftover calculation in q4 are solid. q5 missed because the total plan was not checked against income after adding the funds. Next time, compute each set-aside, add them to the regular lines and compare the total to income before answering."
+}

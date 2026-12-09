@@ -71,7 +71,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: no
+- Kept in final: no because it added 421k tokens without improving verdict agreement in the full runs.
 
 ### lesson-reviewer
 
@@ -80,7 +80,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 3 (without) and the c2-review full run (with)
 - Review: TODO
-- Kept in final: no
+- Kept in final: no because it added 1.59M tokens without improving my lesson ratings.
 
 ### lesson-planner
 
@@ -107,4 +107,4 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 1 (without) and the final full runs (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes because grading needs access to the answer keys without allowing the main conversation to access them.

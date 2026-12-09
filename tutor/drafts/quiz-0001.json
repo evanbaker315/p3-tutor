@@ -1,0 +1,76 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Sinking funds for irregular expenses",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Your $360 annual developer-tools subscription renews in exactly 6 months, and you have nothing saved for it yet. Which plan follows the sinking-fund method, so the full $360 is already saved on renewal day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set aside $30 a month starting now"
+        },
+        {
+          "id": "b",
+          "text": "Save nothing now; cover it from that month's income"
+        },
+        {
+          "id": "c",
+          "text": "Set aside $60 a month starting now"
+        },
+        {
+          "id": "d",
+          "text": "Set aside $72 a month starting now"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A conference ticket plus travel will cost $1,050, and you have to pay it in 7 months. You have nothing saved for it yet. How much should you set aside each month so the full amount is ready when it is due, in dollars?",
+      "unit": "USD"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which one of these expenses should be paid from a sinking fund rather than from an emergency fund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacing your laptop after it is stolen"
+        },
+        {
+          "id": "b",
+          "text": "A tow after your car breaks down"
+        },
+        {
+          "id": "c",
+          "text": "A vet visit after your dog is injured"
+        },
+        {
+          "id": "d",
+          "text": "Replacing your laptop at the end of its life"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Your monthly income is $4,000 and your regular monthly lines (rent, food, utilities and so on) total $3,100. You have three irregular expenses, with nothing saved for any of them yet: $600 due in 6 months, $480 due in 12 months, and $900 due in 3 months. After you fund all three sinking funds this month, how much of your income is left over, in dollars?",
+      "unit": "USD"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Your monthly income is $3,000 and your regular monthly lines total $2,700. You add three sinking funds, with nothing saved for any of them yet: $750 due in 5 months, $480 due in 12 months, and $1,200 due in 8 months. By how many dollars a month does your total plan (regular lines plus sinking funds) go over your income?",
+      "unit": "USD"
+    }
+  ]
+}

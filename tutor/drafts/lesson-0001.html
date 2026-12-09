@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="15">
+  <meta name="p3-objective" content="O1">
+  <title>Sinking funds: paying for irregular expenses without wrecking your budget</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    td.num, th.num { text-align: right; }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 15 minutes</div>
+    <h1>Sinking funds: paying for irregular expenses without wrecking your budget</h1>
+    <p class="lead">By the end of this lesson you can list your non-monthly expenses, work out how much to set aside for each one every month, and add the total as a line in a regular monthly budget.</p>
+    <div class="meta">
+      <span>Objective O1: plan for expenses that are not monthly</span>
+      <span>About 15 minutes</span>
+      <span>First lesson in this workspace</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You asked how to budget for expenses that do not come every month, and this is the tool for it. Think of a surprise production bill: the annual domain or SaaS renewal lands in a month where you already spend every dollar you earn. The bill was never a surprise, you just never scheduled for it. A sinking fund is the scheduled job that pays for it ahead of time.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#s1">What an irregular expense is, and how to find yours</a></li>
+      <li><a href="#s2">The formula</a></li>
+      <li><a href="#s3">Run it alongside the monthly budget</a></li>
+      <li><a href="#s4">Three traps</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <p>This is lesson 1, so there is no warm-up recall yet. Later lessons will open with a couple of questions on earlier ones. Every practice question below shows its answer when you click.</p>
+
+  <section id="s1">
+    <h2>What an irregular expense is, and how to find yours <span class="section-time">3 min</span></h2>
+    <p>An <dfn>irregular expense</dfn> is a cost you can see coming but that does not arrive every month. A <dfn>sinking fund</dfn> is money you set aside gradually, a bit each month, to cover one of them. <a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB</a> (a budgeting app company, and our main source) defines sinking funds as "money you gradually set aside to cover specific non-monthly expenses", and also calls them "true expenses". The word "true" is the point: these are real costs of living, they just come in lumps.</p>
+
+    <p>Here is a year in the life of a developer. A laptop wears out every 24 months. The domain renews once a year. An annual cloud plan renews once a year. Car insurance is billed twice a year. A friend gets married and you need a gift. None of these is a monthly bill, none is a surprise, and each one is a sinking-fund item.</p>
+
+    <p>How do you find yours? <a href="https://extension.usu.edu/finance/faq/budget-for-non-monthly-expenses.php">Utah State University Extension</a> suggests four checks:</p>
+    <ul>
+      <li>Read last year's bank and card statements and look for spending outside your normal monthly costs.</li>
+      <li>Check the calendar for holidays, birthdays and trips.</li>
+      <li>Estimate car costs, such as tires and oil, from how much you drive.</li>
+      <li>List appliances or furniture that may need replacing.</li>
+    </ul>
+    <p>Think of it as grepping last year's logs for anything that fired less often than monthly.</p>
+
+    <p>One boundary matters. Ramsey Solutions puts it neatly: "A sinking fund is for the known, and an emergency fund is for the unknown" (<a href="https://www.ramseysolutions.com/saving/stop-the-panic-sinking-fund">Ramsey Solutions</a>). If you know it is coming, even if you do not know the exact date, it is a sinking-fund item. YNAB says the same thing from the other side: sinking funds cover predictable expenses, and the emergency fund covers true emergencies.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which one of these belongs in a sinking fund, rather than the emergency fund?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A sudden injury is unknown in both timing and size, so it is an emergency-fund event.">A hospital bill after a sudden injury</button></li>
+        <li><button type="button" data-correct="false" data-why="A crash cannot be planned for by date, so this is the emergency fund's job.">A tow after an unexpected car crash</button></li>
+        <li><button type="button" data-correct="true" data-why="Insurance renews on a known schedule for a roughly known amount: known, predictable, not monthly.">The yearly renewal of your car insurance</button></li>
+        <li><button type="button" data-correct="false" data-why="Losing income is a true emergency with no schedule, so it belongs to the emergency fund.">A layoff that cuts off your paycheck</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The insurance renewal. It is the only one you can put on a calendar. The other three are unknown events, which is what an emergency fund is for.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>The formula <span class="section-time">3 min</span></h2>
+    <p>The rule is one division. YNAB: "Divide the cost by the number of months until you'll have to pay it." Ramsey says the same, with weeks as an option: divide the total by the months or weeks you have left.</p>
+    <p>Do it step by step:</p>
+    <ol>
+      <li>Write down the cost of the expense.</li>
+      <li>Count the months until it is due.</li>
+      <li>Divide the cost by the months. That is your monthly set-aside.</li>
+    </ol>
+
+    <p>Example: your $240 annual SaaS plan renews in 8 months. $240 divided by 8 is $30 a month. Put $30 aside each month and the full $240 is waiting on renewal day. Another case from YNAB: life insurance of $840 a year, due once a year with a full year to save, is $840 divided by 12, which is $70 a month.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Eight bars growing by 30 dollars each month until they reach 240 dollars on the due date</title>
+        <g fill="currentColor" stroke="none" opacity="0.75">
+          <rect x="40" y="165" width="50" height="15"/>
+          <rect x="110" y="150" width="50" height="30"/>
+          <rect x="180" y="135" width="50" height="45"/>
+          <rect x="250" y="120" width="50" height="60"/>
+          <rect x="320" y="105" width="50" height="75"/>
+          <rect x="390" y="90" width="50" height="90"/>
+          <rect x="460" y="75" width="50" height="105"/>
+          <rect x="530" y="60" width="50" height="120" style="fill: var(--accent); opacity: 1"/>
+        </g>
+        <line x1="30" y1="180" x2="600" y2="180" stroke="currentColor" stroke-width="1.5"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="65" y="158">$30</text>
+          <text x="555" y="52" style="fill: var(--accent)">$240</text>
+          <text x="65" y="204">month 1</text>
+          <text x="555" y="204">due</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. $240 due in 8 months. Each month adds $30, so the balance climbs in equal steps and reaches the full cost on the due date.</figcaption>
+    </figure>
+
+    <aside class="note">You will not always know the cost. YNAB's advice is to estimate it and adjust later, for example starting with $100 a month for car repairs and changing the number as you learn what repairs really cost you.</aside>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A $450 laptop-repair buffer is due in 9 months. What is the monthly set-aside?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>$450 divided by 9 is $50 a month. If you got $37.50, you divided by 12 out of habit. The next section shows why that gets you in trouble.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Run it alongside the monthly budget <span class="section-time">3 min</span></h2>
+    <p>The set-aside only works if it is part of the budget. Ramsey: "A sinking fund will only work if it's in your monthly budget." So each sinking-fund item becomes one more line next to rent and food, and you add them into one number. Utah State says to put the monthly total in the budget as a regular line item, so the money is set aside before each expense comes due.</p>
+    <p>You end up with two layers. The regular layer is what you pay every month. The sinking layer is the pre-payment on lumpy costs. Analogy: it is a cron job that pays a future invoice in small installments, so the invoice never hits the account as a spike.</p>
+    <p>YNAB tracks sinking funds as categories in the same account as your regular spending, and you assign part of each month's income to them like any bill. You do not need a separate bank account per goal.</p>
+
+    <table>
+      <thead><tr><th>Line</th><th class="num">Per month</th></tr></thead>
+      <tbody>
+        <tr><td>Income</td><td class="num">$3,000</td></tr>
+        <tr><td>Regular lines (rent, food, utilities, and so on)</td><td class="num">$2,400</td></tr>
+        <tr><td>Sinking lines: laptop $100, car insurance $70, tires $80, gifts $30, domain $20</td><td class="num">$300</td></tr>
+        <tr><td>Left over</td><td class="num">$300</td></tr>
+      </tbody>
+    </table>
+    <p>Check the sums: $100 + $70 + $80 + $30 + $20 is $300, and $3,000 minus $2,400 minus $300 is $300 left.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 140" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">One bar for 3,000 dollars of income: 2,400 regular, 300 sinking funds, 300 left over</title>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="50" width="480" height="44" fill="none"/>
+          <rect x="500" y="50" width="60" height="44" style="fill: var(--accent); stroke: var(--accent)"/>
+          <rect x="560" y="50" width="60" height="44" fill="none"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="260" y="78">Regular lines $2,400</text>
+          <text x="530" y="38" style="fill: var(--accent)">sinking $300</text>
+          <text x="590" y="122">left $300</text>
+          <text x="20" y="122" text-anchor="start">Income $3,000</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The sinking lines are part of the spending, not part of the leftovers. They are paid first, every month, like rent.</figcaption>
+    </figure>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Income is $2,800, regular lines are $2,350 and your sinking lines total $320. How much is left, and is that comfortable?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>$2,800 minus $2,350 minus $320 is $130 left. Whether $130 is enough is your call: it is positive, so the plan works on paper, but it is a thin cushion. The point is that you can see it before the bills arrive.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Three traps <span class="section-time">3 min</span></h2>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: always divide by 12</span>
+      <p>It is tempting because yearly costs are often spread over 12 months. But the divisor is the months you have left. Say a $1,200 premium is due in 4 months. The right set-aside is $1,200 / 4 = $300 a month. If you set aside $100 a month (as if you had 12 months), you will have $100 x 4 = $400 on the due date, which is $800 short. Divide by the months until due, not by 12.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: it is irregular, so the emergency fund covers it</span>
+      <p>It sounds right because "irregular" feels like "unexpected". But a car insurance renewal is predictable. If you spend the emergency fund on it, the fund is gone when a real emergency arrives. Ramsey's rule: sinking funds are for the known, emergency funds are for the unknown.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: I will just pay it from that month's income or a card</span>
+      <p>That works only if the month has slack. A $600 bill breaks a month that already spends everything. YNAB points at purchases of about $200 to $1,000 as the ones people skip planning for and then put on a credit card. That range is exactly where this habit pays off.</p>
+    </div>
+
+    <p>Two smaller mix-ups. A separate bank account for each item is not required: a budget category or a tracked line is enough, and YNAB says per-goal accounts "don't scale". And small items are not too small to count: if $300 hurts in one month, it belongs on the list.</p>
+
+    <div class="check">
+      <span class="label">True or false?</span>
+      <p>"I will have $1,500 in 3 months, so setting aside $125 a month is plenty." Decide, then reveal.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>False. $125 is the divide-by-12 habit ($1,500 / 12 = $125). With 3 months left, the set-aside is $1,500 / 3 = $500 a month. At $125 a month you would have $375 on the due date, $1,125 short.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>You are a developer with these irregular expenses: a laptop for $1,800 in 18 months, domain and hosting for $120 in 6 months, holiday gifts of $300 in 10 months, and car insurance of $600 in 4 months. Your income is $3,400 and your regular monthly lines add up to $2,700.</p>
+      <ol>
+        <li><strong>List them.</strong> The four items above. Each is known and none is monthly, so each is a sinking-fund item.</li>
+        <li><strong>Compute each set-aside</strong> as cost divided by months until due:
+          <ul>
+            <li>Laptop: $1,800 / 18 = $100</li>
+            <li>Domain and hosting: $120 / 6 = $20</li>
+            <li>Holiday gifts: $300 / 10 = $30</li>
+            <li>Car insurance: $600 / 4 = $150</li>
+          </ul>
+          The total is $100 + $20 + $30 + $150 = $300 a month.</li>
+        <li><strong>Add it to the budget.</strong> $2,700 regular + $300 sinking = $3,000 planned. $3,400 minus $3,000 leaves $400. The plan fits.</li>
+      </ol>
+      <p>Notice the insurance: it costs a third of the laptop but takes $150 a month against the laptop's $100, because it is due much sooner. Near due dates cost more per month.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn, with the steps faded</span>
+      <p>A new list: a phone upgrade of $900 due in 12 months, an app-store developer fee of $99 due in 3 months, a trip of $1,200 in 8 months and new tires for $640 in 4 months. Your income is $2,900 and your regular lines are $2,500.</p>
+      <p><strong>Step 1 (given).</strong> List: phone, developer fee, trip, tires. All four are known and not monthly.</p>
+      <p><strong>Step 2 (half done).</strong> Phone: $900 / 12 = $75. Developer fee: $99 / 3 = $33. Now compute the trip and the tires yourself.</p>
+      <p><strong>Step 3 (yours).</strong> Add the four set-asides, add them to the regular lines, and decide: does the plan fit within $2,900, and if not, by how much?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Trip: $1,200 / 8 = $150. Tires: $640 / 4 = $160. Total sinking: $75 + $33 + $150 + $160 = $418 a month. Regular $2,500 + sinking $418 = $2,918, which is $18 more than the $2,900 income. The plan does not fit, by $18 a month.</p>
+        <p>What you do about it is a decision, not an arithmetic fact. You could stretch the trip by a month (that is $1,200 / 9, about $133, a saving of roughly $17), trim a regular line by $18, or find an extra small income. The useful part is that you found the gap on paper, months before the tires are due.</p>
+      </details>
+    </div>
+    <aside class="note">Utah State also describes a month-by-month version: make 12 columns, add each item's set-aside to every month before its due date, then total each column. It is worth knowing when due dates are spread out, because the monthly total can then change as items come due.</aside>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>An irregular expense is predictable but not monthly. A sinking fund pays for it gradually.</li>
+        <li>Monthly set-aside is the cost divided by the months until it is due, not automatically by 12.</li>
+        <li>Add the sum of your set-asides as a line in the monthly budget, and treat it like rent.</li>
+        <li>Known expenses go to the sinking fund, unknown ones to the emergency fund.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking up, explain to a friend why a $600 bill due in 4 months needs $150 a month, and what goes wrong if they set aside $50.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.ynab.com/blog/what-is-a-sinking-fund">YNAB, What Is a Sinking Fund?</a> It is the source of the formula and the examples, and it covers how to track sinking funds as categories.</p>
+    <ul>
+      <li><a href="https://www.ramseysolutions.com/saving/stop-the-panic-sinking-fund">Ramsey Solutions, Stop the Panic: Sinking Fund</a>: the four steps (decide, choose where to store it, calculate, add it to your budget) and the known versus unknown rule.</li>
+      <li><a href="https://extension.usu.edu/finance/faq/budget-for-non-monthly-expenses.php">Utah State University Extension, Budget for Non-Monthly Expenses</a>: how to find your expenses, and the month-by-month method.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> a personal-finance community such as the r/personalfinance subreddit, or YNAB's own community, is a good place to share your list and see which expenses other people forgot. I have not linked them, since I did not verify their addresses; search the names.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>Want to check what stuck? Ask for a short quiz on this lesson with <code>/quiz</code>.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>
